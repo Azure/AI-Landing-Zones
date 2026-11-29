@@ -1,0 +1,312 @@
+# Engineering workflow
+
+This page tells you how maintainers, contributors and agents work together on Agent Landing Zone. Use it to take one feature from an issue to a validated release.
+
+The workflow combines a [Kanban](https://learn.microsoft.com/devops/plan/what-is-kanban) board, [GitFlow](https://nvie.com/posts/a-successful-git-branching-model/) branching and [spec-driven development](https://github.blog/ai-and-ml/generative-ai/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/) for higher-risk changes, with GitHub Copilot working at each step. Work is pulled from the board when someone has capacity, and releases go out when a set of changes is ready.
+
+The process applies to these repositories:
+
+- `Azure/agent-landing-zone` (main repository)
+- `Azure/agent-app-mcp`
+- `Azure/agent-app-ui`
+- `Azure/agent-app-orchestrator`
+- `Azure/agent-app-ingestion`
+
+All work is tracked in [Agent Landing Zone Roadmap](https://github.com/orgs/Azure/projects/536).
+
+This workflow was written for the Agent Landing Zone open-source project, but nothing in it is specific to this project. You can reuse it in your own project: copy the issue templates, the `issue-triage` workflow and the release validation, then change the repository names and the Azure checks.
+
+## Overview
+
+The diagram shows the decisions and loops from issue to validated release. Milestones are planning groups, not release gates. The maintainer can release a ready set of changes before a Milestone is complete.
+
+![Agent Landing Zone activity diagram](images/engineering-process-activity.png)
+
+## Steps
+
+### 1. Create the issue
+
+**Who:** Anyone. A person or Copilot can open the issue. **Status:** Triage.
+
+1. Go to **Issues > New issue** in the affected repository.
+2. Select a template.
+3. Write the problem, the expected result and the acceptance criteria. Each criterion must be verifiable by a test or a manual check. For a bug, the expected behavior is the criterion.
+
+If you do not know the repository, use `agent-landing-zone`. The Project adds the issue and sets the status to **Triage**.
+
+### 2. Check the issue
+
+**Who:** Copilot (`issue-triage` workflow). **Status:** Triage.
+
+The `issue-triage` workflow is centralized in `Azure/agent-landing-zone`.
+The component repositories direct issue reports to that repository. Triage
+runs when an issue is opened or transferred, when its author answers a
+`needs-info` question, and when a maintainer manually dispatches the workflow
+with an issue number.
+
+**Outcome on the issue:**
+
+- The issue type is set to Bug, Feature or Task, if it has no type.
+- One **Automated triage** comment is added. It is a table with the type, affected repositories, possible duplicates, missing information, acceptance criteria (verifiable, not verifiable or missing) and suggested path (`direct` or `spec-driven`, with a reason).
+- The `triaged` label is added. When `spec-driven` is recommended, the `spec-driven` label is also added.
+- If information is missing, the comment asks the requester up to five numbered questions with an @mention, and the `needs-info` label is added. When the acceptance criteria are missing or not verifiable, the question proposes criteria for the requester to confirm or correct.
+
+To prepare the comment, the agent searches the five repositories for duplicates, identifies the affected repositories and checks the issue for missing information.
+
+**Requester reply.** When the requester answers in a comment or edits the issue, triage runs again. If the answers are complete, the agent removes `needs-info` and posts a short triage update. Otherwise it asks the open questions again. After two rounds of questions, it removes `needs-info` and a maintainer follows up. Comments from other people do not start triage.
+
+The agent does not change the Milestone, the status or the assignee. It does not
+close the issue. A maintainer can remove `spec-driven` to choose the direct path.
+
+### 3. Set the direction
+
+**Who:** Maintainer. **Human approval.** **Status:** Triage to Backlog.
+
+1. Open Agent Landing Zone Roadmap and filter by `Status: Triage`.
+2. Read the triage comment.
+3. If you have guidance, write it on the issue now. Start the comment with `Maintainer guidance:`. Guidance can be a solution idea, a limit or the result of a talk with the requester. The agent reads only what is on GitHub.
+4. Select one result:
+
+| Result | Action |
+| --- | --- |
+| Accept | Keep or remove `spec-driven` to confirm the path. Set the Milestone. Move the issue to **Backlog**. |
+| Need more information | Wait for the requester to answer the triage questions (`needs-info`). Add your own questions in a comment if needed. Keep the issue in Triage. |
+| Duplicate | Close the issue with a link to the original issue. |
+| Not planned | Close the issue as not planned. Give a short reason. |
+
+The workflow adds `spec-driven` when the risk is high. That is, when one or more of these conditions are true:
+
+- The change touches more than one repository.
+- The requirements are not clear.
+- The work needs many tasks or many PRs.
+- The change adds or changes a contract, a configuration key or a deployment parameter.
+
+For all other work, do not add the label. The issue with acceptance criteria and the PR are sufficient.
+
+Do triage two times each week, or more.
+
+### 4. Plan by risk
+
+**Who:** Copilot or a contributor, and the maintainer. **Human approval.** **Status:** Backlog.
+
+Prepare a plan for the work. For a low-risk change, use the direct path with a short plan and the acceptance criteria. For a higher-risk change, use the spec-driven path with the full Spec Kit flow. The maintainer answers questions and approves the spec before implementation, or the short plan in the implementation PR. Select the path by risk:
+
+| Risk | Path | Result |
+| --- | --- | --- |
+| Low (no `spec-driven` label): direct | Issue with acceptance criteria, then a PR. | The short plan is at the top of the implementation PR (step 6). |
+| High (`spec-driven` label): spec-driven | Full Spec Kit flow. | A spec PR with `spec.md`, `plan.md` and `tasks.md`. |
+| Hard to reverse | Full Spec Kit flow and an ADR. | The spec PR also has an ADR in `docs/adr/`. |
+
+**Direct path.** Record the short plan in the implementation PR. Go to step 5 to assign the work.
+
+**Spec-driven path.** Spec Kit is central. Use it only in `agent-landing-zone`, also when the code changes in a component repository. The Spec Kit skills run in this sequence:
+
+1. `speckit-specify`: what to build and the acceptance criteria.
+2. `speckit-clarify`: questions about open points. The maintainer answers them.
+3. `speckit-plan`: the technical plan and the affected repositories.
+4. `speckit-tasks`: the tasks, each with its repository.
+5. `speckit-analyze`: a check that the three files agree.
+
+Ask GitHub Copilot to plan the issue from `develop`. When it has questions, it writes them as numbered questions and stops. Answer all of them at once. Copilot then completes the plan.
+
+The result is a PR to `develop` with `specs/<number>-<name>/spec.md`, `plan.md` and `tasks.md`.
+
+Planning can read the affected repositories, where access is available, but writes only the spec in `agent-landing-zone`. It does not change component code.
+
+**Request for Copilot:**
+
+```text
+Use Spec Kit for this issue. Write spec.md, plan.md and tasks.md in specs/.
+Give the repository for each task. Do not change code.
+Round 1: run specify and clarify. Write numbered questions in the PR,
+with options and a suggestion. Stop until I answer.
+Round 2: save my answers in spec.md. Then run plan, tasks and analyze.
+```
+
+**Approval.** For the spec-driven path, merge the spec PR to `develop`. For the direct path, approve the implementation PR.
+
+Each plan must have a "Maintainer guidance" section. It tells how the agent used each guidance item, or why it did not. Do not approve the plan until all items have an answer.
+
+**ADR (only if necessary).** If the plan has a decision that is hard to reverse, ask Copilot to write an ADR in `docs/adr/` in the plan PR. Examples are repository boundaries, contracts, identity, data and deployment topology. The maintainer reviews the options and sets the ADR status to `Accepted` when they approve the plan.
+
+### 5. Assign the issue
+
+**Who:** Maintainer. **Status:** Backlog to In progress.
+
+Move the issue to **In progress** and assign it to a person or Copilot. When assigning Copilot, use base branch `develop`.
+
+### 6. Implement and open the PR
+
+**Who:** The assigned person or Copilot. **Status:** In progress to In Review.
+
+The assignee implements the approved scope, updates tests and documentation, and opens a PR to `develop`. Make the affected repositories available in the working session and use a `feature/<name>` branch in each repository that changes. One session can coordinate the implementation, but each repository still has its own PR, checks and review. For infrastructure changes, keep Bicep and Terraform aligned.
+
+**Maintainer:** Make sure that user-facing documentation is updated in [AI Landing Zones](https://github.com/Azure/AI-Landing-Zones).
+
+Keep the central issue and spec as the coordination point for multi-repository work. Link every implementation PR to them. Separate sub-issues are optional for tracking and do not require separate Copilot assignments.
+
+**Request for Copilot:**
+
+```text
+Implement this issue from develop.
+Plan: <link to the spec, if there is one>. ADRs: <links, if there are any>.
+Start the PR description with the plan: what changes, how to verify it, and the risks.
+If the issue has maintainer guidance, add a "Maintainer guidance" section.
+Tell how you used each item, or why you did not.
+Change only the approved scope. Include tests and documentation.
+Map each acceptance criterion to the test that covers it, or to the manual check and its evidence.
+Tell what you validated and what you could not validate.
+```
+
+If implementation needs Azure access, make sure GitHub Copilot runs in an environment authenticated to Azure.
+
+When the PR is ready, the maintainer:
+
+1. Confirm that it targets `develop` and links to the issue in **Development**. Add the link if necessary.
+2. Click **Approve and run workflows** if approval is required.
+3. Mark the PR **Ready for review** if it is still a draft, then move the issue to **In Review**.
+
+GitHub does not close issues from a PR to `develop`, because `main` is the default branch. The `issue-release-tracking` workflow reads the link instead. In `agent-landing-zone`, use the **Development** section or `Fixes #N`. In a component repository, write `Fixes Azure/agent-landing-zone#N` in the PR description.
+
+### 7. Review and merge the feature PR
+
+**Who:** Maintainer, Copilot code review and the person or Copilot implementing the change. **Human approval.** **Status:** In Review.
+
+1. In **Reviewers**, select **Copilot**. Copilot code review writes review comments.
+2. Read the diff, the checks and the comments.
+3. Ask the assignee to address the findings. If Copilot is the assignee, use an `@copilot` comment. A person or Copilot makes the fixes on the same branch.
+4. Compare the PR with the spec and the ADRs. Copilot code review does not do this.
+5. Check that each acceptance criterion has a test or manual evidence in the PR description. This is the Definition of Done.
+6. When the PR is correct and the checks pass, approve and merge it to `develop`.
+7. Do not close the issue. It stays in **In Review** until the release is validated in Azure.
+
+Within an hour of the merge, the `issue-release-tracking` workflow adds the `ready-for-release` label and a comment with the PR to the issue. Filter the Roadmap by `label:ready-for-release` to see which issues are ready.
+
+### 8. Prepare the release PR
+
+**Who:** Maintainer and Copilot. **Status:** In Review.
+
+The Milestone is the plan, not a release gate. The maintainer decides when to prepare a release, including an intermediate release before all Milestone issues are finished. The PRs included in the release confirm what is delivered. An issue goes into the release only if its PR is in the release commit.
+
+1. Create the branch `release/x.y.z` from `develop`.
+2. Create a release issue. Assign it to Copilot with the base branch `release/x.y.z`.
+3. Copilot, or the maintainer, updates `CHANGELOG.md` and the release notes. For an Agent Landing Zone release, also update `manifest.json`.
+4. Build the issue list by comparing the planned Milestone with the PRs merged into the release branch since the previous release. Check each PR's linked issues and confirm that the relevant changes are in the release commit. In the release notes, add an `## Issues included` section with each included issue from this repository:
+
+   ```md
+   ## Issues included
+   - #123
+   - #130
+   ```
+
+   The person or Copilot preparing the release compiles this list from the issues with the `ready-for-release` label. The list documents the release. Issue closure does not depend on it.
+
+5. If Copilot made a preparation PR, review and merge it to `release/x.y.z`.
+6. Open a PR from `release/x.y.z` to `main`. Add one `Refs #N` line for each issue. Do not use `Closes`, because the merge to `main` must not close the issues.
+
+If the release needs a new component version, release the component first. Then point `manifest.json` to the published version.
+
+### 9. Review and merge the release PR
+
+**Who:** Maintainer. **Human approval.** **Status:** In Review.
+
+Review the versions, the changelog and the `Issues included` list against the Milestone and merged PRs. Check that the required CI and tests pass. Approve and merge the release PR to `main`. The issues stay open in **In Review**.
+
+### 10. Cut the release
+
+**Who:** Maintainer, or a local agent with approval. **Human approval.** **Status:** In Review.
+
+These steps apply to the Agent Landing Zone release. Release components first if needed. Cut the release after the release PR is merged:
+
+1. Confirm the version and component versions, and prepare the release notes, including `## Issues included` and `## Component versions` from `manifest.json`.
+2. Publish a pre-release from the release commit on `main`, using that version for the tag and title, for example `v1.2.3`.
+
+   ```text
+   gh release create vX.Y.Z --prerelease --title vX.Y.Z --target <release commit> --notes-file notes.md
+   ```
+
+GitHub Copilot can run this command with maintainer approval and the exact tag.
+
+### 11. Validate in Azure
+
+**Who:** GitHub Actions, or the maintainer for a manual run. **Status:** In Review.
+
+The scheduled `release-validation.yml` workflow runs daily at 09:00 UTC. It selects the highest pre-release newer than Latest and validates it. The maintainer can instead start it manually with `release_tag=vX.Y.Z`, `providers=both` and `promote=true`.
+
+The workflow deploys and tests the release in Azure with Bicep and Terraform, one provider at a time. If both pass, it attaches the evidence and makes the release **Latest**. If there is no newer pre-release, the daily run revalidates Latest without promotion.
+
+**Planned: AI quality and safety.** Before a release becomes **Latest**, the validation will also evaluate the deployed solution:
+
+- Quality evaluations, for example groundedness and relevance, with Foundry evaluations.
+- Safety evaluations, for example jailbreak attempts and harmful content.
+- A red teaming run with the AI Red Teaming Agent against the deployed endpoint.
+
+A release will pass when the results meet a minimum threshold and are not worse than the previous release. The results will be published with the release as a transparency note.
+
+If candidate validation fails, the release stays a pre-release. Do not make a release Latest manually.
+
+The workflow classifies failures from the failed command's error codes and Azure Service Health incidents that overlap the run and affect the region and a service mentioned in the command. A known product error opens or updates a regression issue in `agent-landing-zone`, with the provider and evidence link. Azure availability or executor failures produce a warning, not a regression issue, regardless of how many days they last.
+
+When the cause is unclear for a candidate, the workflow dispatches a Latest baseline run with the same failed providers, region and hosted-agent resource scope, without promotion. If the baseline passes, it reports a candidate regression with links to both runs. A failing or inconclusive baseline does not prove an Azure outage. The evidence remains visible for maintainer investigation. A regression issue for a tag closes automatically only when that exact tag passes with both providers.
+
+Select one action:
+
+| Cause | Action |
+| --- | --- |
+| Temporary Azure problem, for example quota, capacity or a timeout | Start `release-validation.yml` again for the same tag. |
+| Code or configuration must change | Fix it on a feature branch from `develop`. Make a new version and validate it. |
+
+### 12. Close the issues
+
+**Who:** GitHub Actions, the Roadmap and Maintainer. **Status:** In Review to Done.
+
+The `issue-release-tracking` workflow runs every hour in `agent-landing-zone`.
+It scans the previous 90 days of merged PRs and supports a longer lookback when
+manually dispatched to recover from an extended outage. It reads the Latest
+release and the component commits pinned in its `manifest.json`. When the
+release contains every PR recorded on an issue with `ready-for-release`, the
+workflow comments with the release link, removes the label and closes the issue
+as completed. This works for PRs from all five repositories.
+
+The Roadmap **Item closed** workflow is a separate automation. When an issue is closed, it moves the item to **Done**. Milestone closure is a separate planning decision, not a consequence of publishing a release. Unreleased issues can remain in the Milestone or move to another one when the plan changes.
+
+## Hotfixes
+
+Use a hotfix only when the **Latest** release has a defect that blocks users or a security vulnerability, and no workaround exists. All other fixes follow the normal steps.
+
+1. Create the issue in `agent-landing-zone` and explain why it cannot wait for the next release.
+2. Create the branch `release/x.y.z` from the Latest release tag, not from `develop`. Use the next patch version.
+3. Make the smallest fix on a `feature/<name>` branch from that release branch, and open a PR to it. Review and merge it as in step 7. If the fix is in a component, release the component first and update `manifest.json`.
+4. Open the release PR to `main` and cut the pre-release, as in steps 8 to 10.
+5. Start `release-validation.yml` manually with `release_tag=vX.Y.Z`, `providers=both` and `promote=true`. The daily run picks the highest pre-release, which can be a different version.
+6. Merge the release branch back into `develop` with a PR that has `Fixes #N` in its description. The `issue-release-tracking` workflow then labels and closes the issue.
+
+## Practices and safeguards
+
+These practices apply to every change, in all five repositories:
+
+- **Human approval at the gates.** A maintainer approves the direction, the plan or spec, each PR and each release. Agents propose and implement. They do not publish releases or approve their own work, and they merge only Code Quality maintenance PRs that passed the quality gate.
+- **Effort in proportion to risk.** Low-risk changes use an issue and a PR. Higher-risk changes use a spec, and decisions that are hard to reverse use an ADR.
+- **Protected branches.** Rulesets protect `main` and `develop` from deletion and force pushes, and every change arrives through a PR. Only `release/x.y.z` branches can merge to `main`. Version tags `v*` cannot be moved or deleted.
+- **Required quality gate.** The `quality-gate` check must pass before a PR merges to `develop` or `main`. It runs each repository's tests, lint, build and contract checks, and it validates the agents and skills.
+- **Copilot code review.** The maintainer requests a Copilot code review on each PR before reviewing it.
+- **Infrastructure parity.** Bicep and Terraform stay aligned, and the release is deployed and tested in Azure with both before it becomes **Latest**.
+- **Security and quality scanning.** These GitHub features run automatically on each repository:
+  - **CodeQL code scanning** for Python, GitHub Actions and, where the repository has it, JavaScript and TypeScript. It runs on PRs and on the default branch.
+  - **Secret scanning** for credentials committed to the repository.
+  - **Dependabot alerts** for vulnerable dependencies, and **Dependabot version updates** that open weekly PRs to `develop` for packages and GitHub Actions.
+  - **Code Quality** findings for maintainability and reliability issues.
+- **Daily security summary.** The maintainer receives a daily summary of open security alerts and Code Quality findings across the five repositories.
+
+## Automated maintenance
+
+[Security alerts](https://docs.github.com/en/code-security/getting-started/github-security-features), [Dependabot alerts](https://docs.github.com/code-security/concepts/supply-chain-security/about-dependabot-alerts) and [Code Quality findings](https://docs.github.com/code-security/code-quality) follow a separate flow that runs in parallel with feature work. It uses the same quality gate and the same release. The [automation guide and prompt](https://gist.github.com/placerda/efed13f40ff69c0fe6b376e29c2257c9) explain how to reproduce it.
+
+1. **Collect.** A daily GitHub Copilot automation is configured to read the open Code Quality findings, CodeQL alerts and Dependabot alerts of each repository. It runs locally with the maintainer's GitHub CLI credentials, without a separate PAT secret in the repository. The computer and app must be available.
+2. **Fix.** In each repository it fixes up to 15 findings, on a branch from `develop`, in two PRs: one for Code Quality and one for security. It runs the local checks before pushing. It never dismisses an alert, adds a suppression or disables a rule. It explains findings that it could not fix safely.
+3. **Merge.** The automation attempts to merge the Code Quality PR to `develop` after the `quality-gate` and other required checks pass, provided GitHub permits the merge. The security PR always waits for maintainer review, as in step 7.
+4. **Dependabot.** Dependabot alerts that already have a Dependabot PR are left to that PR. The maintainer merges it after the quality gate passes.
+5. **Secrets.** Secret scanning alerts go to the maintainer only.
+6. **Release.** The fixes go out with the next release.
+
+The automation sends a summary to the maintainer in Teams when there are new actions, skipped findings or failures. A security alert with high or critical severity in the Latest release follows the hotfix path.

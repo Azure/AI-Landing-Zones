@@ -76,6 +76,7 @@ nav:
           - "Deployment settings": agent-landing-zone/configuration.md
           - "Resource naming": agent-landing-zone/resource-naming.md
           - "Validated releases": agent-landing-zone/validated-releases.md
+          - "Engineering workflow": agent-landing-zone/engineering-workflow.md
       - Agent Application:
           - "Overview": agent-landing-zone/application.md
           - Agents:
