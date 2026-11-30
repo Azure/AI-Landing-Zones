@@ -68,15 +68,16 @@ with an issue number.
 
 - The issue type is set to Bug, Feature or Task, if it has no type.
 - One **Automated triage** comment is added. It is a table with the type, affected repositories, possible duplicates, missing information, acceptance criteria (verifiable, not verifiable or missing) and suggested path (`direct` or `spec-driven`, with a reason).
-- The `triaged` label is added. When `spec-driven` is recommended, the `spec-driven` label is also added.
-- If information is missing, the comment asks the requester up to five numbered questions with an @mention, and the `needs-info` label is added. When the acceptance criteria are missing or not verifiable, the question proposes criteria for the requester to confirm or correct.
+- The `triaged` label is added. The workflow may also add `spec-driven` using the criteria below, unless it was previously removed.
+- If information needed to reproduce the problem or understand the requested outcome is missing, the comment asks the requester and adds `needs-info`. Maintainer-only investigation details do not trigger questions.
 
 To prepare the comment, the agent searches the five repositories for duplicates, identifies the affected repositories and checks the issue for missing information.
 
-**Requester reply.** When the requester answers in a comment or edits the issue, triage runs again. If the answers are complete, the agent removes `needs-info` and posts a short triage update. Otherwise it asks the open questions again. After two rounds of questions, it removes `needs-info` and a maintainer follows up. Comments from other people do not start triage.
+**Requester reply.** When the requester answers in a comment or edits the issue, triage runs again. If the answers are complete, the agent removes `needs-info` without repeating them in another comment. Otherwise it asks the open questions again. After two rounds of questions, it removes `needs-info` and a maintainer follows up. Comments from other people do not start triage.
 
 The agent does not change the Milestone, the status or the assignee. It does not
-close the issue. A maintainer can remove `spec-driven` to choose the direct path.
+close the issue. A maintainer can add or remove `spec-driven`. Triage does
+not automatically re-add it after a removal.
 
 ### 3. Set the direction
 
@@ -89,19 +90,27 @@ close the issue. A maintainer can remove `spec-driven` to choose the direct path
 
 | Result | Action |
 | --- | --- |
-| Accept | Keep or remove `spec-driven` to confirm the path. Set the Milestone. Move the issue to **Backlog**. |
+| Accept | Add, keep or remove `spec-driven` to confirm the path. Set the Milestone. Move the issue to **Backlog**. |
 | Need more information | Wait for the requester to answer the triage questions (`needs-info`). Add your own questions in a comment if needed. Keep the issue in Triage. |
 | Duplicate | Close the issue with a link to the original issue. |
 | Not planned | Close the issue as not planned. Give a short reason. |
 
-The workflow adds `spec-driven` when the risk is high. That is, when one or more of these conditions are true:
+Triage applies these criteria:
 
-- The change touches more than one repository.
-- The requirements are not clear.
-- The work needs many tasks or many PRs.
-- The change adds or changes a contract, a configuration key or a deployment parameter.
+- **Feature:** add `spec-driven` by default. Skip it only for static content
+  or an existing capability exposed without new product rules or open
+  behavior decisions, when the expected result and any option defaults are
+  specified.
+- **Task:** do not add `spec-driven` automatically, even for complex work.
+- **Bug:** use the bug workflow without `spec-driven` by default. Add it only
+  when the issue explicitly identifies at least two open behavior decisions
+  needed for the fix, each with two observable alternatives.
 
-For all other work, do not add the label. The issue with acceptance criteria and the PR are sufficient.
+Repository, file, PR or parameter counts do not independently determine the
+path. Triage explains its recommendation, and the current label is the
+maintainer's final decision. See the
+[triage workflow](https://github.com/Azure/agent-landing-zone/blob/main/.github/workflows/issue-triage.md)
+for the complete criteria.
 
 Do triage two times each week, or more.
 
@@ -109,13 +118,17 @@ Do triage two times each week, or more.
 
 **Who:** Copilot or a contributor, and the maintainer. **Human approval.** **Status:** Backlog.
 
-Prepare a plan for the work. For a low-risk change, use the direct path with a short plan and the acceptance criteria. For a higher-risk change, use the spec-driven path with the full Spec Kit flow. The maintainer answers questions and approves the spec before implementation, or the short plan in the implementation PR. Select the path by risk:
+Prepare a plan for the work. Use the current `spec-driven` label to select
+the path. The maintainer answers questions and approves the spec before
+implementation, or the short plan in the implementation PR:
 
-| Risk | Path | Result |
+| Label | Path | Result |
 | --- | --- | --- |
-| Low (no `spec-driven` label): direct | Issue with acceptance criteria, then a PR. | The short plan is at the top of the implementation PR (step 6). |
-| High (`spec-driven` label): spec-driven | Full Spec Kit flow. | A spec PR with `spec.md`, `plan.md` and `tasks.md`. |
-| Hard to reverse | Full Spec Kit flow and an ADR. | The spec PR also has an ADR in `docs/adr/`. |
+| No `spec-driven` label | Issue with acceptance criteria, then a PR. | The short plan is at the top of the implementation PR (step 6). |
+| `spec-driven` | Full Spec Kit flow. | A spec PR with `spec.md`, `plan.md` and `tasks.md`. |
+
+Record a hard-to-reverse architecture decision in an ADR in `docs/adr/`,
+regardless of which path the label selects.
 
 **Direct path.** Record the short plan in the implementation PR. Go to step 5 to assign the work.
 
