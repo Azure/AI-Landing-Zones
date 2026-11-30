@@ -18,7 +18,7 @@ This workflow was written for the Agent Landing Zone open-source project, but no
 
 ## Overview
 
-The diagram shows the decisions and loops from issue to validated release. Milestones are planning groups, not release gates. The maintainer can release a ready set of changes before a Milestone is complete.
+The diagram shows the decisions and loops from issue to validated release. Milestones are planning groups, not release gates. The maintainer can release a ready set of changes before a Milestone is complete. The small numbered circles match the [steps](#steps) below.
 
 ![Agent Landing Zone activity diagram](images/engineering-process-activity.png)
 
