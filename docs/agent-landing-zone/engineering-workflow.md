@@ -22,7 +22,7 @@ The diagram shows the decisions and loops from issue to validated release. Miles
 
 ![Agent Landing Zone activity diagram](images/engineering-process-activity.png)
 
-## Roadmap columns
+## Roadmap board
 
 | Column | Meaning | Moved by |
 | --- | --- | --- |
