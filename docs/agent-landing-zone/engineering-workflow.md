@@ -75,6 +75,13 @@ To prepare the comment, the agent searches the five repositories for duplicates,
 
 **Requester reply.** When the requester answers in a comment or edits the issue, triage runs again. If the answers are complete, the agent removes `needs-info` without repeating them in another comment. Otherwise it asks the open questions again. After two rounds of questions, it removes `needs-info` and a maintainer follows up. Comments from other people do not start triage.
 
+**Manual reassessment.** For an already triaged issue, the workflow updates
+the suggested path and its reason in the existing **Automated triage**
+comment instead of adding another comment. It preserves the rest of the
+comment, keeps a present `spec-driven` label and does not restore one a
+maintainer removed. If the existing comment cannot be identified or edited,
+the run fails rather than creating a new one.
+
 The agent does not change the Milestone, the status or the assignee. It does not
 close the issue. A maintainer can add or remove `spec-driven`. Triage does
 not automatically re-add it after a removal.
