@@ -6099,13 +6099,20 @@ with an issue number.</p>
 <ul>
 <li>The issue type is set to Bug, Feature or Task, if it has no type.</li>
 <li>One <strong>Automated triage</strong> comment is added. It is a table with the type, affected repositories, possible duplicates, missing information, acceptance criteria (verifiable, not verifiable or missing) and suggested path (<code>direct</code> or <code>spec-driven</code>, with a reason).</li>
-<li>The <code>triaged</code> label is added. When <code>spec-driven</code> is recommended, the <code>spec-driven</code> label is also added.</li>
-<li>If information is missing, the comment asks the requester up to five numbered questions with an @mention, and the <code>needs-info</code> label is added. When the acceptance criteria are missing or not verifiable, the question proposes criteria for the requester to confirm or correct.</li>
+<li>The <code>triaged</code> label is added. The workflow may also add <code>spec-driven</code> using the criteria below, unless it was previously removed.</li>
+<li>If information needed to reproduce the problem or understand the requested outcome is missing, the comment asks the requester and adds <code>needs-info</code>. Maintainer-only investigation details do not trigger questions.</li>
 </ul>
 <p>To prepare the comment, the agent searches the five repositories for duplicates, identifies the affected repositories and checks the issue for missing information.</p>
-<p><strong>Requester reply.</strong> When the requester answers in a comment or edits the issue, triage runs again. If the answers are complete, the agent removes <code>needs-info</code> and posts a short triage update. Otherwise it asks the open questions again. After two rounds of questions, it removes <code>needs-info</code> and a maintainer follows up. Comments from other people do not start triage.</p>
+<p><strong>Requester reply.</strong> When the requester answers in a comment or edits the issue, triage runs again. If the answers are complete, the agent removes <code>needs-info</code> without repeating them in another comment. Otherwise it asks the open questions again. After two rounds of questions, it removes <code>needs-info</code> and a maintainer follows up. Comments from other people do not start triage.</p>
+<p><strong>Manual reassessment.</strong> For an already triaged issue, the workflow updates
+the suggested path and its reason in the existing <strong>Automated triage</strong>
+comment instead of adding another comment. It preserves the rest of the
+comment, keeps a present <code>spec-driven</code> label and does not restore one a
+maintainer removed. If the existing comment cannot be identified or edited,
+the run fails rather than creating a new one.</p>
 <p>The agent does not change the Milestone, the status or the assignee. It does not
-close the issue. A maintainer can remove <code>spec-driven</code> to choose the direct path.</p>
+close the issue. A maintainer can add or remove <code>spec-driven</code>. Triage does
+not automatically re-add it after a removal.</p>
 <h3 id="3-set-the-direction">3. Set the direction</h3>
 <p><strong>Who:</strong> Maintainer. <strong>Human approval.</strong> <strong>Status:</strong> Triage to Backlog.</p>
 <ol>
@@ -6124,7 +6131,7 @@ close the issue. A maintainer can remove <code>spec-driven</code> to choose the 
 <tbody>
 <tr>
 <td>Accept</td>
-<td>Keep or remove <code>spec-driven</code> to confirm the path. Set the Milestone. Move the issue to <strong>Backlog</strong>.</td>
+<td>Add, keep or remove <code>spec-driven</code> to confirm the path. Set the Milestone. Move the issue to <strong>Backlog</strong>.</td>
 </tr>
 <tr>
 <td>Need more information</td>
@@ -6140,44 +6147,51 @@ close the issue. A maintainer can remove <code>spec-driven</code> to choose the 
 </tr>
 </tbody>
 </table>
-<p>The workflow adds <code>spec-driven</code> when the risk is high. That is, when one or more of these conditions are true:</p>
+<p>Triage applies these criteria:</p>
 <ul>
-<li>The change touches more than one repository.</li>
-<li>The requirements are not clear.</li>
-<li>The work needs many tasks or many PRs.</li>
-<li>The change adds or changes a contract, a configuration key or a deployment parameter.</li>
+<li><strong>Feature:</strong> add <code>spec-driven</code> by default. Skip it only for static content
+  or an existing capability exposed without new product rules or open
+  behavior decisions, when the expected result and any option defaults are
+  specified.</li>
+<li><strong>Task:</strong> do not add <code>spec-driven</code> automatically, even for complex work.</li>
+<li><strong>Bug:</strong> use the bug workflow without <code>spec-driven</code> by default. Add it only
+  when the issue explicitly identifies at least two open behavior decisions
+  needed for the fix, each with two observable alternatives.</li>
 </ul>
-<p>For all other work, do not add the label. The issue with acceptance criteria and the PR are sufficient.</p>
+<p>Repository, file, PR or parameter counts do not independently determine the
+path. Triage explains its recommendation, and the current label is the
+maintainer's final decision. See the
+<a href="https://github.com/Azure/agent-landing-zone/blob/main/.github/workflows/issue-triage.md">triage workflow</a>
+for the complete criteria.</p>
 <p>Do triage two times each week, or more.</p>
 <h3 id="4-plan-by-risk">4. Plan by risk</h3>
 <p><strong>Who:</strong> Copilot or a contributor, and the maintainer. <strong>Human approval.</strong> <strong>Status:</strong> Backlog.</p>
-<p>Prepare a plan for the work. For a low-risk change, use the direct path with a short plan and the acceptance criteria. For a higher-risk change, use the spec-driven path with the full Spec Kit flow. The maintainer answers questions and approves the spec before implementation, or the short plan in the implementation PR. Select the path by risk:</p>
+<p>Prepare a plan for the work. Use the current <code>spec-driven</code> label to select
+the path. The maintainer answers questions and approves the spec before
+implementation, or the short plan in the implementation PR:</p>
 <table>
 <thead>
 <tr>
-<th>Risk</th>
+<th>Label</th>
 <th>Path</th>
 <th>Result</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Low (no <code>spec-driven</code> label): direct</td>
+<td>No <code>spec-driven</code> label</td>
 <td>Issue with acceptance criteria, then a PR.</td>
 <td>The short plan is at the top of the implementation PR (step 6).</td>
 </tr>
 <tr>
-<td>High (<code>spec-driven</code> label): spec-driven</td>
+<td><code>spec-driven</code></td>
 <td>Full Spec Kit flow.</td>
 <td>A spec PR with <code>spec.md</code>, <code>plan.md</code> and <code>tasks.md</code>.</td>
 </tr>
-<tr>
-<td>Hard to reverse</td>
-<td>Full Spec Kit flow and an ADR.</td>
-<td>The spec PR also has an ADR in <code>docs/adr/</code>.</td>
-</tr>
 </tbody>
 </table>
+<p>Record a hard-to-reverse architecture decision in an ADR in <code>docs/adr/</code>,
+regardless of which path the label selects.</p>
 <p><strong>Direct path.</strong> Record the short plan in the implementation PR. Go to step 5 to assign the work.</p>
 <p><strong>Spec-driven path.</strong> Spec Kit is central. Use it only in <code>agent-landing-zone</code>, also when the code changes in a component repository. The Spec Kit skills run in this sequence:</p>
 <ol>
@@ -6206,6 +6220,20 @@ Round 2: save my answers in spec.md. Then run plan, tasks and analyze.
 <h3 id="6-implement-and-open-the-pr">6. Implement and open the PR</h3>
 <p><strong>Who:</strong> The assigned person or Copilot. <strong>Status:</strong> In progress to In Review.</p>
 <p>The assignee implements the approved scope, updates tests and documentation, and opens a PR to <code>develop</code>. Make the affected repositories available in the working session and use a <code>feature/&lt;name&gt;</code> branch in each repository that changes. One session can coordinate the implementation, but each repository still has its own PR, checks and review. For infrastructure changes, keep Bicep and Terraform aligned.</p>
+<p><strong>Bug fixes.</strong> The <code>agent-landing-zone</code> repository includes the Spec Kit bug
+extension. Start the session there and make the affected code repository
+available. Use the same <code>slug</code> for all three skills:</p>
+<ol>
+<li><code>/speckit-bug-assess</code>: investigate the report and propose a fix without
+   changing source code.</li>
+<li><code>/speckit-bug-fix</code>: implement the reviewed fix. If the issue is
+   <code>spec-driven</code>, approve its plan before implementation.</li>
+<li><code>/speckit-bug-test</code>: repeat the original reproduction and run relevant
+   tests. If the reproduction was not run, report the result as partial.</li>
+</ol>
+<p>The skills write their reports under <code>.specify/bugs/&lt;slug&gt;/</code>. Keep the reports
+together and summarize the diagnosis and verification evidence in the
+implementation PR rather than posting a separate issue comment for each step.</p>
 <p><strong>Maintainer:</strong> Make sure that user-facing documentation is updated in <a href="https://github.com/Azure/AI-Landing-Zones">AI Landing Zones</a>.</p>
 <p>Keep the central issue and spec as the coordination point for multi-repository work. Link every implementation PR to them. Separate sub-issues are optional for tracking and do not require separate Copilot assignments.</p>
 <p><strong>Request for Copilot:</strong></p>
