@@ -161,6 +161,21 @@ Move the issue to **In progress** and assign it to a person or Copilot. When ass
 
 The assignee implements the approved scope, updates tests and documentation, and opens a PR to `develop`. Make the affected repositories available in the working session and use a `feature/<name>` branch in each repository that changes. One session can coordinate the implementation, but each repository still has its own PR, checks and review. For infrastructure changes, keep Bicep and Terraform aligned.
 
+**Bug fixes.** The `agent-landing-zone` repository includes the Spec Kit bug
+extension. Start the session there and make the affected code repository
+available. Use the same `slug` for all three skills:
+
+1. `/speckit-bug-assess`: investigate the report and propose a fix without
+   changing source code.
+2. `/speckit-bug-fix`: implement the reviewed fix. If the issue is
+   `spec-driven`, approve its plan before implementation.
+3. `/speckit-bug-test`: repeat the original reproduction and run relevant
+   tests. If the reproduction was not run, report the result as partial.
+
+The skills write their reports under `.specify/bugs/<slug>/`. Keep the reports
+together and summarize the diagnosis and verification evidence in the
+implementation PR rather than posting a separate issue comment for each step.
+
 **Maintainer:** Make sure that user-facing documentation is updated in [AI Landing Zones](https://github.com/Azure/AI-Landing-Zones).
 
 Keep the central issue and spec as the coordination point for multi-repository work. Link every implementation PR to them. Separate sub-issues are optional for tracking and do not require separate Copilot assignments.
