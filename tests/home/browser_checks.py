@@ -109,7 +109,8 @@ def check_lifecycle_navigation(page, base, screenshots):
             expected = {
                 "Plan": ["Deployment choices", "Design checklist", "Network design",
                          "Sizing & cost planner", "Regional considerations"],
-                "Reference": ["Deployment settings", "Resource naming", "Validated releases"],
+                "Reference": ["Deployment settings", "Resource naming", "Validated releases",
+                              "Engineering workflow"],
             }[name]
             assert [label.strip() for label in actual] == expected, (name, actual)
         if name == "Deploy":

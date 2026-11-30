@@ -22,6 +22,26 @@ The diagram shows the decisions and loops from issue to validated release. Miles
 
 ![Agent Landing Zone activity diagram](images/engineering-process-activity.png)
 
+## Roadmap columns
+
+| Column | Meaning | Moved by |
+| --- | --- | --- |
+| Triage | New issue waiting for triage | The Project, when the issue is added |
+| Backlog | Triaged and accepted, not started yet | Maintainer |
+| In progress | Work started, no PR open to `develop` yet | Maintainer, or Roadmap sync when a PR is closed without merge |
+| In Review | Linked PR open to `develop` and under review | Roadmap sync |
+| Ready for release | Merged to `develop`, waiting for release | Roadmap sync |
+| Done | Shipped in a validated Latest release, or closed | The Roadmap **Item closed** workflow |
+
+**Roadmap sync** is a maintainer automation that runs every hour with a maintainer's GitHub credentials. It recalculates each issue's column from the PRs to `develop` that link it, so it uses no labels or tracking comments:
+
+- An open, non-draft linked PR moves the issue to **In Review**.
+- When all linked PRs are merged, the issue moves to **Ready for release**.
+- When the Latest release contains all of them, the sync comments with the release link and closes the issue.
+- An issue in In Review or Ready for release without a PR that justifies it goes back to **In progress**.
+
+It never changes issues in Triage, Backlog or Done without a linked PR, and it never reopens a closed issue. Moving a card by hand is safe. If the PRs say otherwise, the next run corrects it.
+
 ## Steps
 
 ### 1. Create the issue
@@ -164,13 +184,13 @@ When the PR is ready, the maintainer:
 
 1. Confirm that it targets `develop` and links to the issue in **Development**. Add the link if necessary.
 2. Click **Approve and run workflows** if approval is required.
-3. Mark the PR **Ready for review** if it is still a draft, then move the issue to **In Review**.
+3. Mark the PR **Ready for review** if it is still a draft. Within an hour, Roadmap sync moves the issue to **In Review**.
 
-GitHub does not close issues from a PR to `develop`, because `main` is the default branch. The `issue-release-tracking` workflow reads the link instead. In `agent-landing-zone`, use the **Development** section or `Fixes #N`. In a component repository, write `Fixes Azure/agent-landing-zone#N` in the PR description.
+GitHub does not close issues from a PR to `develop`, because `main` is the default branch. Roadmap sync reads the link instead. Without the link, the issue does not move and does not close at release. In `agent-landing-zone`, use the **Development** section or `Fixes #N`. In a component repository, write `Fixes Azure/agent-landing-zone#N` in the PR description.
 
 ### 7. Review and merge the feature PR
 
-**Who:** Maintainer, Copilot code review and the person or Copilot implementing the change. **Human approval.** **Status:** In Review.
+**Who:** Maintainer, Copilot code review and the person or Copilot implementing the change. **Human approval.** **Status:** In Review to Ready for release.
 
 1. In **Reviewers**, select **Copilot**. Copilot code review writes review comments.
 2. Read the diff, the checks and the comments.
@@ -178,13 +198,13 @@ GitHub does not close issues from a PR to `develop`, because `main` is the defau
 4. Compare the PR with the spec and the ADRs. Copilot code review does not do this.
 5. Check that each acceptance criterion has a test or manual evidence in the PR description. This is the Definition of Done.
 6. When the PR is correct and the checks pass, approve and merge it to `develop`.
-7. Do not close the issue. It stays in **In Review** until the release is validated in Azure.
+7. Do not close the issue. Within an hour of the merge, Roadmap sync moves it to **Ready for release**. It stays there until the release is validated in Azure.
 
-Within an hour of the merge, the `issue-release-tracking` workflow adds the `ready-for-release` label and a comment with the PR to the issue. Filter the Roadmap by `label:ready-for-release` to see which issues are ready.
+If an issue has more than one PR, it moves to Ready for release only when all of them are merged.
 
 ### 8. Prepare the release PR
 
-**Who:** Maintainer and Copilot. **Status:** In Review.
+**Who:** Maintainer and Copilot. **Status:** Ready for release.
 
 The Milestone is the plan, not a release gate. The maintainer decides when to prepare a release, including an intermediate release before all Milestone issues are finished. The PRs included in the release confirm what is delivered. An issue goes into the release only if its PR is in the release commit.
 
@@ -199,7 +219,7 @@ The Milestone is the plan, not a release gate. The maintainer decides when to pr
    - #130
    ```
 
-   The person or Copilot preparing the release compiles this list from the issues with the `ready-for-release` label. The list documents the release. Issue closure does not depend on it.
+   The person or Copilot preparing the release compiles this list from the issues in **Ready for release**. The list documents the release. Issue closure does not depend on it.
 
 5. If Copilot made a preparation PR, review and merge it to `release/x.y.z`.
 6. Open a PR from `release/x.y.z` to `main`. Add one `Refs #N` line for each issue. Do not use `Closes`, because the merge to `main` must not close the issues.
@@ -208,13 +228,13 @@ If the release needs a new component version, release the component first. Then 
 
 ### 9. Review and merge the release PR
 
-**Who:** Maintainer. **Human approval.** **Status:** In Review.
+**Who:** Maintainer. **Human approval.** **Status:** Ready for release.
 
-Review the versions, the changelog and the `Issues included` list against the Milestone and merged PRs. Check that the required CI and tests pass. Approve and merge the release PR to `main`. The issues stay open in **In Review**.
+Review the versions, the changelog and the `Issues included` list against the Milestone and merged PRs. Check that the required CI and tests pass. Approve and merge the release PR to `main`. The issues stay open in **Ready for release**.
 
 ### 10. Cut the release
 
-**Who:** Maintainer, or a local agent with approval. **Human approval.** **Status:** In Review.
+**Who:** Maintainer, or a local agent with approval. **Human approval.** **Status:** Ready for release.
 
 These steps apply to the Agent Landing Zone release. Release components first if needed. Cut the release after the release PR is merged:
 
@@ -229,7 +249,7 @@ GitHub Copilot can run this command with maintainer approval and the exact tag.
 
 ### 11. Validate in Azure
 
-**Who:** GitHub Actions, or the maintainer for a manual run. **Status:** In Review.
+**Who:** GitHub Actions, or the maintainer for a manual run. **Status:** Ready for release.
 
 The scheduled `release-validation.yml` workflow runs daily at 09:00 UTC. It selects the highest pre-release newer than Latest and validates it. The maintainer can instead start it manually with `release_tag=vX.Y.Z`, `providers=both` and `promote=true`.
 
@@ -258,17 +278,11 @@ Select one action:
 
 ### 12. Close the issues
 
-**Who:** GitHub Actions, the Roadmap and Maintainer. **Status:** In Review to Done.
+**Who:** Roadmap sync and the Roadmap. **Status:** Ready for release to Done.
 
-The `issue-release-tracking` workflow runs every hour in `agent-landing-zone`.
-It scans the previous 90 days of merged PRs and supports a longer lookback when
-manually dispatched to recover from an extended outage. It reads the Latest
-release and the component commits pinned in its `manifest.json`. When the
-release contains every PR recorded on an issue with `ready-for-release`, the
-workflow comments with the release link, removes the label and closes the issue
-as completed. This works for PRs from all five repositories.
+Roadmap sync reads the Latest release and the component commits pinned in its `manifest.json`. When the release contains every PR linked to an issue, it comments with the release link and closes the issue as completed. This works for PRs from all five repositories. A pre-release never counts, so an issue stays in Ready for release while its release waits for validation.
 
-The Roadmap **Item closed** workflow is a separate automation. When an issue is closed, it moves the item to **Done**. Milestone closure is a separate planning decision, not a consequence of publishing a release. Unreleased issues can remain in the Milestone or move to another one when the plan changes.
+The Roadmap **Item closed** workflow then moves the item to **Done**. Milestone closure is a separate planning decision, not a consequence of publishing a release. Unreleased issues can remain in the Milestone or move to another one when the plan changes.
 
 ## Hotfixes
 
@@ -279,7 +293,8 @@ Use a hotfix only when the **Latest** release has a defect that blocks users or 
 3. Make the smallest fix on a `feature/<name>` branch from that release branch, and open a PR to it. Review and merge it as in step 7. If the fix is in a component, release the component first and update `manifest.json`.
 4. Open the release PR to `main` and cut the pre-release, as in steps 8 to 10.
 5. Start `release-validation.yml` manually with `release_tag=vX.Y.Z`, `providers=both` and `promote=true`. The daily run picks the highest pre-release, which can be a different version.
-6. Merge the release branch back into `develop` with a PR that has `Fixes #N` in its description. The `issue-release-tracking` workflow then labels and closes the issue.
+6. Merge the release branch back into `develop` with a PR that has `Refs #N` in its description.
+7. When the hotfix is **Latest**, close the issue with a link to the release. Roadmap sync tracks only PRs to `develop`, so it does not close hotfix issues.
 
 ## Practices and safeguards
 
