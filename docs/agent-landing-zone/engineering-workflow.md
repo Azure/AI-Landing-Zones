@@ -30,7 +30,7 @@ The diagram shows the decisions and loops from issue to validated release. Miles
 | Backlog | Triaged and accepted, not started yet | Maintainer |
 | In progress | Work started, no PR open to `develop` yet | Maintainer, or Roadmap sync when a PR is closed without merge |
 | In Review | Linked PR open to `develop` and under review | Roadmap sync |
-| Ready for release | Merged to `develop`, waiting for release | Roadmap sync |
+| Ready for release | Merged, waiting for a Latest release | Roadmap sync |
 | Done | Shipped in a validated Latest release, or closed | The Roadmap **Item closed** workflow |
 
 **Roadmap sync** is a maintainer automation that runs every hour with a maintainer's GitHub credentials. It recalculates each issue's column from the PRs to `develop` that link it, so it uses no labels or tracking comments:
