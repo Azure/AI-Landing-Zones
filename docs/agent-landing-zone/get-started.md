@@ -41,28 +41,11 @@ The reference agent is not a custom business application.
 
 ### Confirm people, access and capacity
 
-1. Select one Azure subscription, tenant, supported region and unique azd environment name.
-2. Ask the Azure administrator to approve these permissions for the deployment operator.
-
-    | Operation | Required access |
-    | --- | --- |
-    | Deploy resources | Contributor-equivalent actions on all three destination groups; permission to create missing groups |
-    | Assign resource roles | Scoped `Microsoft.Authorization/roleAssignments/write`, such as Role Based Access Control Administrator |
-    | Configure services and build images | Selected service data roles, App Configuration Data Owner, secret-management permissions and registry/build permissions |
-    | Publish Hosted agents | Foundry User-equivalent authoring on the exact project, plus Foundry account read access |
-    | Recover jumpbox access | Authorized VM password reset if the provisioning credential is unavailable |
-    | Find the acceptance trace | Foundry project access and Log Analytics Reader; protected tables can require Privileged Monitoring Data Reader |
-
-    Contributor alone cannot assign resource roles.
-    Subscription Owner is not required when the approved scoped roles cover these operations.
-    The [permissions reference](../bicep/permissions.md) lists the selected service roles.
-
-3. Ask the Entra application administrator to perform the registration and consent actions below.
-4. Select one approved pilot user and one separate user outside the admission lists.
-5. Record both users' tenant IDs and user object IDs in the approved environment record.
-6. Confirm resource-provider registration, Responsible AI terms, regional service availability and model quota with the Azure administrator.
-7. Check the [regional capacity caveats](../bicep/regional-considerations.md) for the selected region.
-8. Stop if permissions, tenant consent, budget or capacity remain unapproved.
+1. Share [Deployment prerequisites](deployment-prerequisites.md) with your infrastructure and identity teams. Use the Bicep, private network and full-stack requirements for this guide.
+2. Select a unique azd environment name. Ask the Entra administrator to complete the registration and consent steps below.
+3. Select an approved pilot user and a user outside the admission lists. Record their tenant IDs and user object IDs.
+4. For the acceptance trace, arrange Foundry project access and **Log Analytics Reader**. Protected tables can require **Privileged Monitoring Data Reader**.
+5. If the jumpbox credential is unavailable, arrange an authorized VM password reset.
 
 Separate identities serve separate purposes: the deployment operator, frontend, Hosted runtime and signed-in user are not interchangeable.
 CLI login authenticates the operator; it does not grant application admission or tenant consent.

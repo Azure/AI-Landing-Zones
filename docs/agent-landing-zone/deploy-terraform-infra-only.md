@@ -15,25 +15,14 @@ For the default Bicep path, use
 
 ## Prerequisites
 
-Complete the shared [permissions, tooling and identity prerequisites](deploy-full-stack.md#prerequisites),
-including Python and the platform hook dependencies. Also install
-[Terraform](https://developer.hashicorp.com/terraform/install) at a version
-supported by the checked-in Terraform configuration and AVM dependencies.
+Complete [Deployment prerequisites](deployment-prerequisites.md), including **Terraform state**. Skip **Full stack**.
+Install [Terraform](https://developer.hashicorp.com/terraform/install) at a version supported by the checked-in Terraform configuration and AVM dependencies.
 Microsoft documents the native
 [azd Terraform provider](https://learn.microsoft.com/azure/developer/azure-developer-cli/use-terraform-for-azd)
 as beta. Use Terraform **1.13.0** and azd **1.37.1**, the versions used for
 verification.
 
-Arrange remote-state storage and access **before the first provision**, as
-described below. Foundation creation, RBAC and service configuration need
-separate permissions from backend access. Contributor alone does not grant
-role-assignment or service data-plane access.
-
-Private deployments need a connected runner with private DNS resolution,
-routes and data-plane permissions. It must also reach the state backend and
-approved provider/module registries. An ACR Tasks pool is not the deployment
-host. Review [network design](network-isolation.md), service/model quota
-and the [Sizing & cost planner](sizing-cost-planner.md). Infrastructure-only is still billable.
+Review the [network design](network-isolation.md) and [Sizing & cost planner](sizing-cost-planner.md). Infrastructure-only is still billable.
 
 Commands marked `bash` use Bash syntax. Replace every `<placeholder>` with an
 approved value. In PowerShell, remove any Bash continuation backslashes and
@@ -140,9 +129,8 @@ workload does not create or bootstrap them. Keep the backend outside **every**
 workload resource group and outside the workload's Terraform-managed resources.
 It must remain available after `azd down`.
 
-The authorized executor needs **Reader** on the storage account for metadata
-lookup and **Storage Blob Data Contributor** on the state container.
-The backend uses Microsoft Entra ID (AzureAD) Blob authentication. Arrange
+Confirm the executor has [Terraform state access](deployment-prerequisites.md#terraform-state).
+The backend uses Microsoft Entra ID for Blob authentication. Arrange
 network access from each deployment runner, restricted access, retention or
 backups, and an owner-reviewed recovery process.
 

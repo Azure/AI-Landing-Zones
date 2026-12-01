@@ -24,12 +24,7 @@ is separate from both.
 
 ## Before you start
 
-Have the compatible platform checkout, an azd environment and an authorized
-deployment identity. Confirm service availability, model capacity and network
-access for the selected host. Private deployments need a connected runner.
-Use the full-stack prerequisites
-[for Bicep](deploy-full-stack.md#prerequisites) or
-[for Terraform](deploy-terraform-full-stack.md#prerequisites).
+Prepare the compatible platform checkout and an azd environment. Complete [Deployment prerequisites](deployment-prerequisites.md), including the **Full stack** requirements for your host.
 
 ## Select and activate a host
 

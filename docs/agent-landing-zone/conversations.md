@@ -31,7 +31,7 @@ Private attachments are an independently selected optional capability.
 ## Enable saved history or private files
 
 The deployment operator needs the platform checkout, its selected azd
-environment and the [deployment permissions](deploy-full-stack.md#prerequisites).
+environment and the [deployment permissions](deployment-prerequisites.md#azure-permissions).
 Complete [application access](application-auth.md) first for an existing UI;
 for a new environment, follow that guide's registration and deployment order.
 Agree retention and file handling with the data owner before enabling either

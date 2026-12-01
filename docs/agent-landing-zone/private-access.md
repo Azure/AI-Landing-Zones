@@ -280,11 +280,7 @@ Foundry, registry, scheduler, workload-egress or connected-runner checks.
 
 Configure service RBAC and document permissions separately from network access.
 Preserve application authentication, OBO and source access-control lists.
-For hosted-agent authoring, verify the runner's **Foundry User** role on the
-exact project and account read access as described in the
-[full-stack prerequisites](deploy-full-stack.md#prepare-azure-access).
-Do not grant Owner to solve a
-data-plane denial.
+Before publishing a hosted agent from this runner, check its [full-stack permissions](deployment-prerequisites.md#full-stack).
 
 <span id="recover-or-disconnect"></span>
 

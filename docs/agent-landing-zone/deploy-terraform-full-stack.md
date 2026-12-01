@@ -30,23 +30,13 @@ For the default Bicep provider, use
 
 ## Prerequisites
 
-Meet the [Terraform foundation prerequisites](deploy-terraform-infra-only.md#prerequisites)
-and the shared [application, identity and tooling prerequisites](deploy-full-stack.md#prerequisites).
-Keep the Python environment active. Hosted deployment needs the Foundry agents
-azd extension and the required authoring/runtime permissions.
-Arrange application sign-in, tenant consent and access to component source
-repositories separately from Azure resource deployment.
+Complete [Deployment prerequisites](deployment-prerequisites.md), including **Terraform state** and **Full stack**. Keep the Python environment active for the lifecycle hooks.
 
 The bundled hosted path combines user-delegated Foundry invocation with native
 Search permission evaluation. Configure [UI sign-in, delegated Search consent
 and document authorization](application-auth.md) before onboarding users.
 Bicep and Terraform use the same application configuration and per-user access
 checks; anonymous or workload identity is not a fallback for source permissions.
-
-Private deployments need a connected deployment host and, for the remote
-private-registry build path, the approved ACR Tasks VNet pool. The pool does
-not provide private connectivity to the deployment host.
-Review [network design](network-isolation.md), quotas and recurring costs.
 
 Replace every `<placeholder>` with an approved value before running a command.
 

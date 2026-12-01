@@ -172,19 +172,9 @@ object ID. Set `AZURE_PRINCIPAL_TYPE=ServicePrincipal`; the default parameter ty
 is `User`. Review deployment and data-plane permissions separately from
 subscription read access.
 
-Have an administrator approve these minimum roles:
+Complete [Deployment prerequisites](deployment-prerequisites.md) for each target subscription. Use the service connection's identity as the deployment identity. Allow role assignments to take effect. Do not bypass a failed preflight check.
 
-| Identity | Required access to review |
-| --- | --- |
-| Deployment service principal | Contributor for resource deployment plus scoped role-assignment authority (for example User Access Administrator) wherever Bicep and hooks create grants. Subscription-scope deployments, provider registration and hub/shared resources can require additional scope; use the foundation guide's scope review. Do not solve data-plane denials by adding Owner. |
-| Deployment service principal, configuration/build operations | App Configuration Data Owner for publishing settings; required Key Vault secret access when resolving references; Search service/index configuration permissions and the Foundry configuration/model/deployment actions used by the enabled hooks. ACR Tasks build/run and registry/Container Apps update permissions must also be authorized. These are separate from ARM Contributor. Check the effective grants from Bicep for the explicit principal and add only missing scoped roles. |
-| Deployment service principal, hosted authoring | Foundry User on the exact project, plus account read access; authority to create the scoped runtime assignments in the [hosted access plan](hosted-agents.md#bootstrap-the-agents-runtime-access). Cognitive Services Contributor/OpenAI User alone do not grant hosted-agent data-plane authoring. |
-| Runtime managed identities | [Capability-profile roles](build-your-own-app.md#capability-profiles) and separate [hosted project/image-pull/runtime grants](hosted-agents.md#bootstrap-the-agents-runtime-access). Do not substitute the pipeline identity for the runtime identity. |
-| Delegated application users | Application consent, Foundry caller/agent access where applicable, and the intended source/document permissions. Pipeline success grants none of these to users. |
-
-Also confirm service/model availability, quota, provider registration and Responsible
-AI acceptance in each target subscription. Do not set preflight bypass flags to
-work around an unattended failure. Allow RBAC propagation before retrying.
+The pipeline identity is not a runtime identity or an application user. Configure [runtime grants](hosted-agents.md#bootstrap-the-agents-runtime-access), [capability roles](build-your-own-app.md#capability-profiles) and [user access](application-auth.md) separately.
 
 #### Complete the application sign-in setup separately
 

@@ -44,18 +44,8 @@ tool flag or prompt.
 
 ## Prerequisites
 
-- Prepare the platform checkout, Python hook dependencies, Azure sign-in and
-  deployment permissions in the [full-stack deployment guide](deploy-full-stack.md).
-  Commands below run from the platform root unless stated otherwise.
-- The deployment identity must be able to create scoped role assignments.
-  Private Git sources also require noninteractive read access on the actual
-  runner; Azure sign-in does not authorize Git.
-- Hosted components require the runner's Foundry agent-authoring access on the
-  exact project, plus account read access. Review the
-  [hosted deployment permissions](deploy-full-stack.md#native-application-provisioning)
-  for the required scopes.
-- Private deployments require a connected host with private DNS resolution.
-  An ACR build pool does not provide that host's connectivity.
+- Prepare the platform checkout and complete [Deployment prerequisites](deployment-prerequisites.md) for the selected components. Run commands from the platform root unless stated otherwise.
+- For private Git sources, give the runner noninteractive read access. Azure sign-in does not authorize Git.
 - For a different application, create a **new azd environment** through the
   deployment guide and select its definition before provisioning.
 

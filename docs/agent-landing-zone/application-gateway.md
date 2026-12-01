@@ -50,7 +50,7 @@ adding this gateway. Do not change isolation as part of an ingress retry.
 
 - A deployed UI in an isolated Container Apps environment, and a deployment
   host with the private connectivity required by the full-stack deployment guide.
-- Provisioning permissions from that guide, including permission to assign
+- [Provisioning permissions](deployment-prerequisites.md#azure-permissions), including permission to assign
   the gateway identity's Key Vault role. Certificate import, DNS changes, and
   Entra app-registration changes may require separate administrators.
 - An approved DNS name, such as `chat.contoso.com`, and control of its DNS

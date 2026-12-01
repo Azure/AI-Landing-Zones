@@ -73,6 +73,7 @@ nav:
           - "Updates & recovery": agent-landing-zone/deployment-operations.md
           - "Troubleshooting": agent-landing-zone/troubleshooting.md
       - Reference:
+          - "Deployment prerequisites": agent-landing-zone/deployment-prerequisites.md
           - "Deployment settings": agent-landing-zone/configuration.md
           - "Resource naming": agent-landing-zone/resource-naming.md
           - "Validated releases": agent-landing-zone/validated-releases.md

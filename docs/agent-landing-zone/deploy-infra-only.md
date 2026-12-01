@@ -22,9 +22,7 @@ the [Deploy full stack](deploy-full-stack.md) guide.
 
 ## Prerequisites
 
-Complete the [permissions and tooling prerequisites](deploy-full-stack.md#prerequisites).
-The deployment requires Git, Azure CLI, azd, PowerShell 7, Python and the
-platform hook dependencies.
+Complete [Deployment prerequisites](deployment-prerequisites.md). Skip **Terraform state** and **Full stack**.
 Review the [resource inventory and cost scenarios](../bicep/deployed-resources.md)
 and [regional capacity caveats](../bicep/regional-considerations.md).
 Infrastructure-only still creates billable resources.
@@ -421,12 +419,9 @@ not a documented Key Vault secret. Missing credentials need an authorized
 administrator's approved reset procedure. Never expose passwords in shell
 history or logs.
 
-Install the [deployment prerequisites](deploy-full-stack.md#prerequisites).
-Docker is not installed by default and is unnecessary for ACR Task pool builds.
-The VM's managed identity still needs the required scoped configuration/build
-roles. Hosted authoring requires Foundry User on the exact project and
-account read access, not broader subscription or resource-group Owner.
-Allow new grants to propagate.
+Set up the jumpbox as a [deployment computer](deployment-prerequisites.md#deployment-computer).
+If you switch to its managed identity, check [Azure permissions](deployment-prerequisites.md#azure-permissions) for that identity and allow new grants to propagate.
+Docker is not installed by default and is unnecessary for ACR Tasks builds.
 
 Then continue with the same-environment procedure below.
 For Terraform, preserve its additional records through

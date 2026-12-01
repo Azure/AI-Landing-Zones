@@ -81,28 +81,7 @@ earlier execution model.
 
 ### Prepare Azure access
 
-Ask your Azure administrator to confirm the following access for the deployment identity:
-
-| Task | Required access |
-| --- | --- |
-| Create Azure resources | Contributor at the deployment scopes |
-| Assign resource roles | `Microsoft.Authorization/roleAssignments/write`, for example through Role Based Access Control Administrator |
-| Configure service data | The service-specific data roles listed in [default hosted permissions](../bicep/permissions.md) |
-| Publish the hosted agent | Foundry project authoring access, such as Foundry User, plus account read access |
-| Use shared networks, DNS or monitoring | Permission at each shared resource's required scope |
-
-Subscription Owner is not required if the assigned roles cover these tasks.
-See [resource group permissions](configuration.md#resource-group-permissions) for the scope requirements.
-
-Confirm these subscription requirements before you start:
-
-- The required Responsible AI terms are accepted.
-- The required Azure resource providers are registered.
-- The selected region supports the services and models.
-- The subscription has enough quota for the selected resources.
-
-Use [regional considerations](../bicep/regional-considerations.md) to check service limits.
-Automated checks cannot guarantee regional capacity.
+Complete [Deployment prerequisites](deployment-prerequisites.md), including the **Full stack** section. Skip **Terraform state** for Bicep.
 
 ### Prepare application sign-in
 
@@ -122,23 +101,8 @@ Azure resource deployment does not grant tenant consent.
 
 ### Prepare a deployment computer
 
-For a private deployment, use a computer connected to the Azure virtual network (VNet).
-It can connect directly or through a virtual private network (VPN).
-It must resolve private service hostnames.
-
-The Azure Container Registry (ACR) Tasks build pool builds images.
-It does not give your deployment computer access to the private network.
-
-Install the tools below on the computer that will run the deployment:
-
-| Tool | Required for |
-| --- | --- |
-| [Azure Developer CLI (`azd`)](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd) and [Azure CLI (`az`)](https://learn.microsoft.com/cli/azure/install-azure-cli) | Provisioning and lifecycle hooks; use current supported versions |
-| PowerShell 7 | Windows hooks and cross-platform preflight checks |
-| Bash, jq and curl on Linux/macOS | POSIX hooks and dependency bootstrap |
-| Git | Fetching selected, pinned application sources |
-| Python 3.12 with pip and venv | Validation, composition and service configuration |
-| Foundry agents azd extension (`azure.ai.agents`) | Hosted deployment; install with `azd extension install azure.ai.agents` if absent |
+Set up the [deployment computer](deployment-prerequisites.md#deployment-computer).
+For a hosted agent, install the extension with `azd extension install azure.ai.agents`.
 
 Replace every `<placeholder>` with your approved value before you run a command.
 
@@ -401,8 +365,7 @@ and its reviewed application definition.
 
 Before provisioning, confirm two additional permissions:
 
-- The deployment identity can create Entra app registrations and assign application roles.
-  Azure resource roles do not grant these directory permissions.
+- The deployment identity has the [Agent App MCP Server directory permissions](deployment-prerequisites.md#full-stack).
 - The SQL owner has approved the datasource and database read access.
 
 Set both inputs:
@@ -495,7 +458,7 @@ Run both from the project root with the same azd environment selected.
 
 #### Before you deploy
 
-Confirm the deployment identity has the [required access](#prerequisites) on
+Confirm the deployment identity has the [required access](deployment-prerequisites.md) on
 the selected Foundry project and Azure resources.
 See [hosted identities](hosted-agents.md) for the exact role scopes.
 

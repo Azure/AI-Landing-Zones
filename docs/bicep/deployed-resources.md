@@ -88,7 +88,7 @@ can also differ from native Bicep defaults.
 |---|---|---|---|
 | AI Foundry account (Cognitive Services `kind=AIServices`) | ✅ | `deployAiFoundry` | S0; billed only per token |
 | AI Foundry project | ✅ | `deployAfProject` | Created inside the account |
-| Model deployment: chat | ✅ | `modelDeploymentList[0]` | `gpt-5-nano`, GlobalStandard, capacity 40 |
+| Model deployment: chat | ✅ | `modelDeploymentList[0]` | `gpt-5-nano`, GlobalStandard, declared capacity 100 (empty-list foundation fallback: 40) |
 | Model deployment: embeddings | ✅ | `modelDeploymentList[1]` | `text-embedding-3-large`, version 1, GlobalStandard, declared capacity 100 (empty-list foundation fallback: 10) |
 | Grounding with Bing | 🟧 | `deployGroundingWithBing` | Root defaults off; when selected, billed per query |
 | Foundry-dedicated AI Search | ✅ 🔧 | `deployAAfAgentSvc` / `aiSearchResourceId` | Standard SKU, **1 partition × 1 replica** (scale up for AI Search read/write SLA) |

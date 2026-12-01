@@ -109,8 +109,8 @@ def check_lifecycle_navigation(page, base, screenshots):
             expected = {
                 "Plan": ["Deployment choices", "Design checklist", "Network design",
                          "Sizing & cost planner", "Regional considerations"],
-                "Reference": ["Deployment settings", "Resource naming", "Validated releases",
-                              "Engineering workflow"],
+                "Reference": ["Deployment prerequisites", "Deployment settings", "Resource naming",
+                              "Validated releases", "Engineering workflow"],
             }[name]
             assert [label.strip() for label in actual] == expected, (name, actual)
         if name == "Deploy":
@@ -134,6 +134,7 @@ def check_lifecycle_navigation(page, base, screenshots):
 
     routes = (
         ("agent-landing-zone/get-started/", ("Agent Landing Zone",)),
+        ("agent-landing-zone/deployment-prerequisites/", ("Agent Landing Zone", "Reference")),
         ("agent-landing-zone/validated-releases/", ("Agent Landing Zone", "Reference")),
         ("agent-landing-zone/planning/", ("Agent Landing Zone", "Plan")),
         ("bicep/regional-considerations/", ("Agent Landing Zone", "Plan")),
@@ -176,6 +177,16 @@ def check_lifecycle_navigation(page, base, screenshots):
             active = active_item.locator(":scope > a.md-nav__link--active")
             expect(active).to_have_count(1)
             assert active.evaluate("element => new URL(element.href).pathname === location.pathname"), path
+            if width == 1440 and path in (
+                "agent-landing-zone/get-started/",
+                "agent-landing-zone/deploy-full-stack/",
+                "agent-landing-zone/deploy-infra-only/",
+                "agent-landing-zone/deploy-terraform-full-stack/",
+                "agent-landing-zone/deploy-terraform-infra-only/",
+            ):
+                expect(page.locator("article").get_by_role(
+                    "link", name="Deployment prerequisites", exact=True
+                )).to_have_attribute("href", "../deployment-prerequisites/")
             if path in ("agent-landing-zone/deploy-full-stack/",
                         "agent-landing-zone/deploy-terraform-full-stack/"):
                 content = page.locator(".md-content__inner")

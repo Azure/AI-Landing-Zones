@@ -84,9 +84,8 @@ resource group. Backend settings are separate from workload parameters:
 | `ARM_ENVIRONMENT` | Canonical `public`, `usgovernment` or `china`. Qualified from CLI metadata or explicitly selected for process credentials |
 
 The state key is `agent-landing-zone/${AZURE_ENV_NAME}.tfstate`.
-AzureAD Blob authentication requires account **Reader** for metadata and
-container **Storage Blob Data Contributor**. The workload does not bootstrap
-the backend or include it in `azd down`.
+Use Microsoft Entra ID for Blob authentication. See [Terraform state access](deployment-prerequisites.md#terraform-state).
+The workload does not bootstrap the backend or include it in `azd down`.
 
 Native azd disables state locking. Shared and production environments require
 one authorized writer with queued, non-canceling execution per actual state
@@ -209,22 +208,7 @@ Hosted image preparation remains part of application deployment.
 
 #### Resource group permissions
 
-- **Existing groups:** Contributor on each target covers resource management
-  and `Microsoft.Resources/deployments/*`, not RBAC grants or data access.
-  Splitting existing groups does not itself require subscription Owner or
-  subscription-scope deployment permission.
-- **Creating missing groups:** `CREATE_RESOURCE_GROUPS=true` additionally needs
-  `Microsoft.Resources/subscriptions/resourceGroups/write` at subscription
-  scope. A scoped custom role can grant that action. Subscription Contributor
-  is broader, not a universal prerequisite.
-- **RBAC:** the deploying identity needs
-  `Microsoft.Authorization/roleAssignments/write` at each assignment scope,
-  for example through Role Based Access Control Administrator, subject to its
-  conditions. Creating a group does not automatically grant this access.
-- **Service configuration:** keep the required Foundry, Search, App
-  Configuration, Key Vault and other service-specific data-plane roles.
-  Management-plane Contributor does not replace them. External network/DNS
-  resources require their owners' scoped permissions.
+Use the [Azure permissions checklist](deployment-prerequisites.md#azure-permissions) for existing groups, group creation, role assignments and shared resources.
 
 Resource-group Contributor and scoped RBAC administration do not grant Entra
 directory reads. For platform-output client-ID discovery, restricted automation

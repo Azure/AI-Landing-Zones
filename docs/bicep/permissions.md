@@ -157,26 +157,7 @@ describes the separate hosted retrieval identity integration.
 
 ## Deployment operator and pipeline
 
-An administrator must authorize resource deployment and role assignment
-**before** provisioning. Runtime roles do not supply these permissions.
-
-| Operation | Access to arrange |
-| --- | --- |
-| Deploy resources | Contributor-equivalent deployment actions on each approved destination and any required parent/shared scope. Creating missing groups also requires subscription-level resource-group creation permission. |
-| Create role assignments | Scoped role-assignment authority wherever Bicep or hosted hooks create grants. Contributor alone cannot create role assignments. |
-| Configure and build | App Configuration Data Owner; the selected Key Vault secret-management, Search configuration/index, model and registry/build permissions. Bicep grants selected service roles to the configured executor, but the operator must already be able to deploy those assignments. |
-| Author hosted agents | Foundry User-equivalent authoring on the exact project, plus account read access. The default Bicep configuration grants Foundry Project Manager when hosted prerequisites and `grantHostedAgentProjectManager` are enabled; disabling that grant requires separately arranged authoring access. |
-
-Foundry roles might still display their former **Azure AI** names during the
-service rename. Cognitive Services User/OpenAI User alone do not authorize
-hosted-agent authoring. A subscription Owner assignment is not the default
-solution to a missing data-plane permission.
-
-Default Agent environments use separate Foundry/root, application and network
-resource groups. Review the [destination scopes](../agent-landing-zone/configuration.md#resource-group-destinations)
-and, for pipelines, the [service-connection permissions](../agent-landing-zone/azure-devops.md).
-Reused resources can require additional owner-approved grants outside those
-groups.
+For the permissions to provision resources, configure services or publish an agent, use [Deployment prerequisites](../agent-landing-zone/deployment-prerequisites.md). The runtime roles on this page do not grant the operator that access.
 
 <span id="jumpbox-vm-role-assignments"></span>
 
