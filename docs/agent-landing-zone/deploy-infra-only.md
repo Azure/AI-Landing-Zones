@@ -421,6 +421,22 @@ not a documented Key Vault secret. Missing credentials need an authorized
 administrator's approved reset procedure. Never expose passwords in shell
 history or logs.
 
+With `DEPLOY_JUMPBOX=true` and `DEPLOY_SOFTWARE=true`, both Bicep and Terraform
+use the installer at `scripts/infra/install.ps1` in `Azure/agent-landing-zone`,
+pinned to the umbrella release in root `manifest.json.tag`. The installer
+clones that same repository and release into `C:\github\ai-lz`, initializes an
+azd environment there, and reads that checkout's component manifest. The
+`infra.source` entry records foundation provenance only. GitHub download and
+clone hosts remain part of the jumpbox firewall allow-list.
+
+Installer fixes ship with an umbrella release. Deploy a published tag that
+contains the installer, not an older tag with a locally modified template.
+The installer logs core failures and may skip optional tools or component
+clones when its time budget is low. Check the Custom Script Extension status
+and transcript at `C:\WindowsAzure\Logs\CMFAI_CustomScriptExtension.txt` before
+using the environment. This bootstrap does not transfer your workstation's
+reviewed inputs, private outputs or Terraform state.
+
 Install the [deployment prerequisites](deploy-full-stack.md#prerequisites).
 Docker is not installed by default and is unnecessary for ACR Task pool builds.
 The VM's managed identity still needs the required scoped configuration/build
