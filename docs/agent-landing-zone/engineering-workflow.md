@@ -2,7 +2,7 @@
 
 This page tells you how maintainers, contributors and agents work together on Agent Landing Zone. Use it to take one feature from an issue to a validated release.
 
-The workflow combines a [Kanban](https://learn.microsoft.com/devops/plan/what-is-kanban) board, [GitFlow](https://nvie.com/posts/a-successful-git-branching-model/) branching and [spec-driven development](https://github.blog/ai-and-ml/generative-ai/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/) for higher-risk changes, with GitHub Copilot working at each step. Work is pulled from the board when someone has capacity, and releases go out when a set of changes is ready.
+The workflow combines a [Kanban](https://learn.microsoft.com/devops/plan/what-is-kanban) board, [GitFlow](https://nvie.com/posts/a-successful-git-branching-model/) branching and [spec-driven development](https://github.blog/ai-and-ml/generative-ai/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/) for issues labeled `spec-driven`, with GitHub Copilot working at each step. Work is pulled from the board when someone has capacity, and releases go out when a set of changes is ready.
 
 The process applies to these repositories:
 
@@ -121,7 +121,9 @@ for the complete criteria.
 
 Do triage two times each week, or more.
 
-### 4. Plan by risk
+<a id="4-plan-by-risk"></a>
+
+### 4. Plan the work
 
 **Who:** Copilot or a contributor, and the maintainer. **Human approval.** **Status:** Backlog.
 
@@ -336,7 +338,7 @@ Use a hotfix only when the **Latest** release has a defect that blocks users or 
 These practices apply to every change, in all five repositories:
 
 - **Human approval at the gates.** A maintainer approves the direction, the plan or spec, each PR and each release. Agents propose and implement. They do not publish releases or approve their own work, and they merge only Code Quality maintenance PRs that passed the quality gate.
-- **Effort in proportion to risk.** Low-risk changes use an issue and a PR. Higher-risk changes use a spec, and decisions that are hard to reverse use an ADR.
+- **Choose the planning path.** Use Spec Kit for issues labeled `spec-driven` and a short plan in the implementation PR for other issues. Record hard-to-reverse architecture decisions in an ADR, regardless of the path.
 - **Protected branches.** Rulesets protect `main` and `develop` from deletion and force pushes, and every change arrives through a PR. Only `release/x.y.z` branches can merge to `main`. Version tags `v*` cannot be moved or deleted.
 - **Required quality gate.** The `quality-gate` check must pass before a PR merges to `develop` or `main`. It runs each repository's tests, lint, build and contract checks, and it validates the agents and skills.
 - **Copilot code review.** The maintainer requests a Copilot code review on each PR before reviewing it.
