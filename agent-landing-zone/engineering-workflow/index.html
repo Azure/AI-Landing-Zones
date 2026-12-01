@@ -1462,10 +1462,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#4-plan-by-risk" class="md-nav__link">
+  <a href="#4-plan-the-work" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Plan by risk
+        4. Plan the work
       
     </span>
   </a>
@@ -5857,10 +5857,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#4-plan-by-risk" class="md-nav__link">
+  <a href="#4-plan-the-work" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Plan by risk
+        4. Plan the work
       
     </span>
   </a>
@@ -6015,7 +6015,7 @@
 
 <h1 id="engineering-workflow">Engineering workflow</h1>
 <p>This page tells you how maintainers, contributors and agents work together on Agent Landing Zone. Use it to take one feature from an issue to a validated release.</p>
-<p>The workflow combines a <a href="https://learn.microsoft.com/devops/plan/what-is-kanban">Kanban</a> board, <a href="https://nvie.com/posts/a-successful-git-branching-model/">GitFlow</a> branching and <a href="https://github.blog/ai-and-ml/generative-ai/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/">spec-driven development</a> for higher-risk changes, with GitHub Copilot working at each step. Work is pulled from the board when someone has capacity, and releases go out when a set of changes is ready.</p>
+<p>The workflow combines a <a href="https://learn.microsoft.com/devops/plan/what-is-kanban">Kanban</a> board, <a href="https://nvie.com/posts/a-successful-git-branching-model/">GitFlow</a> branching and <a href="https://github.blog/ai-and-ml/generative-ai/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/">spec-driven development</a> for issues labeled <code>spec-driven</code>, with GitHub Copilot working at each step. Work is pulled from the board when someone has capacity, and releases go out when a set of changes is ready.</p>
 <p>The process applies to these repositories:</p>
 <ul>
 <li><code>Azure/agent-landing-zone</code> (main repository)</li>
@@ -6164,7 +6164,8 @@ maintainer's final decision. See the
 <a href="https://github.com/Azure/agent-landing-zone/blob/main/.github/workflows/issue-triage.md">triage workflow</a>
 for the complete criteria.</p>
 <p>Do triage two times each week, or more.</p>
-<h3 id="4-plan-by-risk">4. Plan by risk</h3>
+<p><a id="4-plan-by-risk"></a></p>
+<h3 id="4-plan-the-work">4. Plan the work</h3>
 <p><strong>Who:</strong> Copilot or a contributor, and the maintainer. <strong>Human approval.</strong> <strong>Status:</strong> Backlog.</p>
 <p>Prepare a plan for the work. Use the current <code>spec-driven</code> label to select
 the path. The maintainer answers questions and approves the spec before
@@ -6354,7 +6355,7 @@ Tell what you validated and what you could not validate.
 <p>These practices apply to every change, in all five repositories:</p>
 <ul>
 <li><strong>Human approval at the gates.</strong> A maintainer approves the direction, the plan or spec, each PR and each release. Agents propose and implement. They do not publish releases or approve their own work, and they merge only Code Quality maintenance PRs that passed the quality gate.</li>
-<li><strong>Effort in proportion to risk.</strong> Low-risk changes use an issue and a PR. Higher-risk changes use a spec, and decisions that are hard to reverse use an ADR.</li>
+<li><strong>Choose the planning path.</strong> Use Spec Kit for issues labeled <code>spec-driven</code> and a short plan in the implementation PR for other issues. Record hard-to-reverse architecture decisions in an ADR, regardless of the path.</li>
 <li><strong>Protected branches.</strong> Rulesets protect <code>main</code> and <code>develop</code> from deletion and force pushes, and every change arrives through a PR. Only <code>release/x.y.z</code> branches can merge to <code>main</code>. Version tags <code>v*</code> cannot be moved or deleted.</li>
 <li><strong>Required quality gate.</strong> The <code>quality-gate</code> check must pass before a PR merges to <code>develop</code> or <code>main</code>. It runs each repository's tests, lint, build and contract checks, and it validates the agents and skills.</li>
 <li><strong>Copilot code review.</strong> The maintainer requests a Copilot code review on each PR before reviewing it.</li>
