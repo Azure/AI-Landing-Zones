@@ -13,7 +13,7 @@
       
       
       
-        <link rel="prev" href="../troubleshooting/">
+        <link rel="prev" href="../deployment-prerequisites/">
       
       
         <link rel="next" href="../resource-naming/">
@@ -1243,6 +1243,34 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deployment-prerequisites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment prerequisites
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -7016,9 +7044,8 @@ resource group. Backend settings are separate from workload parameters:</p>
 </tbody>
 </table>
 <p>The state key is <code>agent-landing-zone/${AZURE_ENV_NAME}.tfstate</code>.
-AzureAD Blob authentication requires account <strong>Reader</strong> for metadata and
-container <strong>Storage Blob Data Contributor</strong>. The workload does not bootstrap
-the backend or include it in <code>azd down</code>.</p>
+Use Microsoft Entra ID for Blob authentication. See <a href="../deployment-prerequisites/#terraform-state">Terraform state access</a>.
+The workload does not bootstrap the backend or include it in <code>azd down</code>.</p>
 <p>Native azd disables state locking. Shared and production environments require
 one authorized writer with queued, non-canceling execution per actual state
 identity. This is an access/execution control, not backend locking. See the
@@ -7176,24 +7203,7 @@ resource-group-scoped root and scoped modules. Terraform uses its repository-own
 composition. Do not replace the lifecycle with three manual deployments.
 Hosted image preparation remains part of application deployment.</p>
 <h4 id="resource-group-permissions">Resource group permissions</h4>
-<ul>
-<li><strong>Existing groups:</strong> Contributor on each target covers resource management
-  and <code>Microsoft.Resources/deployments/*</code>, not RBAC grants or data access.
-  Splitting existing groups does not itself require subscription Owner or
-  subscription-scope deployment permission.</li>
-<li><strong>Creating missing groups:</strong> <code>CREATE_RESOURCE_GROUPS=true</code> additionally needs
-  <code>Microsoft.Resources/subscriptions/resourceGroups/write</code> at subscription
-  scope. A scoped custom role can grant that action. Subscription Contributor
-  is broader, not a universal prerequisite.</li>
-<li><strong>RBAC:</strong> the deploying identity needs
-  <code>Microsoft.Authorization/roleAssignments/write</code> at each assignment scope,
-  for example through Role Based Access Control Administrator, subject to its
-  conditions. Creating a group does not automatically grant this access.</li>
-<li><strong>Service configuration:</strong> keep the required Foundry, Search, App
-  Configuration, Key Vault and other service-specific data-plane roles.
-  Management-plane Contributor does not replace them. External network/DNS
-  resources require their owners' scoped permissions.</li>
-</ul>
+<p>Use the <a href="../deployment-prerequisites/#azure-permissions">Azure permissions checklist</a> for existing groups, group creation, role assignments and shared resources.</p>
 <p>Resource-group Contributor and scoped RBAC administration do not grant Entra
 directory reads. For platform-output client-ID discovery, restricted automation
 can instead supply <code>AGENTLZ_COMPONENT_IDENTITIES</code> as a nonsecret JSON map of

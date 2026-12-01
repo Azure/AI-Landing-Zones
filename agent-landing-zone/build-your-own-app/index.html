@@ -1249,6 +1249,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../deployment-prerequisites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment prerequisites
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../configuration/" class="md-nav__link">
         
   
@@ -6292,18 +6320,8 @@ tool flag or prompt.</p>
 <p><span id="before-you-start"></span></p>
 <h2 id="prerequisites">Prerequisites</h2>
 <ul>
-<li>Prepare the platform checkout, Python hook dependencies, Azure sign-in and
-  deployment permissions in the <a href="../deploy-full-stack/">full-stack deployment guide</a>.
-  Commands below run from the platform root unless stated otherwise.</li>
-<li>The deployment identity must be able to create scoped role assignments.
-  Private Git sources also require noninteractive read access on the actual
-  runner; Azure sign-in does not authorize Git.</li>
-<li>Hosted components require the runner's Foundry agent-authoring access on the
-  exact project, plus account read access. Review the
-  <a href="../deploy-full-stack/#native-application-provisioning">hosted deployment permissions</a>
-  for the required scopes.</li>
-<li>Private deployments require a connected host with private DNS resolution.
-  An ACR build pool does not provide that host's connectivity.</li>
+<li>Prepare the platform checkout and complete <a href="../deployment-prerequisites/">Deployment prerequisites</a> for the selected components. Run commands from the platform root unless stated otherwise.</li>
+<li>For private Git sources, give the runner noninteractive read access. Azure sign-in does not authorize Git.</li>
 <li>For a different application, create a <strong>new azd environment</strong> through the
   deployment guide and select its definition before provisioning.</li>
 </ul>

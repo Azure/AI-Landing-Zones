@@ -1599,6 +1599,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../deployment-prerequisites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment prerequisites
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../configuration/" class="md-nav__link">
         
   
@@ -6220,9 +6248,7 @@ own application. To deploy the Agent Application now, use
 the <a href="../deploy-full-stack/">Deploy full stack</a> guide.</p>
 <p><span id="before-you-start"></span></p>
 <h2 id="prerequisites">Prerequisites</h2>
-<p>Complete the <a href="../deploy-full-stack/#prerequisites">permissions and tooling prerequisites</a>.
-The deployment requires Git, Azure CLI, azd, PowerShell 7, Python and the
-platform hook dependencies.
+<p>Complete <a href="../deployment-prerequisites/">Deployment prerequisites</a>. Skip <strong>Terraform state</strong> and <strong>Full stack</strong>.
 Review the <a href="../../bicep/deployed-resources/">resource inventory and cost scenarios</a>
 and <a href="../../bicep/regional-considerations/">regional capacity caveats</a>.
 Infrastructure-only still creates billable resources.</p>
@@ -6592,12 +6618,9 @@ The password comes from the secure <code>vmAdminPassword</code> provisioning inp
 not a documented Key Vault secret. Missing credentials need an authorized
 administrator's approved reset procedure. Never expose passwords in shell
 history or logs.</p>
-<p>Install the <a href="../deploy-full-stack/#prerequisites">deployment prerequisites</a>.
-Docker is not installed by default and is unnecessary for ACR Task pool builds.
-The VM's managed identity still needs the required scoped configuration/build
-roles. Hosted authoring requires Foundry User on the exact project and
-account read access, not broader subscription or resource-group Owner.
-Allow new grants to propagate.</p>
+<p>Set up the jumpbox as a <a href="../deployment-prerequisites/#deployment-computer">deployment computer</a>.
+If you switch to its managed identity, check <a href="../deployment-prerequisites/#azure-permissions">Azure permissions</a> for that identity and allow new grants to propagate.
+Docker is not installed by default and is unnecessary for ACR Tasks builds.</p>
 <p>Then continue with the same-environment procedure below.
 For Terraform, preserve its additional records through
 <a href="../deploy-terraform-infra-only/#complete-deferred-private-configuration">deferred private configuration</a>.</p>

@@ -1427,6 +1427,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../deployment-prerequisites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment prerequisites
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../configuration/" class="md-nav__link">
         
   
@@ -5902,21 +5930,12 @@ For the default Bicep provider, use
 <a href="../terraform/">Terraform templates</a> explains composition, ownership and
 <a href="../terraform/#validation-scope">validation scope</a>.</p>
 <h2 id="prerequisites">Prerequisites</h2>
-<p>Meet the <a href="../deploy-terraform-infra-only/#prerequisites">Terraform foundation prerequisites</a>
-and the shared <a href="../deploy-full-stack/#prerequisites">application, identity and tooling prerequisites</a>.
-Keep the Python environment active. Hosted deployment needs the Foundry agents
-azd extension and the required authoring/runtime permissions.
-Arrange application sign-in, tenant consent and access to component source
-repositories separately from Azure resource deployment.</p>
+<p>Complete <a href="../deployment-prerequisites/">Deployment prerequisites</a>, including <strong>Terraform state</strong> and <strong>Full stack</strong>. Keep the Python environment active for the lifecycle hooks.</p>
 <p>The bundled hosted path combines user-delegated Foundry invocation with native
 Search permission evaluation. Configure <a href="../application-auth/">UI sign-in, delegated Search consent
 and document authorization</a> before onboarding users.
 Bicep and Terraform use the same application configuration and per-user access
 checks; anonymous or workload identity is not a fallback for source permissions.</p>
-<p>Private deployments need a connected deployment host and, for the remote
-private-registry build path, the approved ACR Tasks VNet pool. The pool does
-not provide private connectivity to the deployment host.
-Review <a href="../network-isolation/">network design</a>, quotas and recurring costs.</p>
 <p>Replace every <code>&lt;placeholder&gt;</code> with an approved value before running a command.</p>
 <h2 id="procedure">Procedure</h2>
 <h3 id="step-1-prepare-the-terraform-environment">Step 1: Prepare the Terraform environment</h3>

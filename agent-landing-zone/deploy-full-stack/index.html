@@ -1783,6 +1783,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../deployment-prerequisites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment prerequisites
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../configuration/" class="md-nav__link">
         
   
@@ -6648,48 +6676,7 @@ You can also use it to add the application to a compatible, configured Agent fou
 earlier execution model.</p>
 <h2 id="prerequisites">Prerequisites</h2>
 <h3 id="prepare-azure-access">Prepare Azure access</h3>
-<p>Ask your Azure administrator to confirm the following access for the deployment identity:</p>
-<table>
-<thead>
-<tr>
-<th>Task</th>
-<th>Required access</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Create Azure resources</td>
-<td>Contributor at the deployment scopes</td>
-</tr>
-<tr>
-<td>Assign resource roles</td>
-<td><code>Microsoft.Authorization/roleAssignments/write</code>, for example through Role Based Access Control Administrator</td>
-</tr>
-<tr>
-<td>Configure service data</td>
-<td>The service-specific data roles listed in <a href="../../bicep/permissions/">default hosted permissions</a></td>
-</tr>
-<tr>
-<td>Publish the hosted agent</td>
-<td>Foundry project authoring access, such as Foundry User, plus account read access</td>
-</tr>
-<tr>
-<td>Use shared networks, DNS or monitoring</td>
-<td>Permission at each shared resource's required scope</td>
-</tr>
-</tbody>
-</table>
-<p>Subscription Owner is not required if the assigned roles cover these tasks.
-See <a href="../configuration/#resource-group-permissions">resource group permissions</a> for the scope requirements.</p>
-<p>Confirm these subscription requirements before you start:</p>
-<ul>
-<li>The required Responsible AI terms are accepted.</li>
-<li>The required Azure resource providers are registered.</li>
-<li>The selected region supports the services and models.</li>
-<li>The subscription has enough quota for the selected resources.</li>
-</ul>
-<p>Use <a href="../../bicep/regional-considerations/">regional considerations</a> to check service limits.
-Automated checks cannot guarantee regional capacity.</p>
+<p>Complete <a href="../deployment-prerequisites/">Deployment prerequisites</a>, including the <strong>Full stack</strong> section. Skip <strong>Terraform state</strong> for Bicep.</p>
 <h3 id="prepare-application-sign-in">Prepare application sign-in</h3>
 <p>Follow the <a href="../application-auth/#configure-login-in-order">ordered login setup</a>.
 Complete its registration and consent steps before provisioning.
@@ -6703,46 +6690,8 @@ For example, the audience <code>https://ai.azure.com</code> gives the scope
 <p>Do not use the UI login scope, <code>api://&lt;client-id&gt;/user_impersonation</code>, as the Foundry scope.
 Azure resource deployment does not grant tenant consent.</p>
 <h3 id="prepare-a-deployment-computer">Prepare a deployment computer</h3>
-<p>For a private deployment, use a computer connected to the Azure virtual network (VNet).
-It can connect directly or through a virtual private network (VPN).
-It must resolve private service hostnames.</p>
-<p>The Azure Container Registry (ACR) Tasks build pool builds images.
-It does not give your deployment computer access to the private network.</p>
-<p>Install the tools below on the computer that will run the deployment:</p>
-<table>
-<thead>
-<tr>
-<th>Tool</th>
-<th>Required for</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd">Azure Developer CLI (<code>azd</code>)</a> and <a href="https://learn.microsoft.com/cli/azure/install-azure-cli">Azure CLI (<code>az</code>)</a></td>
-<td>Provisioning and lifecycle hooks; use current supported versions</td>
-</tr>
-<tr>
-<td>PowerShell 7</td>
-<td>Windows hooks and cross-platform preflight checks</td>
-</tr>
-<tr>
-<td>Bash, jq and curl on Linux/macOS</td>
-<td>POSIX hooks and dependency bootstrap</td>
-</tr>
-<tr>
-<td>Git</td>
-<td>Fetching selected, pinned application sources</td>
-</tr>
-<tr>
-<td>Python 3.12 with pip and venv</td>
-<td>Validation, composition and service configuration</td>
-</tr>
-<tr>
-<td>Foundry agents azd extension (<code>azure.ai.agents</code>)</td>
-<td>Hosted deployment; install with <code>azd extension install azure.ai.agents</code> if absent</td>
-</tr>
-</tbody>
-</table>
+<p>Set up the <a href="../deployment-prerequisites/#deployment-computer">deployment computer</a>.
+For a hosted agent, install the extension with <code>azd extension install azure.ai.agents</code>.</p>
 <p>Replace every <code>&lt;placeholder&gt;</code> with your approved value before you run a command.</p>
 <p>Blocks marked <code>bash</code> use Bash syntax.
 In PowerShell, join lines that end with <code>\</code> and remove those backslashes.
@@ -6967,8 +6916,7 @@ Use the <a href="../agent-app-mcp/#use-the-coordinated-platform-source">coordina
 and its reviewed application definition.</p>
 <p>Before provisioning, confirm two additional permissions:</p>
 <ul>
-<li>The deployment identity can create Entra app registrations and assign application roles.
-  Azure resource roles do not grant these directory permissions.</li>
+<li>The deployment identity has the <a href="../deployment-prerequisites/#full-stack">Agent App MCP Server directory permissions</a>.</li>
 <li>The SQL owner has approved the datasource and database read access.</li>
 </ul>
 <p>Set both inputs:</p>
@@ -7069,7 +7017,7 @@ For private package feeds, follow the
 </ol>
 <p>Run both from the project root with the same azd environment selected.</p>
 <h4 id="before-you-deploy">Before you deploy</h4>
-<p>Confirm the deployment identity has the <a href="#prerequisites">required access</a> on
+<p>Confirm the deployment identity has the <a href="../deployment-prerequisites/">required access</a> on
 the selected Foundry project and Azure resources.
 See <a href="../hosted-agents/">hosted identities</a> for the exact role scopes.</p>
 <p>Review the resources, public access, routes and role assignments before approving provisioning.

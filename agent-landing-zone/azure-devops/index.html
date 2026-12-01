@@ -1515,6 +1515,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../deployment-prerequisites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment prerequisites
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../configuration/" class="md-nav__link">
         
   
@@ -6209,40 +6237,8 @@ service principal object ID</strong>, not its application/client ID or app-regis
 object ID. Set <code>AZURE_PRINCIPAL_TYPE=ServicePrincipal</code>; the default parameter type
 is <code>User</code>. Review deployment and data-plane permissions separately from
 subscription read access.</p>
-<p>Have an administrator approve these minimum roles:</p>
-<table>
-<thead>
-<tr>
-<th>Identity</th>
-<th>Required access to review</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Deployment service principal</td>
-<td>Contributor for resource deployment plus scoped role-assignment authority (for example User Access Administrator) wherever Bicep and hooks create grants. Subscription-scope deployments, provider registration and hub/shared resources can require additional scope; use the foundation guide's scope review. Do not solve data-plane denials by adding Owner.</td>
-</tr>
-<tr>
-<td>Deployment service principal, configuration/build operations</td>
-<td>App Configuration Data Owner for publishing settings; required Key Vault secret access when resolving references; Search service/index configuration permissions and the Foundry configuration/model/deployment actions used by the enabled hooks. ACR Tasks build/run and registry/Container Apps update permissions must also be authorized. These are separate from ARM Contributor. Check the effective grants from Bicep for the explicit principal and add only missing scoped roles.</td>
-</tr>
-<tr>
-<td>Deployment service principal, hosted authoring</td>
-<td>Foundry User on the exact project, plus account read access; authority to create the scoped runtime assignments in the <a href="../hosted-agents/#bootstrap-the-agents-runtime-access">hosted access plan</a>. Cognitive Services Contributor/OpenAI User alone do not grant hosted-agent data-plane authoring.</td>
-</tr>
-<tr>
-<td>Runtime managed identities</td>
-<td><a href="../build-your-own-app/#capability-profiles">Capability-profile roles</a> and separate <a href="../hosted-agents/#bootstrap-the-agents-runtime-access">hosted project/image-pull/runtime grants</a>. Do not substitute the pipeline identity for the runtime identity.</td>
-</tr>
-<tr>
-<td>Delegated application users</td>
-<td>Application consent, Foundry caller/agent access where applicable, and the intended source/document permissions. Pipeline success grants none of these to users.</td>
-</tr>
-</tbody>
-</table>
-<p>Also confirm service/model availability, quota, provider registration and Responsible
-AI acceptance in each target subscription. Do not set preflight bypass flags to
-work around an unattended failure. Allow RBAC propagation before retrying.</p>
+<p>Complete <a href="../deployment-prerequisites/">Deployment prerequisites</a> for each target subscription. Use the service connection's identity as the deployment identity. Allow role assignments to take effect. Do not bypass a failed preflight check.</p>
+<p>The pipeline identity is not a runtime identity or an application user. Configure <a href="../hosted-agents/#bootstrap-the-agents-runtime-access">runtime grants</a>, <a href="../build-your-own-app/#capability-profiles">capability roles</a> and <a href="../application-auth/">user access</a> separately.</p>
 <h4 id="complete-the-application-sign-in-setup-separately">Complete the application sign-in setup separately</h4>
 <p>The pipeline service connection authenticates deployment jobs. The UI uses a
 separate Entra application registration and tenant consent, which must be

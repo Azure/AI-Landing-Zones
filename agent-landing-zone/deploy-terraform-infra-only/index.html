@@ -1488,6 +1488,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../deployment-prerequisites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment prerequisites
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../configuration/" class="md-nav__link">
         
   
@@ -5995,23 +6023,13 @@ For the default Bicep path, use
 <a href="../terraform/">Terraform templates</a> explains the architecture and
 <a href="../terraform/#validation-scope">validation scope</a>.</p>
 <h2 id="prerequisites">Prerequisites</h2>
-<p>Complete the shared <a href="../deploy-full-stack/#prerequisites">permissions, tooling and identity prerequisites</a>,
-including Python and the platform hook dependencies. Also install
-<a href="https://developer.hashicorp.com/terraform/install">Terraform</a> at a version
-supported by the checked-in Terraform configuration and AVM dependencies.
+<p>Complete <a href="../deployment-prerequisites/">Deployment prerequisites</a>, including <strong>Terraform state</strong>. Skip <strong>Full stack</strong>.
+Install <a href="https://developer.hashicorp.com/terraform/install">Terraform</a> at a version supported by the checked-in Terraform configuration and AVM dependencies.
 Microsoft documents the native
 <a href="https://learn.microsoft.com/azure/developer/azure-developer-cli/use-terraform-for-azd">azd Terraform provider</a>
 as beta. Use Terraform <strong>1.13.0</strong> and azd <strong>1.37.1</strong>, the versions used for
 verification.</p>
-<p>Arrange remote-state storage and access <strong>before the first provision</strong>, as
-described below. Foundation creation, RBAC and service configuration need
-separate permissions from backend access. Contributor alone does not grant
-role-assignment or service data-plane access.</p>
-<p>Private deployments need a connected runner with private DNS resolution,
-routes and data-plane permissions. It must also reach the state backend and
-approved provider/module registries. An ACR Tasks pool is not the deployment
-host. Review <a href="../network-isolation/">network design</a>, service/model quota
-and the <a href="../sizing-cost-planner/">Sizing &amp; cost planner</a>. Infrastructure-only is still billable.</p>
+<p>Review the <a href="../network-isolation/">network design</a> and <a href="../sizing-cost-planner/">Sizing &amp; cost planner</a>. Infrastructure-only is still billable.</p>
 <p>Commands marked <code>bash</code> use Bash syntax. Replace every <code>&lt;placeholder&gt;</code> with an
 approved value. In PowerShell, remove any Bash continuation backslashes and
 run the command on one line.</p>
@@ -6088,9 +6106,8 @@ before first provision. Preserve existing mappings on retries.</p>
 workload does not create or bootstrap them. Keep the backend outside <strong>every</strong>
 workload resource group and outside the workload's Terraform-managed resources.
 It must remain available after <code>azd down</code>.</p>
-<p>The authorized executor needs <strong>Reader</strong> on the storage account for metadata
-lookup and <strong>Storage Blob Data Contributor</strong> on the state container.
-The backend uses Microsoft Entra ID (AzureAD) Blob authentication. Arrange
+<p>Confirm the executor has <a href="../deployment-prerequisites/#terraform-state">Terraform state access</a>.
+The backend uses Microsoft Entra ID for Blob authentication. Arrange
 network access from each deployment runner, restricted access, retention or
 backups, and an owner-reviewed recovery process.</p>
 <p>Configure the selected azd environment:</p>

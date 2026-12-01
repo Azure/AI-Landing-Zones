@@ -1444,6 +1444,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../deployment-prerequisites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment prerequisites
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../configuration/" class="md-nav__link">
         
   
@@ -6150,11 +6178,7 @@ Foundry, registry, scheduler, workload-egress or connected-runner checks.</p>
 </ul>
 <p>Configure service RBAC and document permissions separately from network access.
 Preserve application authentication, OBO and source access-control lists.
-For hosted-agent authoring, verify the runner's <strong>Foundry User</strong> role on the
-exact project and account read access as described in the
-<a href="../deploy-full-stack/#prepare-azure-access">full-stack prerequisites</a>.
-Do not grant Owner to solve a
-data-plane denial.</p>
+Before publishing a hosted agent from this runner, check its <a href="../deployment-prerequisites/#full-stack">full-stack permissions</a>.</p>
 <p><span id="recover-or-disconnect"></span></p>
 <h3 id="troubleshooting">Troubleshooting</h3>
 <table>

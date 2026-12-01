@@ -1243,6 +1243,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../agent-landing-zone/deployment-prerequisites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment prerequisites
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../agent-landing-zone/configuration/" class="md-nav__link">
         
   
@@ -5917,43 +5945,7 @@ or project connection access does not prove per-user retrieval filtering.
 describes the separate hosted retrieval identity integration.</p>
 <p><span id="executor-role-assignments"></span></p>
 <h2 id="deployment-operator-and-pipeline">Deployment operator and pipeline</h2>
-<p>An administrator must authorize resource deployment and role assignment
-<strong>before</strong> provisioning. Runtime roles do not supply these permissions.</p>
-<table>
-<thead>
-<tr>
-<th>Operation</th>
-<th>Access to arrange</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Deploy resources</td>
-<td>Contributor-equivalent deployment actions on each approved destination and any required parent/shared scope. Creating missing groups also requires subscription-level resource-group creation permission.</td>
-</tr>
-<tr>
-<td>Create role assignments</td>
-<td>Scoped role-assignment authority wherever Bicep or hosted hooks create grants. Contributor alone cannot create role assignments.</td>
-</tr>
-<tr>
-<td>Configure and build</td>
-<td>App Configuration Data Owner; the selected Key Vault secret-management, Search configuration/index, model and registry/build permissions. Bicep grants selected service roles to the configured executor, but the operator must already be able to deploy those assignments.</td>
-</tr>
-<tr>
-<td>Author hosted agents</td>
-<td>Foundry User-equivalent authoring on the exact project, plus account read access. The default Bicep configuration grants Foundry Project Manager when hosted prerequisites and <code>grantHostedAgentProjectManager</code> are enabled; disabling that grant requires separately arranged authoring access.</td>
-</tr>
-</tbody>
-</table>
-<p>Foundry roles might still display their former <strong>Azure AI</strong> names during the
-service rename. Cognitive Services User/OpenAI User alone do not authorize
-hosted-agent authoring. A subscription Owner assignment is not the default
-solution to a missing data-plane permission.</p>
-<p>Default Agent environments use separate Foundry/root, application and network
-resource groups. Review the <a href="../../agent-landing-zone/configuration/#resource-group-destinations">destination scopes</a>
-and, for pipelines, the <a href="../../agent-landing-zone/azure-devops/">service-connection permissions</a>.
-Reused resources can require additional owner-approved grants outside those
-groups.</p>
+<p>For the permissions to provision resources, configure services or publish an agent, use <a href="../../agent-landing-zone/deployment-prerequisites/">Deployment prerequisites</a>. The runtime roles on this page do not grant the operator that access.</p>
 <p><span id="jumpbox-vm-role-assignments"></span></p>
 <p>An optional <strong>jumpbox managed identity</strong> is a deployment/configuration runner,
 not the frontend or chat user. Its grants depend on the enabled services and
