@@ -1333,10 +1333,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#sections-by-team" class="md-nav__link">
+  <a href="#who-needs-to-act" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Sections by team
+        Who needs to act
       
     </span>
   </a>
@@ -1504,6 +1504,17 @@
     <span class="md-ellipsis">
       
         Deployment computer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prerequisite-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prerequisite summary
       
     </span>
   </a>
@@ -5836,10 +5847,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#sections-by-team" class="md-nav__link">
+  <a href="#who-needs-to-act" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Sections by team
+        Who needs to act
       
     </span>
   </a>
@@ -6013,6 +6024,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#prerequisite-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prerequisite summary
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -6034,10 +6056,10 @@
 
 
 <h1 id="deployment-prerequisites">Deployment prerequisites</h1>
-<p>Share this page with your Azure, network and identity teams before the first <code>azd provision</code>.
-Each section names the team that does the work. Skip a task when its <strong>Applies when</strong> condition is not true for your deployment.</p>
+<p>Share this page with the Azure RBAC, network and Microsoft Entra administrators before <code>azd provision</code>, or before a different identity runs <code>azd deploy</code>.
+Complete only the sections that apply to your deployment.</p>
 <h2 id="deployment-identity">Deployment identity</h2>
-<p>The <strong>deployment identity</strong> is the identity that runs <code>azd provision</code> and <code>azd deploy</code>. Every Azure permission on this page is for this identity.</p>
+<p>The <strong>deployment identity</strong> is the Azure user or service identity that signs in to run azd. Usually, one identity runs both <code>azd provision</code> and <code>azd deploy</code>. If a different identity will run <code>azd deploy</code>, follow <a href="#another-identity-deploys-the-application">Another identity deploys the application</a>. Unless a section says otherwise, this page uses <strong>deployment identity</strong> to mean the identity that runs <code>azd provision</code>.</p>
 <table>
 <thead>
 <tr>
@@ -6058,31 +6080,46 @@ Each section names the team that does the work. Skip a task when its <strong>App
 <td><code>az ad sp show --id &lt;client-id&gt; --query id -o tsv</code></td>
 </tr>
 <tr>
-<td>Jumpbox with its managed identity</td>
+<td>Jumpbox with a system-assigned managed identity</td>
 <td>The jumpbox managed identity</td>
 <td><code>az vm identity show -g &lt;group&gt; -n &lt;vm&gt; --query principalId -o tsv</code></td>
 </tr>
+<tr>
+<td>Pipeline or jumpbox with a user-assigned managed identity</td>
+<td>The managed identity</td>
+<td><code>az ad sp show --id &lt;client-id&gt; --query id -o tsv</code></td>
+</tr>
 </tbody>
 </table>
-<p>If a different identity runs <code>azd deploy</code> later, see <a href="#another-identity-deploys-the-application">Another identity deploys the application</a>.</p>
 <p>The deployment identity is not an application identity. The template creates the application managed identities and gives them their <a href="../../bicep/permissions/">runtime roles</a>.</p>
 <h2 id="information-to-send-with-the-request">Information to send with the request</h2>
 <p>Send these values to each team:</p>
 <ul>
 <li>Deployment identity: name, object ID and type (<code>User</code> or <code>ServicePrincipal</code>).</li>
 <li>Tenant ID, subscription ID and region (<code>AZURE_LOCATION</code>).</li>
-<li>The three <a href="../configuration/#resource-group-destinations">resource groups</a>: Foundry (<code>AZURE_RESOURCE_GROUP</code>), application (<code>AZURE_APP_RESOURCE_GROUP</code>) and network (<code>AZURE_NETWORK_RESOURCE_GROUP</code>).</li>
+<li>The three deployment resource groups: Foundry (<code>AZURE_RESOURCE_GROUP</code>), application (<code>AZURE_APP_RESOURCE_GROUP</code>) and network (<code>AZURE_NETWORK_RESOURCE_GROUP</code>). See the <a href="#deployment-resource-groups">note below</a> for what each group contains.</li>
 <li>Method: Bicep or Terraform. Scope: full stack or infrastructure only.</li>
 <li>Network: public or private (<code>NETWORK_ISOLATION</code>). List the resources that you reuse from other teams.</li>
 <li>Models: name, version, deployment type and capacity of each item in <a href="../configuration/#model-deployments-and-external-ai-gateway"><code>modelDeploymentList</code></a>.</li>
-<li>Full stack: agent host (Hosted agent or Container Apps), reference web UI and Agent App MCP Server.</li>
+<li>Application choices: choose one agent host (<strong>Hosted agent</strong> or <strong>Container Apps</strong>). Also say <strong>yes</strong> or <strong>no</strong> for the reference web UI and for Agent App MCP Server.</li>
 </ul>
-<h2 id="sections-by-team">Sections by team</h2>
+<p><span id="deployment-resource-groups"></span></p>
+<div class="admonition note">
+<p class="admonition-title">Deployment resource groups</p>
+<p>New environments use three logical resource group destinations by default. Existing environments keep their saved mappings. Two or more destinations can use the same resource group. See <a href="../configuration/#resource-group-destinations">resource group destinations</a> for group names and overrides.</p>
+<ul>
+<li><strong>Foundry</strong> (<code>AZURE_RESOURCE_GROUP</code>): contains Foundry and grounding resources. It is also the root deployment group used by azd.</li>
+<li><strong>Application</strong> (<code>AZURE_APP_RESOURCE_GROUP</code>): contains application resources, including Container Apps, the container registry, App Configuration, Key Vault, application Cosmos DB and monitoring.</li>
+<li><strong>Network</strong> (<code>AZURE_NETWORK_RESOURCE_GROUP</code>): contains network resources created for the workload. Reused VNets, private endpoints and DNS zones can remain in other resource groups.</li>
+</ul>
+<p>A role assigned at a resource group scope applies to resources in that group. It does not grant access to a resource in another group.</p>
+</div>
+<h2 id="who-needs-to-act">Who needs to act</h2>
 <table>
 <thead>
 <tr>
 <th>Section</th>
-<th>Team</th>
+<th>Who needs to act</th>
 <th>Applies when</th>
 </tr>
 </thead>
@@ -6094,7 +6131,7 @@ Each section names the team that does the work. Skip a task when its <strong>App
 </tr>
 <tr>
 <td><a href="#shared-resources">Shared resources</a></td>
-<td>Owner of each reused network, DNS or monitoring resource</td>
+<td>Administrator who manages each reused network, DNS or monitoring resource</td>
 <td>You reuse a resource outside the three resource groups</td>
 </tr>
 <tr>
@@ -6109,183 +6146,134 @@ Each section names the team that does the work. Skip a task when its <strong>App
 </tr>
 <tr>
 <td><a href="#terraform-state">Terraform state</a></td>
-<td>Owner of the Terraform state storage</td>
+<td>Administrator of the Terraform state storage</td>
 <td>Terraform</td>
 </tr>
 <tr>
 <td><a href="#deployment-computer">Deployment computer</a></td>
-<td>The person who deploys</td>
+<td>Person who runs <code>azd</code></td>
 <td>Always</td>
 </tr>
 </tbody>
 </table>
 <h2 id="azure-permissions">Azure permissions</h2>
-<p><strong>Team:</strong> Azure RBAC administrator. Subscription <strong>Owner</strong> is not required.</p>
+<p><strong>Who grants access:</strong> an Azure administrator who can create role assignments at the requested scope. A subscription <strong>Owner</strong>, <strong>Role Based Access Control Administrator</strong> or <strong>User Access Administrator</strong> at that scope can do this. That administrator grants the roles below to the deployment identity. The deployment identity does <strong>not</strong> need the <strong>Owner</strong> role.</p>
 <p>The deployment identity needs two roles:</p>
 <ul>
-<li><strong>Contributor</strong> creates and configures the resources.</li>
-<li><strong>Role Based Access Control Administrator</strong> lets <code>azd provision</code> and <code>azd deploy</code> assign roles to the application managed identities and to the deployment identity. Contributor cannot assign roles. <strong>User Access Administrator</strong> also works, but it gives more access than the deployment needs.</li>
+<li><strong>Contributor</strong> lets <code>azd provision</code> create and configure Azure resources.</li>
+<li><strong>Role Based Access Control Administrator</strong> lets <code>azd provision</code> and <code>azd deploy</code> grant roles to the deployment identity and application managed identities. Contributor cannot grant roles. <strong>User Access Administrator</strong> can also grant roles, but gives the deployment identity broader access-management rights than it needs.</li>
 </ul>
 <p>Choose one option. See <a href="https://learn.microsoft.com/azure/role-based-access-control/role-assignments-portal">how to assign Azure roles</a>.</p>
-<p><strong>Option A (recommended): The administrator creates the resource groups</strong></p>
+<p><strong>Option A (recommended): An administrator creates the resource groups</strong></p>
 <ol>
-<li>Create the three resource groups.</li>
-<li>On each resource group, assign <strong>Contributor</strong> and <strong>Role Based Access Control Administrator</strong> to the deployment identity.</li>
+<li>Ask an Azure administrator who can create resource groups and role assignments to create the three resource groups in the target subscription. A subscription Owner can do both tasks.</li>
+<li>Ask the administrator to assign <strong>Contributor</strong> and <strong>Role Based Access Control Administrator</strong> to the deployment identity on each resource group.</li>
 <li>Before the first <code>azd provision</code>, the person who deploys runs <code>azd env set CREATE_RESOURCE_GROUPS false</code>.</li>
 </ol>
 <p><strong>Option B: The deployment creates the resource groups</strong></p>
-<p>On the subscription, assign <strong>Contributor</strong> and <strong>Role Based Access Control Administrator</strong> to the deployment identity. Subscription scope is necessary because you cannot assign a role on a resource group that does not exist yet.</p>
+<p>Ask an Azure administrator who can create role assignments to assign <strong>Contributor</strong> and <strong>Role Based Access Control Administrator</strong> to the deployment identity at subscription scope. The deployment identity needs these roles at subscription scope because it creates the resource groups and assigns roles before those groups exist.</p>
 <h3 id="additional-azure-roles">Additional Azure roles</h3>
-<table>
-<thead>
-<tr>
-<th>Applies when</th>
-<th>Assign to the deployment identity</th>
-<th>Scope</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Hosted agent and <code>GRANT_HOSTED_AGENT_PROJECT_MANAGER=false</code>. The default is <code>true</code>, and then the template assigns <strong>Foundry Project Manager</strong>.</td>
-<td><strong>Foundry User</strong></td>
-<td>Foundry project</td>
-</tr>
-<tr>
-<td>Your organization uses a custom role instead of Contributor, and the role does not allow Azure Container Registry (ACR) Tasks</td>
-<td><strong>Container Registry Tasks Contributor</strong></td>
-<td>Container registry in the application resource group</td>
-</tr>
-</tbody>
-</table>
+<p>| Applies when | Role | Scope | Why it is needed |
+| --- | --- | --- |
+| You deploy a Hosted agent, set <code>GRANT_HOSTED_AGENT_PROJECT_MANAGER=false</code>, and the deployment identity does not already have <strong>Foundry User</strong> on the project. | <strong>Foundry User</strong> | Foundry project | Lets the deployment identity read and prepare the Hosted agent in the project. |</p>
+<p>By default, <code>GRANT_HOSTED_AGENT_PROJECT_MANAGER=true</code>. The template then assigns <strong>Foundry Project Manager</strong> to the deployment identity on the Foundry project. If you set the variable to <code>false</code>, make sure the identity already has <strong>Foundry User</strong> on that project. If it does not, ask the Foundry administrator to assign the role in the table above.</p>
 <h3 id="roles-the-template-assigns">Roles the template assigns</h3>
-<p>Do not request these roles. During provision, the template assigns them to the deployment identity so that it can configure the services. New role assignments can take several minutes to apply. If a step fails with an authorization error just after provision, wait and run it again.</p>
+<p>When the same identity runs provision and deploy, do not request these roles separately. During provision, the template assigns the listed roles to that identity for the selected services. The last column explains what each role lets the deployment do. If a different identity runs <code>azd deploy</code>, see <a href="#another-identity-deploys-the-application">Another identity deploys the application</a>. New role assignments can take several minutes to apply. If a step fails with an authorization error just after provision, wait and run it again.</p>
 <details>
 <summary>Service roles the template assigns to the deployment identity</summary>
-<table>
-<thead>
-<tr>
-<th>Resource scope</th>
-<th>Roles for the selected service</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>App Configuration store</td>
-<td>App Configuration Data Owner</td>
-</tr>
-<tr>
-<td>Key vault</td>
-<td>Key Vault Contributor, Key Vault Secrets Officer</td>
-</tr>
-<tr>
-<td>Azure AI Search service</td>
-<td>Search Service Contributor, Search Index Data Contributor, Search Index Data Reader</td>
-</tr>
-<tr>
-<td>Workload storage account</td>
-<td>Storage Blob Data Contributor</td>
-</tr>
-<tr>
-<td>Workload Azure Cosmos DB for NoSQL account</td>
-<td>Cosmos DB Built-in Data Contributor</td>
-</tr>
-<tr>
-<td>Foundry account</td>
-<td>Cognitive Services OpenAI User, Cognitive Services User</td>
-</tr>
-<tr>
-<td>Foundry project</td>
-<td>Foundry Project Manager, for a Hosted agent when <code>GRANT_HOSTED_AGENT_PROJECT_MANAGER=true</code></td>
-</tr>
-<tr>
-<td>Speech resource</td>
-<td>Cognitive Services Contributor, Cognitive Services User</td>
-</tr>
-<tr>
-<td>Container registry</td>
-<td>AcrPush, AcrPull</td>
-</tr>
-</tbody>
-</table>
+<p>| Resource scope | Roles for the selected service | Why the deployment needs them |
+| --- | --- |
+| App Configuration store | App Configuration Data Owner | Write the application settings used by deployed components. |
+| Key vault | Key Vault Contributor, Key Vault Secrets Officer | Configure the vault and access secrets required by selected components. |
+| Azure AI Search service | Search Service Contributor, Search Index Data Contributor, Search Index Data Reader | Configure Search and read or update index data used by selected components. |
+| Workload storage account | Storage Blob Data Contributor | Read and write workload blobs used by selected components. |
+| Workload Azure Cosmos DB for NoSQL account | Cosmos DB Built-in Data Contributor | Read and write application data used by selected features. |
+| Foundry account | Cognitive Services OpenAI User, Cognitive Services User | Read the account and use its model deployments during agent setup. |
+| Foundry project | Foundry Project Manager, for a Hosted agent when <code>GRANT_HOSTED_AGENT_PROJECT_MANAGER=true</code> | Create and configure the Hosted agent in the project. |
+| Speech resource | Cognitive Services Contributor, Cognitive Services User | Configure the Speech resource and use it for selected speech features. |
+| Container registry | AcrPush, AcrPull | Push built images and pull them for deployment. |</p>
 </details>
 <h3 id="another-identity-deploys-the-application">Another identity deploys the application</h3>
 <p><strong>Applies when</strong> the infrastructure already exists and a different identity runs only <code>azd deploy</code>, for example an application team pipeline. Skip it when the identity that ran <code>azd provision</code> also runs <code>azd deploy</code>.</p>
-<p><code>azd deploy</code> also changes Azure resources. It builds the images, updates the agent host and assigns runtime roles to the application identities. Provision assigned the service roles only to the identity that ran it. Assign these to the new identity:</p>
+<p><code>azd deploy</code> also changes Azure resources. It builds images, updates the agent host, writes application settings and assigns runtime roles to application identities. Provision assigned its service roles only to the identity that ran it.</p>
+<p>Before deploying, select the same azd environment and application selection that provision created. Run <code>azd env set AZURE_PRINCIPAL_ID &lt;object-id&gt;</code> with the new identity's object ID. For a pipeline service principal or managed identity, also run <code>azd env set AZURE_PRINCIPAL_TYPE ServicePrincipal</code>. These values tell the deploy hooks which identity must receive runtime roles. See <a href="../configuration/#values-set-by-azd-or-by-you">deployment identity inputs</a>.</p>
+<p>Ask an Azure administrator with role-assignment permission to grant the new identity:</p>
 <ol>
-<li><strong>Contributor</strong> and <strong>Role Based Access Control Administrator</strong> on the Foundry and application resource groups.</li>
-<li>Each role in <a href="#roles-the-template-assigns">Roles the template assigns</a>, on the same resource, and each row of <a href="#additional-azure-roles">Additional Azure roles</a> that applies.</li>
-<li><strong>Contributor</strong> on the network resource group, when the deployment created the egress firewall. <code>azd deploy</code> updates the firewall policy rules.</li>
-<li><strong>Cloud Application Administrator</strong>, when you deploy <a href="#agent-app-mcp-server">Agent App MCP Server</a>.</li>
+<li><strong>Contributor</strong> to update the application resources, and <strong>Role Based Access Control Administrator</strong> to assign runtime roles to application identities, on the Foundry and application resource groups.</li>
+<li>The service roles in <a href="#roles-the-template-assigns">Roles the template assigns</a> for the selected services, plus any applicable role in <a href="#additional-azure-roles">Additional Azure roles</a>. Ask the resource administrator to assign them at the listed scopes. Provision granted these roles only to the original identity.</li>
+<li><strong>Contributor</strong> on the network resource group if <code>NETWORK_ISOLATION=true</code> and provision created a deployment-managed firewall policy. <code>azd deploy</code> needs it to reconcile this application's outbound allow rules in <code>AgentLzComponentEgress</code>. The rules allow traffic from selected component subnets to declared destination hostnames, protocols and ports. For example, the supplied orchestrator and ingestion use HTTPS/443 to <code>openaipublic.blob.core.windows.net</code> to download tokenizer data. The hook preserves unrelated rules and does not change the parent firewall policy. For an external policy, it only reports the rules. The network administrator reviews and applies them. See <a href="../configuration/#outbound-access">outbound access</a>.</li>
+<li>The roles in <a href="#shared-resources">Shared resources</a> for any reused resource that the deployment needs to access.</li>
+<li>The Microsoft Entra <strong>Cloud Application Administrator</strong> role only if you deploy <a href="#agent-app-mcp-server">Agent App MCP Server</a>. The deploy hook uses Microsoft Graph to create its API app registration and service principal, then assigns <code>MCP.Invoke</code> to its callers. This role is not required just because the orchestrator or a custom application runs in Container Apps.</li>
 </ol>
 <h2 id="shared-resources">Shared resources</h2>
-<p><strong>Team:</strong> the owner of each reused resource.
-<strong>Applies when</strong> you reuse a resource outside the three resource groups. Roles on the three resource groups do not give access to these resources.</p>
+<p><strong>Who grants access:</strong> ask the administrator who manages each reused resource to grant the listed access to the deployment identity.
+<strong>Applies when</strong> you reuse a resource outside the three deployment groups defined in the <a href="#deployment-resource-groups">note above</a>. Roles on those groups do not give access to an external resource.</p>
 <table>
 <thead>
 <tr>
 <th>You reuse</th>
 <th>Setting</th>
 <th>Assign to the deployment identity</th>
-<th>The owner also</th>
+<th>What the resource team also does</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>A virtual network (VNet)</td>
 <td><code>USE_EXISTING_VNET=true</code> and <code>EXISTING_VNET_RESOURCE_ID</code></td>
-<td><strong>Network Contributor</strong> on the VNet. The template creates subnets in it (<code>DEPLOY_SUBNETS=true</code> by default) and connects private endpoints to them.</td>
+<td><strong>Network Contributor</strong> on the VNet. This lets provision create subnets and attach private endpoints. <code>DEPLOY_SUBNETS=true</code> by default.</td>
 <td>Agrees the <a href="../network-isolation/#allocate-subnets-and-agree-ownership">subnet plan</a></td>
 </tr>
 <tr>
 <td>A resource group for private endpoints</td>
 <td><code>AZURE_PE_RESOURCE_GROUP_NAME</code>, or <code>SIDE_BY_SIDE=false</code> with an existing VNet. <code>SIDE_BY_SIDE=false</code> uses the VNet resource group.</td>
-<td><strong>Network Contributor</strong> on that resource group</td>
+<td><strong>Network Contributor</strong> on that resource group. This lets provision create private endpoints there.</td>
 <td>Checks the <a href="../network-isolation/#multi-resource-group-placement-checklist">placement checklist</a></td>
 </tr>
 <tr>
 <td>A hub VNet for peering</td>
 <td><code>HUB_INTEGRATION_CREATE_HUB_PEERING=true</code></td>
-<td><strong>Network Contributor</strong> on the hub VNet, or a custom role with <code>Microsoft.Network/virtualNetworks/peer/action</code>. See <a href="https://learn.microsoft.com/azure/virtual-network/virtual-network-manage-peering#permissions">peering permissions</a>.</td>
+<td><strong>Network Contributor</strong> on the hub VNet, or a custom role with <code>Microsoft.Network/virtualNetworks/peer/action</code>. This lets provision create the spoke-to-hub peering. See <a href="https://learn.microsoft.com/azure/virtual-network/virtual-network-manage-peering#permissions">peering permissions</a>.</td>
 <td>Creates the hub-to-spoke peering and return routes. See the <a href="../network-isolation/#hub-and-spoke-peering-and-routing-checklist">peering checklist</a>.</td>
 </tr>
 <tr>
 <td>Hub private DNS zones</td>
 <td><code>EXISTING_PRIVATE_DNS_ZONE_&lt;ZONE&gt;_RESOURCE_ID</code></td>
-<td><strong>Private DNS Zone Contributor</strong> on each zone, or a custom role with <code>Microsoft.Network/privateDnsZones/join/action</code></td>
+<td><strong>Private DNS Zone Contributor</strong> on each zone, or a custom role with <code>Microsoft.Network/privateDnsZones/join/action</code>. This lets provision connect private endpoints to the existing zones.</td>
 <td>Links each zone to the VNet or forwards DNS. See the <a href="../network-isolation/#byo-hub-private-dns-checklist">hub DNS checklist</a>.</td>
 </tr>
 <tr>
 <td>DNS records managed by Azure Policy</td>
 <td><code>POLICY_MANAGED_PRIVATE_DNS=true</code></td>
-<td>Nothing</td>
+<td>No role for the deployment identity. Azure Policy creates the DNS records.</td>
 <td>Confirms that the policy creates the records for each zone</td>
 </tr>
 <tr>
 <td>A Log Analytics workspace</td>
 <td><code>EXISTING_LOG_ANALYTICS_WORKSPACE_RESOURCE_ID</code></td>
-<td><strong>Log Analytics Contributor</strong> on the workspace, or a custom role with <code>Microsoft.OperationalInsights/workspaces/read</code> and <code>Microsoft.OperationalInsights/workspaces/sharedKeys/action</code>. The template sends diagnostic logs to the workspace. See <a href="https://learn.microsoft.com/azure/azure-monitor/logs/manage-access#azure-rbac">workspace access</a>.</td>
+<td><strong>Log Analytics Contributor</strong> on the workspace, or a custom role with <code>Microsoft.OperationalInsights/workspaces/read</code> and <code>Microsoft.OperationalInsights/workspaces/sharedKeys/action</code>. The deployment reads the workspace and shared keys to configure diagnostic settings. See <a href="https://learn.microsoft.com/azure/azure-monitor/logs/manage-access#azure-rbac">workspace access</a>.</td>
 <td>Nothing</td>
 </tr>
 <tr>
 <td>An Application Insights resource</td>
 <td><code>EXISTING_APPLICATION_INSIGHTS_RESOURCE_ID</code></td>
-<td><strong>Reader</strong> on the resource. The template reads its connection string to connect Foundry.</td>
+<td><strong>Reader</strong> on the resource. The deployment reads its connection string to connect Foundry.</td>
 <td>Gives you the connection string for <code>EXISTING_APPLICATION_INSIGHTS_CONNECTION_STRING</code></td>
 </tr>
 </tbody>
 </table>
 <h3 id="approve-search-private-links">Approve Search private links</h3>
 <p><strong>Applies when</strong> <code>NETWORK_ISOLATION=true</code> and Foundry IQ uses a native Blob source.
-After provision, an owner of the document storage account and of the Foundry account approves the pending private endpoint connections from Azure AI Search. The workflow does not approve them. Use the <a href="https://learn.microsoft.com/azure/search/search-indexer-howto-access-private#2---approve-the-private-endpoint-connection">approval procedure</a>. See <a href="../configuration/#search-shared-private-links">Search shared private links</a>.</p>
+After provision, an administrator for the document storage account and the Foundry account approves the pending private endpoint connections. Search needs these approvals to read documents over the private links. The workflow does not approve them. Use the <a href="https://learn.microsoft.com/azure/search/search-indexer-howto-access-private#2---approve-the-private-endpoint-connection">approval procedure</a>. See <a href="../configuration/#search-shared-private-links">Search shared private links</a>.</p>
 <h2 id="subscription-and-region">Subscription and region</h2>
-<p><strong>Team:</strong> subscription or platform administrator.</p>
+<p><strong>Who does this:</strong> subscription or platform administrator.</p>
 <ol>
 <li><strong>Budget.</strong> Approve the <a href="../sizing-cost-planner/#estimate">cost estimate</a>. Charges start when provision creates resources.</li>
-<li><strong>Azure Policy.</strong> In the Azure portal, open <strong>Policy &gt; Assignments</strong> and select the subscription. Find policies with the <code>Deny</code> effect that block the plan: region, resource type, SKU, public network access, private DNS or required tags. For each conflict, change the plan or get a <a href="https://learn.microsoft.com/azure/governance/policy/concepts/exemption-structure">policy exemption</a>. A denied resource stops <code>azd provision</code>.</li>
-<li><strong>Model quota.</strong> For each model in <code>modelDeploymentList</code>, check that the region supports its name, version and deployment type. Check that free quota is equal to or more than its <code>sku.capacity</code>. The default models are <code>gpt-5-nano</code> and <code>text-embedding-3-large</code>, with capacity 100 each. Run <code>az cognitiveservices usage list --location &lt;region&gt;</code>. Quota does not reserve capacity. See <a href="../sizing-cost-planner/#models-and-quota">models and quota</a> and <a href="../../bicep/regional-considerations/#recommended-practice">regional considerations</a>.</li>
+<li><strong>Azure Policy.</strong> In the Azure portal, open <strong>Policy &gt; Assignments</strong> and select the subscription. Find policies with the <code>Deny</code> effect that block the plan: region, resource type, SKU, public network access, private DNS or required tags. For each conflict, change the plan or ask a policy administrator with <code>Microsoft.Authorization/policyExemptions/write</code> at the assignment scope to create a <a href="https://learn.microsoft.com/azure/governance/policy/concepts/exemption-structure">policy exemption</a>. A denied resource stops <code>azd provision</code>.</li>
+<li><strong>Model quota.</strong> For each model in <code>modelDeploymentList</code>, check that the region supports its name, version and deployment type. Check that the available quota is at least its <code>sku.capacity</code>. The default models are <code>gpt-5-nano</code> and <code>text-embedding-3-large</code>, with capacity 100 each. Run <code>az cognitiveservices usage list --location &lt;region&gt;</code>. Quota does not reserve capacity. See <a href="../sizing-cost-planner/#models-and-quota">models and quota</a> and <a href="../../bicep/regional-considerations/#recommended-practice">regional considerations</a>.</li>
 <li><strong>Search quota.</strong> Check the Azure AI Search service quota in the region. See <a href="../configuration/#search-region-and-quota">Search region and quota</a>.</li>
-<li><strong>Resource providers.</strong> Register each missing provider for the services you select. Run <code>az provider register --namespace &lt;namespace&gt;</code>, or use <a href="https://learn.microsoft.com/azure/azure-resource-manager/management/resource-providers-and-types#register-resource-provider">the Azure portal</a>. Registration needs <code>&lt;namespace&gt;/register/action</code> on the subscription. Contributor on the subscription has it. The preflight check does not register providers.</li>
-<li><strong>Partner models.</strong> <strong>Applies when</strong> <code>modelDeploymentList</code> has a <a href="https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-from-partners">partner model sold through Azure Marketplace</a>. A user who can buy Marketplace offers accepts the offer in the subscription. Skip this step for Azure OpenAI models, such as <code>gpt-5-nano</code>.</li>
+<li><strong>Resource providers.</strong> Register each missing provider for the services you select. Azure requires registration before it accepts deployments of that provider's resource types. Run <code>az provider register --namespace &lt;namespace&gt;</code>, or use <a href="https://learn.microsoft.com/azure/azure-resource-manager/management/resource-providers-and-types#register-resource-provider">the Azure portal</a>. Registration needs <code>&lt;namespace&gt;/register/action</code> on the subscription. Subscription Contributor includes this action. The preflight check does not register providers.</li>
+<li><strong>Partner models.</strong> <strong>Applies when</strong> <code>modelDeploymentList</code> has a <a href="https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-from-partners">partner model sold through Azure Marketplace</a>. A subscription <strong>Owner</strong> or <strong>Contributor</strong> can accept a public offer or private plan, which makes the model available to deploy. A private offer can also require permission on the billing account. Check the <a href="https://learn.microsoft.com/azure/marketplace/roles-permissions">Marketplace role requirements</a>. Skip this step for Azure OpenAI models, such as <code>gpt-5-nano</code>.</li>
 </ol>
 <h3 id="resource-providers">Resource providers</h3>
 <table>
@@ -6321,14 +6309,13 @@ After provision, an owner of the document storage account and of the Foundry acc
 <p>For a delegated subnet, also check the <strong>VNet subscription</strong>: <code>Microsoft.App</code> for Container Apps, <code>Microsoft.PowerPlatform</code> for Power Platform or <code>Microsoft.Web</code> for App Service integration.</p>
 <p><span id="full-stack"></span></p>
 <h2 id="microsoft-entra-id">Microsoft Entra ID</h2>
-<p><strong>Team:</strong> Microsoft Entra administrator.
-<strong>Applies when</strong> you deploy the full stack with the reference web UI. The steps follow <a href="../application-auth/#configure-login-in-order">Configure login in order</a>.</p>
+<p>Ask the <strong>Microsoft Entra administrator</strong> to complete these steps when you deploy the full stack with the reference web UI. Follow <a href="../application-auth/#configure-login-in-order">Configure login in order</a>.</p>
 <p><strong>Before <code>azd provision</code>:</strong></p>
 <ol>
-<li><strong>Register the UI application.</strong> Create a single-tenant app registration and expose <code>api://&lt;client-id&gt;/user_impersonation</code>. Follow <a href="../application-auth/#1-register-the-ui-application">Register the UI application</a>. A user can do this when the tenant lets users register applications. Otherwise, the user needs the <a href="https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference#application-developer">Application Developer</a> role.</li>
-<li><strong>Add the delegated permissions.</strong> In the UI app registration, open <strong>API permissions</strong>. Add the UI API's delegated <code>user_impersonation</code>. In <code>user_delegated</code> mode (the default), also add the Foundry resource's delegated <code>user_impersonation</code>. Follow <a href="../application-auth/#2-authorize-delegated-foundry-calls">Authorize delegated Foundry calls</a>.</li>
-<li><strong>Grant consent.</strong> When tenant policy requires admin consent, a <strong>Cloud Application Administrator</strong> grants it. Follow <a href="https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent">Grant tenant-wide admin consent</a>.</li>
-<li><strong>Give the Foundry audience.</strong> Give the person who deploys the approved value for <code>HOSTED_AGENT_RESOURCE_SCOPE</code>, for example <code>https://ai.azure.com/.default</code>. An infrastructure-only deployment with a Hosted agent also needs this value before provision.</li>
+<li><strong>Register the UI application.</strong> Create a single-tenant app registration and expose <code>api://&lt;client-id&gt;/user_impersonation</code>. The registration gives the UI an API identity. Follow <a href="../application-auth/#1-register-the-ui-application">Register the UI application</a>. If tenant policy blocks users from creating registrations, the user needs the <a href="https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference#application-developer">Application Developer</a> role to create this one.</li>
+<li><strong>Add the delegated permissions.</strong> In the UI app registration, open <strong>API permissions</strong>. Add the UI API's delegated <code>user_impersonation</code> so signed-in users can call the UI API. In default <code>user_delegated</code> mode, also add Foundry's delegated <code>user_impersonation</code> so the app can call Foundry on the user's behalf. Skip the Foundry permission in <code>service_identity</code> mode. Follow <a href="../application-auth/#2-authorize-delegated-foundry-calls">Authorize delegated Foundry calls</a>.</li>
+<li><strong>Grant consent.</strong> When tenant policy requires it, a <strong>Cloud Application Administrator</strong> grants tenant-wide consent so users do not have to approve these API permissions individually. Follow <a href="https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent">Grant tenant-wide admin consent</a>.</li>
+<li><strong>Give the Foundry audience.</strong> Ask the identity administrator to approve the value for <code>HOSTED_AGENT_RESOURCE_SCOPE</code>, then give it to the person who deploys. The Hosted agent uses this scope to request Foundry access tokens. For example, the audience <code>https://ai.azure.com</code> uses the scope <code>https://ai.azure.com/.default</code>. Follow <a href="../application-auth/#2-authorize-delegated-foundry-calls">the Foundry authorization setup</a>. An infrastructure-only deployment with a Hosted agent also needs this value before provision.</li>
 </ol>
 <p><strong>After <code>azd provision</code>:</strong></p>
 <ol>
@@ -6336,20 +6323,20 @@ After provision, an owner of the document storage account and of the Foundry acc
 <li><strong>Create the client credential.</strong> Follow <a href="../application-auth/#4-store-credentials-and-publish-ui-settings">Store credentials and publish UI settings</a>.</li>
 </ol>
 <h3 id="agent-app-mcp-server">Agent App MCP Server</h3>
-<p><strong>Applies when</strong> you deploy Agent App MCP Server.
-During <code>azd deploy</code>, the deployment identity uses Microsoft Graph to create the MCP API app registration and its service principal. It also assigns the <code>MCP.Invoke</code> app role to the callers. Assign the <a href="https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator">Cloud Application Administrator</a> Microsoft Entra role to the deployment identity. See <a href="https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal">how to assign Microsoft Entra roles</a> and <a href="../agent-app-mcp/#authentication-and-endpoint">MCP authentication</a>.</p>
+<p><strong>Applies only when</strong> you deploy Agent App MCP Server.
+During <code>azd deploy</code>, the deployment identity uses Microsoft Graph to create the MCP API app registration and its service principal. It also assigns the <code>MCP.Invoke</code> app role to the callers. For these operations, assign the <a href="https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator">Cloud Application Administrator</a> Microsoft Entra role to the deployment identity. This role is not needed to deploy the orchestrator or a custom application in Container Apps. See <a href="https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal">how to assign Microsoft Entra roles</a> and <a href="../agent-app-mcp/#authentication-and-endpoint">MCP authentication</a>.</p>
 <h3 id="directory-read-for-pipelines">Directory read for pipelines</h3>
-<p><strong>Applies when</strong> the deployment identity is a service principal that cannot read Microsoft Entra ID. Azure roles do not give directory read. Set <code>AGENTLZ_COMPONENT_IDENTITIES</code> instead. See <a href="../configuration/#resource-group-permissions">resource group permissions</a>.</p>
+<p><strong>Applies when</strong> the deployment identity is a service principal that cannot read Microsoft Entra ID. The deploy hooks need component identity IDs to configure access. Set <code>AGENTLZ_COMPONENT_IDENTITIES</code> to provide those IDs instead of granting broad directory read. See <a href="../configuration/#resource-group-permissions">resource group permissions</a>.</p>
 <h2 id="terraform-state">Terraform state</h2>
-<p><strong>Team:</strong> owner of the Terraform state storage.
+<p>Ask the administrator who manages the Terraform state storage to complete these steps.
 <strong>Applies when</strong> you deploy with Terraform. Skip this section for Bicep.</p>
 <ol>
-<li>Create or choose a storage account and a blob container outside the three resource groups. The Agent Landing Zone does not create them. Use Microsoft Entra authentication. Follow <a href="../deploy-terraform-infra-only/#step-3-prepare-remote-state-outside-the-workload">Prepare remote state</a>.</li>
-<li>Assign to the deployment identity: <strong>Reader</strong> on the storage account and <strong>Storage Blob Data Contributor</strong> on the container.</li>
+<li>Ask the storage administrator to create or choose a storage account and blob container outside the three resource groups. The Agent Landing Zone does not create them. Use Microsoft Entra authentication. Follow <a href="../deploy-terraform-infra-only/#step-3-prepare-remote-state-outside-the-workload">Prepare remote state</a>.</li>
+<li>Ask the storage administrator to assign <strong>Reader</strong> on the storage account so Terraform can read its settings, and <strong>Storage Blob Data Contributor</strong> on the container so Terraform can read and write the state file.</li>
 <li>Run only one deployment at a time for each state file. azd runs Terraform without state locking. See <a href="../deploy-terraform-infra-only/#state-protection">State protection</a>.</li>
 </ol>
 <h2 id="deployment-computer">Deployment computer</h2>
-<p><strong>Team:</strong> the person who deploys.</p>
+<p>Install these tools on the computer that will run <code>azd</code>.</p>
 <table>
 <thead>
 <tr>
@@ -6368,11 +6355,11 @@ During <code>azd deploy</code>, the deployment identity uses Microsoft Graph to 
 </tr>
 <tr>
 <td><a href="https://git-scm.com/downloads">Git</a></td>
-<td>Always</td>
+<td>Always. The hooks use it to check out and validate pinned component source.</td>
 </tr>
 <tr>
 <td><a href="https://learn.microsoft.com/powershell/scripting/install/installing-powershell">PowerShell 7</a></td>
-<td>Always</td>
+<td>Windows</td>
 </tr>
 <tr>
 <td><a href="../deploy-full-stack/#prepare-python">Python 3.12 with the hook dependencies</a></td>
@@ -6387,22 +6374,91 @@ During <code>azd deploy</code>, the deployment identity uses Microsoft Graph to 
 <td>Terraform</td>
 </tr>
 <tr>
-<td>azd agents extension: <code>azd extension install azure.ai.agents</code></td>
-<td>Full stack with a Hosted agent. Skip it for Container Apps.</td>
+<td><a href="../deploy-full-stack/#prepare-a-deployment-computer">Install the azd agents extension</a>, then run <code>azd extension install azure.ai.agents</code></td>
+<td>Hosted agent. Skip it for Container Apps.</td>
 </tr>
 <tr>
 <td><a href="https://docs.docker.com/get-started/get-docker/">Docker</a></td>
-<td><code>BUILD_MODE=local</code></td>
+<td><code>BUILD_MODE=local</code> and a selected component uses a local Docker build. Hosted agent image preparation uses ACR Tasks and does not by itself need Docker.</td>
 </tr>
 </tbody>
 </table>
 <p>Network access:</p>
 <ul>
-<li><strong>Git:</strong> The computer needs read access to the Git repositories of the components you select.</li>
-<li><strong>Private network</strong> (<code>NETWORK_ISOLATION=true</code>): The computer must resolve private endpoint names to private IP addresses and reach them. Use the jumpbox, a VPN or a runner in the VNet. Follow <a href="../private-access/#3-connect-dns-and-routes">Connect DNS and routes</a>.</li>
+<li><strong>Git repositories:</strong> The computer or pipeline running <code>azd</code> needs network access to selected source repositories and credentials for private repositories when a matching pinned checkout is missing. The hooks clone manifest components to verify their commits and run their deployment scripts, even when an immutable image digest skips the image build. Agent App MCP Server also fetches its pinned repository when its checkout is missing. For a custom component, a local pinned checkout with <code>source.imageDigest</code> does not need remote repository access. Azure RBAC does not grant Git access.</li>
+<li><strong>Image reuse:</strong> An image is reused only when the deployment is given its immutable digest: <code>HOSTED_AGENT_IMAGE_VERSION</code> for a Hosted agent or <code>source.imageDigest</code> for a custom component. An image merely existing in ACR does not select reuse.</li>
+<li><strong>Private network</strong> (<code>NETWORK_ISOLATION=true</code>): The deployment computer must resolve private endpoint names to private IP addresses and reach them so the hooks can check and configure the selected services. Use the jumpbox, a VPN or a runner in the VNet. Follow <a href="../private-access/#3-connect-dns-and-routes">Connect DNS and routes</a>.</li>
 <li><strong>Private image builds:</strong> Builds run in an ACR Tasks agent pool in the VNet (<code>DEPLOY_ACR_TASK_AGENT_POOL</code>), or with Docker on a computer in the VNet. The pool does not connect your computer to the VNet. See <a href="../configuration/#private-image-builds">Private image builds</a>.</li>
 </ul>
 <p>Deployment access does not give runtime or user access. See <a href="../../bicep/permissions/">runtime roles</a>.</p>
+<h2 id="prerequisite-summary">Prerequisite summary</h2>
+<p>Use this table to identify which requests apply, then follow the linked section for the exact scope and steps.</p>
+<table>
+<thead>
+<tr>
+<th>Prerequisite</th>
+<th>Applies when</th>
+<th>Why it is needed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#deployment-identity">Deployment identity</a></td>
+<td>Every deployment</td>
+<td>Identify the user or service identity that receives Azure roles and runs the deployment.</td>
+</tr>
+<tr>
+<td><a href="#azure-permissions">Contributor and Role Based Access Control Administrator</a></td>
+<td>Every <code>azd provision</code> deployment</td>
+<td>Contributor creates and configures resources. Role Based Access Control Administrator assigns roles to the deployment and application identities.</td>
+</tr>
+<tr>
+<td><a href="#roles-the-template-assigns">Service-specific Azure roles</a></td>
+<td>For each service selected in the deployment</td>
+<td>Let the deployment configure that service and access the data needed by its components.</td>
+</tr>
+<tr>
+<td><a href="#shared-resources">Shared-resource access</a></td>
+<td>You reuse a VNet, private endpoint resource group, DNS zone, or monitoring resource outside the three deployment resource groups</td>
+<td>Let the deployment access and configure the reused resource at its actual scope.</td>
+</tr>
+<tr>
+<td><a href="#additional-azure-roles">Additional deployment roles</a> and <a href="#another-identity-deploys-the-application">different deploy identity</a></td>
+<td>A Hosted agent uses the alternate project-role setting, a different identity runs <code>azd deploy</code>, or a selected option requires an extra role</td>
+<td>Let the identity update the application, assign runtime roles, or perform the conditional network or Foundry operation.</td>
+</tr>
+<tr>
+<td><a href="#subscription-and-region">Subscription and region readiness</a></td>
+<td>Every deployment, with individual checks depending on selected services and models</td>
+<td>Confirm budget, policy, region, quota and provider registration allow the planned resources. Accept a Marketplace offer only for a selected partner model.</td>
+</tr>
+<tr>
+<td><a href="#microsoft-entra-id">Microsoft Entra setup</a></td>
+<td>Full stack with the reference UI; Hosted agent audience for applicable infrastructure-only deployments; MCP role only when deploying Agent App MCP Server</td>
+<td>Register and authorize the UI, allow it to request Foundry tokens, and create the MCP app registration when selected.</td>
+</tr>
+<tr>
+<td><a href="#approve-search-private-links">Search private-link approval</a></td>
+<td>Network isolation is enabled and Foundry IQ uses a native Blob source</td>
+<td>Allow Search to read documents through the pending private endpoint connections.</td>
+</tr>
+<tr>
+<td><a href="#terraform-state">Terraform state storage</a></td>
+<td>Terraform deployments</td>
+<td>Let Terraform read and write its remote state file.</td>
+</tr>
+<tr>
+<td><a href="#deployment-computer">Source repository access</a></td>
+<td>A selected manifest component's pinned checkout is missing</td>
+<td>Let hooks check out pinned source to verify commits and run component deployment scripts. An image digest skips building, not this source checkout.</td>
+</tr>
+<tr>
+<td><a href="#deployment-computer">Deployment computer and network access</a></td>
+<td>Every deployment, with tools and network paths depending on OS and options</td>
+<td>Run azd and its hooks, and reach selected Azure resources over the required network paths.</td>
+</tr>
+</tbody>
+</table>
 
 
 
