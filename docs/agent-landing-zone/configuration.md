@@ -145,6 +145,19 @@ copied between DEV, TEST and PROD.
 stability. Names resolve before the first provision. Later changes can create
 new resources instead of updating existing ones.
 
+| Optional environment input | Native parameter | Default |
+| --- | --- | --- |
+| `AI_FOUNDRY_ACCOUNT_CAPABILITY_HOST_NAME` | `aiFoundryAccountCapabilityHostName` | Empty, generated explicit account-host name |
+| `AI_FOUNDRY_PROJECT_CAPABILITY_HOST_NAME` | `aiFoundryProjectCapabilityHostName` | Empty, generated project-host name |
+
+These independent names apply only to initial capability-host creation.
+Null and empty values preserve generated naming. Supplied values must be
+1-255 ASCII letters, digits, hyphens or underscores, beginning with a letter
+or digit. Names are used exactly. Disabled capabilities reject overrides.
+An account override is unsupported with agent-subnet injection, where the
+service owns that host. A project override remains supported.
+See [formats, examples and lifecycle limits](resource-naming.md#foundry-capability-host-names).
+
 ### Resource group destinations
 
 This **Agent azd** interface is shared by the product's Bicep and integrated

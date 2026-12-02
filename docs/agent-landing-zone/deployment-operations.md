@@ -79,6 +79,49 @@ Do not roll a store-free environment back to store-dependent hooks. Recovery
 does not delete an existing store or convert an application's runtime mode in
 place. See [runtime configuration mode](configuration.md#runtime-configuration-mode).
 
+## Foundry capability-host naming
+
+[Capability-host names](resource-naming.md#foundry-capability-host-names) are
+initial-creation inputs. The hooks verify the selected provider, native parent
+names and read-only inventory before dependent provisioning. Generic preflight
+skip options do not bypass this check.
+
+For a mismatch, restore the original name and parent inputs. Remove a proposed
+override only if the existing deployment originally used generated naming.
+Keep an established custom input on every subsequent run. For unreadable or
+in-progress inventory, restore read access or wait for provisioning to finish
+and retry. Do not delete a host, import a service-owned account host or change
+its subnet binding to make a naming override succeed.
+
+Native callers outside `azd` must run the same check before preview and apply.
+Export the selected environment's subscription, tenant, environment name,
+resource-group destinations and location, matching the native operation.
+Use composed Bicep parameters or Terraform's resolved diagnostic envelope,
+not the raw placeholder file:
+
+```bash
+python -m config.deployment.capability_hosts --provider bicep --input infra/bicep/main.parameters.json
+python -m config.deployment.capability_hosts --provider terraform --input infra/shared/main.parameters.json
+```
+
+Run only the command for the provider selected in `azure.yaml`. The check
+evaluates that foundation's shared native naming code locally, without
+deploying resources or reading Terraform state. A supplied override therefore
+requires the pinned Bicep compiler or Terraform executable, plus ARM read
+access to the selected scope. No overrides add no inventory or compiler work.
+
+Bicep uses incremental deployment. Terraform additionally checks native
+inventory and orders capability-host replacement create-before-destroy so
+a rejected create cannot first delete the current host. Terraform propagates
+that lifecycle ordering to dependencies, which can affect their replacement
+plans too. Review the complete plan. This does not authorize a rename,
+automatic import or migration. Normal deliberate teardown remains available.
+
+Inventory is a point-in-time check, not a transaction lock. Use one authorized
+writer, rerun verification before applying a saved plan and discard stale
+plans. Service singleton enforcement is the final race boundary. Do not
+bypass a rejection or delete the current host.
+
 ## PostgreSQL data protection
 
 [Optional PostgreSQL recovery/removal](postgresql.md#protection-recovery-and-deliberate-removal)

@@ -128,6 +128,12 @@ See [subnet inputs](configuration.md#subnet-creation-and-addressing).
 !!! warning "Foundry Agent Service subnet binding is immutable"
     Microsoft Foundry Agent Service `networkInjections` subnet binding (`agentSubnetName`, default `agent-subnet`) is **immutable after initial capability-host and account provisioning**. Changing VNets or agent subnets later cannot be applied in place and requires recreating the Foundry resource. Confirm `EXISTING_VNET_RESOURCE_ID` and `agentSubnetName` (`AZURE_AGENT_SUBNET_NAME`) before the first `azd provision`.
 
+Agent-subnet injection also makes the account capability host service-managed.
+`AI_FOUNDRY_ACCOUNT_CAPABILITY_HOST_NAME` is rejected in that mode.
+`AI_FOUNDRY_PROJECT_CAPABILITY_HOST_NAME` remains available for initial project-host
+creation. Network isolation without agent-subnet injection does not impose
+that account-name restriction. See [capability-host naming](resource-naming.md#foundry-capability-host-names).
+
 ### Multi-resource-group placement checklist
 
 Confirm target groups, RBAC and Azure Policy coverage across all four [resource group destinations](configuration.md#resource-group-destinations) before first provision:
