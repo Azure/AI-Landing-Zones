@@ -22,7 +22,7 @@ the [Deploy full stack](deploy-full-stack.md) guide.
 
 ## Prerequisites
 
-Complete [Deployment prerequisites](deployment-prerequisites.md). Skip **Terraform state** and **Full stack**.
+Complete [Deployment prerequisites](deployment-prerequisites.md). Skip **Terraform state**. From **Microsoft Entra ID**, a Hosted agent needs only the Foundry audience.
 Review the [resource inventory and cost scenarios](../bicep/deployed-resources.md)
 and [regional capacity caveats](../bicep/regional-considerations.md).
 Infrastructure-only still creates billable resources.
@@ -501,6 +501,8 @@ Follow [Step 4 of the full-stack deployment guide](deploy-full-stack.md#step-4-d
 run `azd deploy` from the configured foundation. Deployment automatically
 prepares the hosted image and its handoff; no second provision is required.
 Custom definitions follow their own component contract.
+If a different identity runs `azd deploy`, give it the access in
+[Another identity deploys the application](deployment-prerequisites.md#another-identity-deploys-the-application).
 
 ## Optional PostgreSQL before first provision
 

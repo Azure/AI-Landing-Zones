@@ -15,7 +15,7 @@ For the default Bicep path, use
 
 ## Prerequisites
 
-Complete [Deployment prerequisites](deployment-prerequisites.md), including **Terraform state**. Skip **Full stack**.
+Complete [Deployment prerequisites](deployment-prerequisites.md), including **Terraform state**. From **Microsoft Entra ID**, a Hosted agent needs only the Foundry audience.
 Install [Terraform](https://developer.hashicorp.com/terraform/install) at a version supported by the checked-in Terraform configuration and AVM dependencies.
 Microsoft documents the native
 [azd Terraform provider](https://learn.microsoft.com/azure/developer/azure-developer-cli/use-terraform-for-azd)
@@ -368,6 +368,8 @@ With the same configured foundation and bound application, continue at
 [Deploy the application](deploy-terraform-full-stack.md#deploy-the-application).
 `azd deploy` consumes the manifest pins and outputs; another provision is not
 required merely to prepare the hosted image.
+If a different identity runs `azd deploy`, give it the access in
+[Another identity deploys the application](deployment-prerequisites.md#another-identity-deploys-the-application).
 
 ## Optional PostgreSQL before first provision
 

@@ -24,7 +24,7 @@ is separate from both.
 
 ## Before you start
 
-Prepare the compatible platform checkout and an azd environment. Complete [Deployment prerequisites](deployment-prerequisites.md), including the **Full stack** requirements for your host.
+Prepare the compatible platform checkout and an azd environment. Complete [Deployment prerequisites](deployment-prerequisites.md), including the Hosted agent items.
 
 ## Select and activate a host
 

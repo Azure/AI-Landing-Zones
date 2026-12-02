@@ -41,7 +41,7 @@ The reference agent is not a custom business application.
 
 ### Confirm people, access and capacity
 
-1. Share [Deployment prerequisites](deployment-prerequisites.md) with your infrastructure and identity teams. Use the Bicep, private network and full-stack requirements for this guide.
+1. Share [Deployment prerequisites](deployment-prerequisites.md) with your infrastructure and identity teams. This guide uses Bicep, so skip **Terraform state**.
 2. Select a unique azd environment name. Ask the Entra administrator to complete the registration and consent steps below.
 3. Select an approved pilot user and a user outside the admission lists. Record their tenant IDs and user object IDs.
 4. For the acceptance trace, arrange Foundry project access and **Log Analytics Reader**. Protected tables can require **Privileged Monitoring Data Reader**.

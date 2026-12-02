@@ -81,7 +81,7 @@ earlier execution model.
 
 ### Prepare Azure access
 
-Complete [Deployment prerequisites](deployment-prerequisites.md), including the **Full stack** section. Skip **Terraform state** for Bicep.
+Complete [Deployment prerequisites](deployment-prerequisites.md), including **Microsoft Entra ID**. Skip **Terraform state** for Bicep.
 
 ### Prepare application sign-in
 
@@ -365,7 +365,7 @@ and its reviewed application definition.
 
 Before provisioning, confirm two additional permissions:
 
-- The deployment identity has the [Agent App MCP Server directory permissions](deployment-prerequisites.md#full-stack).
+- The deployment identity has the [Agent App MCP Server directory permissions](deployment-prerequisites.md#agent-app-mcp-server).
 - The SQL owner has approved the datasource and database read access.
 
 Set both inputs:

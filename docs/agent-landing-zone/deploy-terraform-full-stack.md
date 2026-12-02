@@ -30,7 +30,7 @@ For the default Bicep provider, use
 
 ## Prerequisites
 
-Complete [Deployment prerequisites](deployment-prerequisites.md), including **Terraform state** and **Full stack**. Keep the Python environment active for the lifecycle hooks.
+Complete [Deployment prerequisites](deployment-prerequisites.md), including **Terraform state** and **Microsoft Entra ID**. Keep the Python environment active for the lifecycle hooks.
 
 The bundled hosted path combines user-delegated Foundry invocation with native
 Search permission evaluation. Configure [UI sign-in, delegated Search consent

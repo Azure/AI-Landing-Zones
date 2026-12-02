@@ -280,7 +280,7 @@ Foundry, registry, scheduler, workload-egress or connected-runner checks.
 
 Configure service RBAC and document permissions separately from network access.
 Preserve application authentication, OBO and source access-control lists.
-Before publishing a hosted agent from this runner, check its [full-stack permissions](deployment-prerequisites.md#full-stack).
+Before publishing a hosted agent from this runner, check its [Azure permissions](deployment-prerequisites.md#azure-permissions).
 
 <span id="recover-or-disconnect"></span>
 
