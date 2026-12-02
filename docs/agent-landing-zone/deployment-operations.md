@@ -108,14 +108,25 @@ Run only the command for the provider selected in `azure.yaml`. The check
 evaluates that foundation's shared native naming code locally, without
 deploying resources or reading Terraform state. A supplied override therefore
 requires the pinned Bicep compiler or Terraform executable, plus ARM read
-access to the selected scope. No overrides add no inventory or compiler work.
+access to the selected scope. Without overrides, this Python check adds no
+inventory or compiler work.
 
-Bicep uses incremental deployment. Terraform additionally checks native
-inventory and orders capability-host replacement create-before-destroy so
-a rejected create cannot first delete the current host. Terraform propagates
-that lifecycle ordering to dependencies, which can affect their replacement
-plans too. Review the complete plan. This does not authorize a rename,
-automatic import or migration. Normal deliberate teardown remains available.
+Bicep uses incremental deployment. Terraform checks native inventory for
+every enabled, accelerator-managed host, including generated names. Removing
+an established custom input therefore cannot authorize a replacement with
+the generated name.
+
+Terraform requires a known inventory decision during `plan`. A different
+existing name, unreadable inventory or an apply-time-only decision blocks
+planning before a host replacement can run. This does not add
+`create_before_destroy` to hosts or parent dependencies, or authorize a rename,
+automatic import or migration. Restore read access and the last successful
+name and parent inputs before planning again. Do not use partial targeting
+or state edits to bypass this check.
+
+For deliberate teardown after a rejected change, restore the last successful
+inputs before running the provider's normal removal procedure. This applies
+to pending parent inputs too, not only the host name.
 
 Inventory is a point-in-time check, not a transaction lock. Use one authorized
 writer, rerun verification before applying a saved plan and discard stale
