@@ -111,7 +111,9 @@ These are creation-only inputs, not rename or migration controls. A verified
 existing host with the same requested name is accepted. A different name,
 unreadable inventory or in-progress provisioning blocks the operation.
 Retain an established custom input on subsequent runs. Do not remove it to
-request a return to the generated name.
+request a return to the generated name. Terraform also verifies generated
+effective names, so clearing a custom input is rejected rather than authorizing
+host replacement.
 See [capability-host recovery](deployment-operations.md#foundry-capability-host-naming).
 
 ## Provider and service details
