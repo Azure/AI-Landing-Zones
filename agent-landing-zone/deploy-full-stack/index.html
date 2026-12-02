@@ -6676,7 +6676,7 @@ You can also use it to add the application to a compatible, configured Agent fou
 earlier execution model.</p>
 <h2 id="prerequisites">Prerequisites</h2>
 <h3 id="prepare-azure-access">Prepare Azure access</h3>
-<p>Complete <a href="../deployment-prerequisites/">Deployment prerequisites</a>, including the <strong>Full stack</strong> section. Skip <strong>Terraform state</strong> for Bicep.</p>
+<p>Complete <a href="../deployment-prerequisites/">Deployment prerequisites</a>, including <strong>Microsoft Entra ID</strong>. Skip <strong>Terraform state</strong> for Bicep.</p>
 <h3 id="prepare-application-sign-in">Prepare application sign-in</h3>
 <p>Follow the <a href="../application-auth/#configure-login-in-order">ordered login setup</a>.
 Complete its registration and consent steps before provisioning.
@@ -6916,7 +6916,7 @@ Use the <a href="../agent-app-mcp/#use-the-coordinated-platform-source">coordina
 and its reviewed application definition.</p>
 <p>Before provisioning, confirm two additional permissions:</p>
 <ul>
-<li>The deployment identity has the <a href="../deployment-prerequisites/#full-stack">Agent App MCP Server directory permissions</a>.</li>
+<li>The deployment identity has the <a href="../deployment-prerequisites/#agent-app-mcp-server">Agent App MCP Server directory permissions</a>.</li>
 <li>The SQL owner has approved the datasource and database read access.</li>
 </ul>
 <p>Set both inputs:</p>

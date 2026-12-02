@@ -6023,7 +6023,7 @@ For the default Bicep path, use
 <a href="../terraform/">Terraform templates</a> explains the architecture and
 <a href="../terraform/#validation-scope">validation scope</a>.</p>
 <h2 id="prerequisites">Prerequisites</h2>
-<p>Complete <a href="../deployment-prerequisites/">Deployment prerequisites</a>, including <strong>Terraform state</strong>. Skip <strong>Full stack</strong>.
+<p>Complete <a href="../deployment-prerequisites/">Deployment prerequisites</a>, including <strong>Terraform state</strong>. From <strong>Microsoft Entra ID</strong>, a Hosted agent needs only the Foundry audience.
 Install <a href="https://developer.hashicorp.com/terraform/install">Terraform</a> at a version supported by the checked-in Terraform configuration and AVM dependencies.
 Microsoft documents the native
 <a href="https://learn.microsoft.com/azure/developer/azure-developer-cli/use-terraform-for-azd">azd Terraform provider</a>
@@ -6294,7 +6294,9 @@ option. Review provider and module updates deliberately.</p>
 <p>With the same configured foundation and bound application, continue at
 <a href="../deploy-terraform-full-stack/#deploy-the-application">Deploy the application</a>.
 <code>azd deploy</code> consumes the manifest pins and outputs; another provision is not
-required merely to prepare the hosted image.</p>
+required merely to prepare the hosted image.
+If a different identity runs <code>azd deploy</code>, give it the access in
+<a href="../deployment-prerequisites/#another-identity-deploys-the-application">Another identity deploys the application</a>.</p>
 <h2 id="optional-postgresql-before-first-provision">Optional PostgreSQL before first provision</h2>
 <p>For a fresh custom consumer, choose Basic dedicated ACA NAT/restricted public PG
 or isolated PE/DNS, then supply the explicit Entra admin. Follow

@@ -6248,7 +6248,7 @@ own application. To deploy the Agent Application now, use
 the <a href="../deploy-full-stack/">Deploy full stack</a> guide.</p>
 <p><span id="before-you-start"></span></p>
 <h2 id="prerequisites">Prerequisites</h2>
-<p>Complete <a href="../deployment-prerequisites/">Deployment prerequisites</a>. Skip <strong>Terraform state</strong> and <strong>Full stack</strong>.
+<p>Complete <a href="../deployment-prerequisites/">Deployment prerequisites</a>. Skip <strong>Terraform state</strong>. From <strong>Microsoft Entra ID</strong>, a Hosted agent needs only the Foundry audience.
 Review the <a href="../../bicep/deployed-resources/">resource inventory and cost scenarios</a>
 and <a href="../../bicep/regional-considerations/">regional capacity caveats</a>.
 Infrastructure-only still creates billable resources.</p>
@@ -6679,7 +6679,9 @@ recover. Resource deletion and permission cleanup require separate approval.</p>
 Follow <a href="../deploy-full-stack/#step-4-deploy">Step 4 of the full-stack deployment guide</a>:
 run <code>azd deploy</code> from the configured foundation. Deployment automatically
 prepares the hosted image and its handoff; no second provision is required.
-Custom definitions follow their own component contract.</p>
+Custom definitions follow their own component contract.
+If a different identity runs <code>azd deploy</code>, give it the access in
+<a href="../deployment-prerequisites/#another-identity-deploys-the-application">Another identity deploys the application</a>.</p>
 <h2 id="optional-postgresql-before-first-provision">Optional PostgreSQL before first provision</h2>
 <p>For a fresh custom consumer, choose Basic dedicated ACA NAT/restricted public PG
 or isolated PE/DNS, then supply the explicit Entra admin. Follow
