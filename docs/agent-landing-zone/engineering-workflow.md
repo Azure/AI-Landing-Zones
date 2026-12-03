@@ -2,7 +2,7 @@
 
 This guide explains how work moves from an issue through implementation and review to a validated release. Contributors and Copilot implement approved work. Maintainers set its scope, review PRs and authorize publication.
 
-Track all issues in the [Agent Landing Zone Roadmap](https://github.com/orgs/Azure/projects/536).
+Track all issues in the [Agent LZ Board](https://github.com/orgs/Azure/projects/536).
 
 The workflow covers [Agent Landing Zone infrastructure](https://github.com/Azure/agent-landing-zone) and the Agent Application repositories for [MCP](https://github.com/Azure/agent-app-mcp), [UI](https://github.com/Azure/agent-app-ui), [Orchestrator](https://github.com/Azure/agent-app-orchestrator) and [Ingestion](https://github.com/Azure/agent-app-ingestion).
 
@@ -26,7 +26,9 @@ Merging a feature does not ship it: the issue stays in **In Review** until a rel
 
 This flow covers accepted work that needs a release. Duplicate and not-planned issues end during triage. [Work without a release](#work-without-a-release) and [hotfixes](#hotfixes) follow separate completion rules. Milestones organize planned work but do not gate releases, so maintainers can release a ready subset.
 
-## Roadmap board
+<a id="roadmap-board"></a>
+
+## Agent LZ Board
 
 Each field answers a different question:
 
