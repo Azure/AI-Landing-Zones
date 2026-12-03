@@ -16,11 +16,13 @@ Development happens on `develop`, where feature PRs merge back into the branch. 
 
 Merging a feature does not ship it: the issue stays in **In Review** until a release is published. Bicep and Terraform validation must pass before a pre-release can become **Latest**. The reviewed completion record must also match before the issue moves to **Done**.
 
+Colors separate two kinds of human work. Purple steps are agentic engineering, where a person works with Copilot to write specs, code or releases. Teal steps are human review, where a maintainer reads the result and decides whether to merge it.
+
 </div>
 
-[![Twelve-step engineering workflow showing responsible roles and automations, compact decision diamonds and color-coded states.](../media/runbooks/engineering-workflow.svg?v=roles-20261203)](../media/runbooks/engineering-workflow.svg?v=roles-20261203){: .runbook-diagram__image aria-label="Open full-size engineering workflow diagram"}
+[![Twelve-step engineering workflow showing responsible roles, agentic engineering steps, human reviews, automations, compact decision diamonds and color-coded states.](../media/runbooks/engineering-workflow.svg?v=work-types-20261203)](../media/runbooks/engineering-workflow.svg?v=work-types-20261203){: .runbook-diagram__image aria-label="Open full-size engineering workflow diagram"}
 
-[Open full-size diagram](../media/runbooks/engineering-workflow.svg?v=roles-20261203){: .runbook-diagram__open}
+[Open full-size diagram](../media/runbooks/engineering-workflow.svg?v=work-types-20261203){: .runbook-diagram__open}
 
 </div>
 
@@ -221,7 +223,7 @@ Assign the issue to a person or Copilot, using `develop` as Copilot's base branc
 
 ### 6. Implement and open the PR
 
-**Who:** Assignee. **Publication:** Unpublished once an implementation PR is tracked.
+**Who:** Assignee, a person or Copilot. **Publication:** Unpublished once an implementation PR is tracked.
 
 Create a `feature/<name>` branch from `develop` in each affected repository. Implement only the approved scope, add tests and update user-facing documentation in [AI Landing Zones](https://github.com/Azure/AI-Landing-Zones). Keep Bicep and Terraform aligned for infrastructure changes.
 
