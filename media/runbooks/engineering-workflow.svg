@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="1960" viewBox="0 0 960 1960" role="img" aria-labelledby="title description">
   <title id="title">From an issue to a validated release</title>
-  <desc id="description">Flowchart of the twelve engineering workflow steps. Decisions: maintainer acceptance, spec-driven planning, review, Azure validation and completion record. Rejected issues close; failed validation stays pre-release; missing completion evidence keeps the issue open.</desc>
+  <desc id="description">Flowchart of the twelve engineering workflow steps, identifying the responsible roles and automations. Decisions include maintainer acceptance, spec-driven planning, review, Azure validation and the completion record. Rejected issues close. Failed validation stays pre-release. Missing completion evidence keeps the issue open.</desc>
   <defs>
     <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#64748b"/></marker>
     <style>
@@ -9,6 +9,7 @@
       .label { font-size: 16px; fill: #52657d; }
       .title { font-size: 18px; font-weight: 600; }
       .detail { font-size: 15px; fill: #425570; }
+      .actor { font-size: 14px; font-weight: 600; fill: #52657d; }
       .edge { font-size: 14px; fill: #52657d; font-weight: 600; }
       .step { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.5; }
       .auto { fill: #eff6ff; stroke: #6b9bd8; stroke-width: 1.5; }
@@ -22,91 +23,105 @@
   <text x="32" y="42" class="heading">From an issue to a validated release</text>
   <text x="32" y="70" class="label">Status tracks work. Publication tracks delivery. A merge is not a release.</text>
   <rect x="32" y="92" width="22" height="22" rx="4" class="step"/><text x="62" y="109" class="label">Human step</text><rect x="207" y="92" width="22" height="22" rx="4" class="auto"/><text x="237" y="109" class="label">Automated step</text><path d="M393 92L404 103L393 114L382 103Z" class="gate"/><text x="412" y="109" class="label">Decision</text><rect x="557" y="92" width="22" height="22" rx="4" class="stop"/><text x="587" y="109" class="label">Stops or waits</text><rect x="732" y="92" width="22" height="22" rx="4" class="done"/><text x="762" y="109" class="label">Completed</text>
-  <rect x="210.0" y="150" width="380" height="66" rx="10" class="step"/>
-<text x="400.0" y="178" class="title" text-anchor="middle">1. Create the issue</text>
-<text x="400.0" y="202" class="detail" text-anchor="middle">Anyone · Backlog</text>
-<rect x="210.0" y="250" width="380" height="66" rx="10" class="auto"/>
-<text x="400.0" y="278" class="title" text-anchor="middle">2. Check the issue</text>
-<text x="400.0" y="302" class="detail" text-anchor="middle">issue-triage · triaged comment</text>
-<text x="358.0" y="372" class="q" text-anchor="end">3. Accept issue?</text>
+  <rect x="210.0" y="150" width="380" height="82" rx="10" class="step"/>
+<text x="400.0" y="173" class="title" text-anchor="middle">1. Create the issue</text>
+<text x="400.0" y="199" class="actor" text-anchor="middle">Who: Anyone</text>
+<text x="400.0" y="223" class="detail" text-anchor="middle">Status: Backlog</text>
+<rect x="210.0" y="250" width="380" height="82" rx="10" class="auto"/>
+<text x="400.0" y="273" class="title" text-anchor="middle">2. Check the issue</text>
+<text x="400.0" y="299" class="actor" text-anchor="middle">Who: issue-triage</text>
+<text x="400.0" y="323" class="detail" text-anchor="middle">Automated triage comment</text>
+<text x="358.0" y="372" class="q" text-anchor="end">3. Accept issue? · Maintainer</text>
 <path d="M400 384L428.0 412.0L400 440L372.0 412.0Z" class="gate"/>
-<rect x="210.0" y="488" width="380" height="66" rx="10" class="step"/>
-<text x="400.0" y="516" class="title" text-anchor="middle">3. Set the direction</text>
-<text x="400.0" y="540" class="detail" text-anchor="middle">Guidance, Milestone · Todo when queued</text>
-<text x="358.0" y="610" class="q" text-anchor="end">4. Spec-driven?</text>
+<rect x="210.0" y="488" width="380" height="82" rx="10" class="step"/>
+<text x="400.0" y="511" class="title" text-anchor="middle">3. Set the direction</text>
+<text x="400.0" y="537" class="actor" text-anchor="middle">Who: Maintainer</text>
+<text x="400.0" y="561" class="detail" text-anchor="middle">Guidance · Milestone · Todo when queued</text>
+<text x="358.0" y="610" class="q" text-anchor="end">4. Spec-driven? · Maintainer</text>
 <path d="M400 622L428.0 650.0L400 678L372.0 650.0Z" class="gate"/>
-<rect x="210.0" y="726" width="380" height="66" rx="10" class="step"/>
-<text x="400.0" y="754" class="title" text-anchor="middle">5. Assign the issue</text>
-<text x="400.0" y="778" class="detail" text-anchor="middle">Maintainer · In progress</text>
-<rect x="210.0" y="826" width="380" height="66" rx="10" class="step"/>
-<text x="400.0" y="854" class="title" text-anchor="middle">6. Implement and open the PR</text>
-<text x="400.0" y="878" class="detail" text-anchor="middle">Assignee · In Review · Unpublished</text>
+<rect x="210.0" y="726" width="380" height="82" rx="10" class="step"/>
+<text x="400.0" y="749" class="title" text-anchor="middle">5. Assign the issue</text>
+<text x="400.0" y="775" class="actor" text-anchor="middle">Who: Maintainer</text>
+<text x="400.0" y="799" class="detail" text-anchor="middle">Status: In progress</text>
+<rect x="210.0" y="826" width="380" height="82" rx="10" class="step"/>
+<text x="400.0" y="849" class="title" text-anchor="middle">6. Implement and open the PR</text>
+<text x="400.0" y="875" class="actor" text-anchor="middle">Who: Assignee</text>
+<text x="400.0" y="899" class="detail" text-anchor="middle">In Review · Unpublished</text>
 <text x="358.0" y="948" class="q" text-anchor="end">7. Checks pass?</text>
 <path d="M400 960L428.0 988.0L400 1016L372.0 988.0Z" class="gate"/>
-<rect x="210.0" y="1064" width="380" height="66" rx="10" class="step"/>
-<text x="400.0" y="1092" class="title" text-anchor="middle">7. Merge to develop</text>
-<text x="400.0" y="1116" class="detail" text-anchor="middle">Completion record · In Review</text>
-<rect x="210.0" y="1164" width="380" height="66" rx="10" class="step"/>
-<text x="400.0" y="1192" class="title" text-anchor="middle">8. Prepare the release PR</text>
-<text x="400.0" y="1216" class="detail" text-anchor="middle">release/x.y.z → main · Refs #N</text>
-<rect x="210.0" y="1264" width="380" height="66" rx="10" class="step"/>
-<text x="400.0" y="1292" class="title" text-anchor="middle">9. Review and merge the release PR</text>
-<text x="400.0" y="1316" class="detail" text-anchor="middle">Maintainer · Unpublished</text>
-<rect x="210.0" y="1364" width="380" height="66" rx="10" class="step"/>
-<text x="400.0" y="1392" class="title" text-anchor="middle">10. Cut the pre-release</text>
-<text x="400.0" y="1416" class="detail" text-anchor="middle">Publication: Pre-release</text>
+<rect x="210.0" y="1064" width="380" height="82" rx="10" class="step"/>
+<text x="400.0" y="1087" class="title" text-anchor="middle">7. Merge to develop</text>
+<text x="400.0" y="1113" class="actor" text-anchor="middle">Who: Maintainer and reviewers</text>
+<text x="400.0" y="1137" class="detail" text-anchor="middle">Completion record · In Review</text>
+<rect x="210.0" y="1164" width="380" height="82" rx="10" class="step"/>
+<text x="400.0" y="1187" class="title" text-anchor="middle">8. Prepare the release PR</text>
+<text x="400.0" y="1213" class="actor" text-anchor="middle">Who: Maintainer and Copilot</text>
+<text x="400.0" y="1237" class="detail" text-anchor="middle">release/x.y.z → main · Refs #N</text>
+<rect x="210.0" y="1264" width="380" height="82" rx="10" class="step"/>
+<text x="400.0" y="1287" class="title" text-anchor="middle">9. Review and merge the release PR</text>
+<text x="400.0" y="1313" class="actor" text-anchor="middle">Who: Maintainer</text>
+<text x="400.0" y="1337" class="detail" text-anchor="middle">Publication: Unpublished</text>
+<rect x="210.0" y="1364" width="380" height="82" rx="10" class="step"/>
+<text x="400.0" y="1387" class="title" text-anchor="middle">10. Cut the pre-release</text>
+<text x="400.0" y="1413" class="actor" text-anchor="middle">Who: Maintainer or agent with approval</text>
+<text x="400.0" y="1437" class="detail" text-anchor="middle">Publication: Pre-release</text>
 <text x="358.0" y="1486" class="q" text-anchor="end">11. Bicep + Terraform pass?</text>
 <path d="M400 1498L428.0 1526.0L400 1554L372.0 1526.0Z" class="gate"/>
-<rect x="210.0" y="1602" width="380" height="66" rx="10" class="auto"/>
-<text x="400.0" y="1630" class="title" text-anchor="middle">11. Promote to Latest</text>
-<text x="400.0" y="1654" class="detail" text-anchor="middle">Publication: Release</text>
+<rect x="210.0" y="1602" width="380" height="82" rx="10" class="auto"/>
+<text x="400.0" y="1625" class="title" text-anchor="middle">11. Promote to Latest</text>
+<text x="400.0" y="1651" class="actor" text-anchor="middle">Who: release-validation.yml</text>
+<text x="400.0" y="1675" class="detail" text-anchor="middle">Publication: Release</text>
 <text x="358.0" y="1724" class="q" text-anchor="end">12. Evidence matches?</text>
 <path d="M400 1736L428.0 1764.0L400 1792L372.0 1764.0Z" class="gate"/>
-<rect x="210.0" y="1840" width="380" height="66" rx="10" class="done"/>
-<text x="400.0" y="1868" class="title" text-anchor="middle">Closed as completed</text>
-<text x="400.0" y="1892" class="detail" text-anchor="middle">Status: Done</text>
-<path d="M400 216V248" class="flow"/>
-<path d="M400 316V384" class="flow"/>
+<rect x="210.0" y="1840" width="380" height="82" rx="10" class="done"/>
+<text x="400.0" y="1863" class="title" text-anchor="middle">Closed as completed</text>
+<text x="400.0" y="1889" class="actor" text-anchor="middle">Who: Roadmap sync</text>
+<text x="400.0" y="1913" class="detail" text-anchor="middle">Status: Done</text>
+<path d="M400 232V248" class="flow"/>
+<path d="M400 332V384" class="flow"/>
 <path d="M400 440V486" class="flow"/>
 <text x="410" y="462" class="edge" text-anchor="start">Accept</text>
-<path d="M400 554V622" class="flow"/>
-<path d="M400 792V824" class="flow"/>
-<path d="M400 892V960" class="flow"/>
+<path d="M400 570V622" class="flow"/>
+<path d="M400 808V824" class="flow"/>
+<path d="M400 908V960" class="flow"/>
 <path d="M400 1016V1062" class="flow"/>
 <text x="410" y="1038" class="edge" text-anchor="start">Yes</text>
-<path d="M400 1130V1162" class="flow"/>
-<path d="M400 1230V1262" class="flow"/>
-<path d="M400 1330V1362" class="flow"/>
-<path d="M400 1430V1498" class="flow"/>
+<path d="M400 1146V1162" class="flow"/>
+<path d="M400 1246V1262" class="flow"/>
+<path d="M400 1346V1362" class="flow"/>
+<path d="M400 1446V1498" class="flow"/>
 <path d="M400 1554V1600" class="flow"/>
 <text x="410" y="1576" class="edge" text-anchor="start">Yes</text>
-<path d="M400 1668V1736" class="flow"/>
+<path d="M400 1684V1736" class="flow"/>
 <path d="M400 1792V1838" class="flow"/>
 <text x="410" y="1814" class="edge" text-anchor="start">Yes</text>
-<rect x="660" y="379.0" width="280" height="66" rx="10" class="stop"/>
-<text x="800.0" y="407.0" class="title" text-anchor="middle">Close the issue</text>
-<text x="800.0" y="431.0" class="detail" text-anchor="middle">Duplicate or not planned</text>
+<rect x="660" y="371.0" width="280" height="82" rx="10" class="stop"/>
+<text x="800.0" y="394.0" class="title" text-anchor="middle">Close the issue</text>
+<text x="800.0" y="420.0" class="actor" text-anchor="middle">Who: Maintainer</text>
+<text x="800.0" y="444.0" class="detail" text-anchor="middle">Duplicate or not planned</text>
 <path d="M428.0 412.0H658" class="flow"/>
 <text x="438.0" y="404.0" class="edge" text-anchor="start">No</text>
-<path d="M372.0 412.0H100V283.0H208.0" class="flow"/>
+<path d="M372.0 412.0H100V291.0H208.0" class="flow"/>
 <text x="364.0" y="404.0" class="edge" text-anchor="end">Need info</text>
-<rect x="660" y="617.0" width="280" height="66" rx="10" class="step"/>
-<text x="800.0" y="645.0" class="title" text-anchor="middle">Spec PR approved and merged</text>
-<text x="800.0" y="669.0" class="detail" text-anchor="middle">spec.md · plan.md · tasks.md</text>
+<rect x="660" y="609.0" width="280" height="82" rx="10" class="step"/>
+<text x="800.0" y="632.0" class="title" text-anchor="middle">Spec PR approved and merged</text>
+<text x="800.0" y="658.0" class="actor" text-anchor="middle">Who: Contributor or Copilot</text>
+<text x="800.0" y="682.0" class="detail" text-anchor="middle">Maintainer approves · spec / plan / tasks</text>
 <path d="M428.0 650.0H658" class="flow"/>
 <text x="438.0" y="642.0" class="edge" text-anchor="start">Yes</text>
-<path d="M800.0 683.0V759.0H592.0" class="flow"/>
-<path d="M400 692V724" class="flow"/>
+<path d="M800.0 691.0V767.0H592.0" class="flow"/>
+<path d="M400 678V724" class="flow"/>
 <text x="390" y="692" class="edge" text-anchor="end">No (plan in PR)</text>
-<path d="M372.0 988.0H100V859.0H208.0" class="flow"/>
+<path d="M372.0 988.0H100V867.0H208.0" class="flow"/>
 <text x="364.0" y="980.0" class="edge" text-anchor="end">No</text>
-<text x="32" y="838.0" class="edge">Fix on the same branch</text>
+<text x="32" y="824.0" class="edge">Assignee fixes</text>
+<text x="32" y="847.0" class="edge">on the same branch</text>
 <rect x="660" y="1493.0" width="280" height="66" rx="10" class="stop"/>
 <text x="800.0" y="1521.0" class="title" text-anchor="middle">Stays pre-release</text>
 <text x="800.0" y="1545.0" class="detail" text-anchor="middle">Rerun, or fix via a new patch</text>
 <path d="M428.0 1526.0H658" class="flow"/>
 <text x="438.0" y="1518.0" class="edge" text-anchor="start">No</text>
-<path d="M800.0 1493.0V1397.0H592.0" class="flow"/>
+<path d="M800.0 1493.0V1405.0H592.0" class="flow"/>
 <rect x="660" y="1731.0" width="280" height="66" rx="10" class="stop"/>
 <text x="800.0" y="1759.0" class="title" text-anchor="middle">Issue stays open</text>
 <text x="800.0" y="1783.0" class="detail" text-anchor="middle">Fix the evidence, not Status</text>
