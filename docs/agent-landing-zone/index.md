@@ -96,7 +96,7 @@ inputs. Custom-only applications do not inherit reference MCP, SQL or catalogs.
 - **How much capacity and budget are needed?** The
   [Sizing & cost planner](sizing-cost-planner.md) combines guidance, resource
   choices and editable&nbsp;estimates.
-- **Do I only need Azure resources?** Deploy infra only
+- **Do I need only the Azure resources?** Deploy the infrastructure only
   [with&nbsp;Bicep](deploy-infra-only.md) or [with&nbsp;Terraform](deploy-terraform-infra-only.md).
 - **Want the reference application?** Use [Bicep](deploy-full-stack.md) or
   [Terraform](deploy-terraform-full-stack.md) for the full stack.
