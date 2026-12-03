@@ -1,30 +1,28 @@
 # Engineering workflow
 
-Use this process to take a change from an issue to a validated release. Contributors and Copilot implement the work. Maintainers approve its scope, review the PRs and authorize publication.
+This guide explains how work moves from an issue through implementation and review to a validated release. Contributors and Copilot implement approved work; maintainers set its scope, review PRs and authorize publication.
 
-Track all issues in [Agent Landing Zone Roadmap](https://github.com/orgs/Azure/projects/536). The process covers the `Azure/agent-landing-zone` infrastructure repository and its four Agent Application repositories: `agent-app-mcp`, `agent-app-ui`, `agent-app-orchestrator` and `agent-app-ingestion`.
+Track all issues in [Agent Landing Zone Roadmap](https://github.com/orgs/Azure/projects/536). This workflow covers the `Azure/agent-landing-zone` infrastructure repository and four Agent Application repositories: `agent-app-mcp`, `agent-app-ui`, `agent-app-orchestrator` and `agent-app-ingestion`.
 
 ## Overview
 
-Work starts from `develop`. Feature PRs return to `develop`. A release branch takes the reviewed changes to `main`. Publishing a pre-release does **not** close its issues: the release must first pass Azure validation and become **Latest**.
+Development happens on `develop`, where feature PRs merge back into the branch. A release branch then carries the reviewed changes to `main`. A pre-release does not close issues; it must pass Azure validation and be promoted to **Latest** first.
 
 <div class="runbook-diagram" markdown="1">
 
 <div class="runbook-diagram__summary" markdown="1">
 
-**Issue, implementation, review, release.** Merged work stays In Review.
-Bicep and Terraform validation make a pre-release eligible for Latest.
-Reviewed completion evidence is also required before the issue moves to Done.
+Merging a feature does not ship it: the issue stays in **In Review** until a release is published. Bicep and Terraform validation must pass before a pre-release can become **Latest**. The reviewed completion record must also match before the issue moves to **Done**.
 
 </div>
 
-[![Twelve-step engineering workflow with one block per step, compact decision diamonds and color-coded human, automated, waiting and completed states.](../media/runbooks/engineering-workflow.svg?v=4487d848)](../media/runbooks/engineering-workflow.svg?v=4487d848){: .runbook-diagram__image aria-label="Open full-size engineering workflow diagram"}
+[![Twelve-step engineering workflow with one block per step, compact decision diamonds and color-coded human, automated, waiting and completed states.](../media/runbooks/engineering-workflow.svg?v=compact-decisions-20261203)](../media/runbooks/engineering-workflow.svg?v=compact-decisions-20261203){: .runbook-diagram__image aria-label="Open full-size engineering workflow diagram"}
 
-[Open full-size diagram](../media/runbooks/engineering-workflow.svg?v=4487d848){: .runbook-diagram__open}
+[Open full-size diagram](../media/runbooks/engineering-workflow.svg?v=compact-decisions-20261203){: .runbook-diagram__open}
 
 </div>
 
-The diagram shows accepted work that needs a release. Duplicate and not-planned issues stop at triage. [Work without a release](#work-without-a-release) and [hotfixes](#hotfixes) have separate completion rules. Milestones organize planned work, not release gates: a maintainer can release a ready subset.
+This flow covers accepted work that needs a release. Duplicate and not-planned issues end during triage; [work without a release](#work-without-a-release) and [hotfixes](#hotfixes) follow separate completion rules. Milestones organize planned work but do not gate releases, so maintainers can release a ready subset.
 
 ## Roadmap board
 
@@ -50,29 +48,29 @@ Each field answers a different question:
 | **Not planned** | The issue is closed without a planned implementation. |
 | **Duplicate** | The issue was closed as a duplicate of another issue. |
 
-**Moving a card can close or reopen its issue.** Moving it to **Done** or **Not planned** closes it immediately. Moving a closed issue to an open column reopens it. To mark a duplicate, close it on the issue page and select the original issue. Moving a card to **Duplicate** alone does not do that.
+**Moving a card can close or reopen its issue.** Moving it to **Done** or **Not planned** closes it immediately; moving a closed issue to an open column reopens it. To mark an issue as a duplicate, close it on the issue page and select the original. Moving its card to **Duplicate** does not close it.
 
 New and reopened issues start in **Backlog**. GitHub moves an unstarted issue to **Todo** when a person is assigned, and to **In progress** when an agent is assigned. **Ownership does not mean work is queued:** if you assign an owner only, restore **Backlog** after assignment. A person starting work moves it to **In progress**.
 
-**Roadmap sync** reads PR descriptions with `Refs` and updates open issues every hour:
+**Roadmap sync** reads `Refs` in PR descriptions and updates open issues every hour:
 
 | PRs for the issue | Result |
 | --- | --- |
 | At least one open PR is ready for review | **In Review** |
 | No ready PR, but at least one draft PR | **In progress** |
 | Only merged PRs remain | **In Review**, until completion |
-| All PRs closed without merge | Return **In Review** to **In progress**. Other statuses stay unchanged. |
+| All PRs closed without merge | Return **In Review** to **In progress**; leave other statuses unchanged. |
 | No PR refers to the issue | No change |
 
-Spec PRs also affect Status. Release and back-merge PRs do not. A manual move between open columns can be overwritten on the next run when the PRs indicate a different status.
+Spec PRs also affect Status, but release and back-merge PRs do not. If PR activity indicates a different status, the next sync can overwrite a manual move between open columns.
 
-GitHub can update status sooner for PRs linked in the issue's **Development** section. That link is optional and does not replace `Refs`. Do not link a PR targeting `main`: merging a linked PR into the default branch can close the issue before release validation.
+GitHub can update Status sooner when a PR is linked in the issue's **Development** section. This link is optional and does not replace `Refs`. Avoid linking PRs that target `main`: merging one can close the issue before release validation.
 
 ### Labels
 
 <a id="triage-label"></a>
 
-Use labels for decisions and conditions, not as extra workflow columns:
+Use labels to record decisions and conditions, not to create extra workflow columns:
 
 | Label | Meaning | Who manages it |
 | --- | --- | --- |
@@ -81,7 +79,7 @@ Use labels for decisions and conditions, not as extra workflow columns:
 | `needs-info` | The requester must provide missing information. | Triage or the maintainer removes it when follow-up is complete. |
 | `spec-driven` | Plan with Spec Kit before implementation. | Triage recommends it. The maintainer makes the final decision and can add or remove it. |
 
-Open the **Board** view and filter by `label:review-triage` to find flagged decisions, including issues that an assignment or PR has already moved out of Backlog. **Assignment and PR activity do not confirm triage.** There is no separate Triage column and no `ready-for-release` label.
+Open the **Board** view and filter by `label:review-triage` to find pending decisions, even if an assignment or PR has moved an issue out of Backlog. **Assignment and PR activity do not mean triage is complete.** There is no separate Triage column or `ready-for-release` label.
 
 ### Publication
 
@@ -92,11 +90,11 @@ Open the **Board** view and filter by `label:review-triage` to find flagged deci
 | `Pre-release` | All implementation PRs are merged and included in a published pre-release. |
 | `Release` | All implementation PRs are included in a validated release promoted to Latest. |
 
-The sync sets this field for open issues with implementation PRs. It checks commit ancestry, including the component versions pinned by the release's `manifest.json`. A merge into `develop` or `main` is not publication.
+The sync updates this field for open issues with implementation PRs. It checks commit ancestry and the component versions pinned in the release's `manifest.json`; a merge into `develop` or `main` alone does not count as publication.
 
-An open implementation PR keeps the value at `Unpublished`, even if earlier work shipped. A `Pre-release` value can therefore return to `Unpublished`. An existing `Release` is preserved and conflicting evidence is reported for review.
+An open implementation PR keeps Publication at `Unpublished`, even if earlier work shipped, so a `Pre-release` value can return to `Unpublished`. The sync preserves an existing `Release` value and reports conflicting evidence for review.
 
-**Publication is not completion.** A released issue can remain open until its implementation has been confirmed complete. Closed issues, cards in Done, archived items and draft cards are not updated by the sync. Historical blank values need a separate evidence-based review, not a bulk conversion of Done to Release.
+**Publication is not completion.** A released issue can remain open until its implementation is confirmed complete. The sync skips closed issues, cards in **Done**, archived items and draft cards. Review historical blank values against evidence instead of bulk-converting Done issues to `Release`.
 
 ### Pull requests
 
@@ -121,15 +119,15 @@ Refs Azure/agent-landing-zone#123
 | Hotfix implementation to a release branch | Can affect Status | No automatic Publication, use the [hotfix procedure](#hotfixes) |
 | Closed without merge | Can end an active review | No |
 
-Merged implementation PRs show integration. The release tag and its manifest show delivery. Neither a release PR nor a merged spec proves that the feature is implemented.
+Merged implementation PRs show that work was integrated; the release tag and manifest show that it was delivered. Neither a release PR nor a merged spec proves that the feature is implemented.
 
-Do not use `Fixes`, `Closes` or other closing keywords in PR descriptions or commit messages. They can close issues when the changes reach `main`, before validation. A Development link still needs `Refs`: missing references are reported and can block publication updates or closure.
+Do not use `Fixes`, `Closes` or other closing keywords in PR descriptions or commit messages. They can close issues as soon as changes reach `main`, before validation. Even when a PR has a Development link, include `Refs`; missing references are reported and can block publication updates or closure.
 
 ### Roadmap sync
 
-This maintainer automation runs hourly in a local Copilot session using the configured GitHub account. The computer and app must be available. It processes open `agent-landing-zone` issues on the board and finds PRs across the five repositories.
+This maintainer automation runs every hour in a local Copilot session under the configured GitHub account, so the computer and app must be available. It processes open `agent-landing-zone` issues on the board and looks for PRs across all five repositories.
 
-It updates Status and Publication, then closes eligible issues. It does not comment on issues or PRs. Changes, blockers and warnings appear in the session and are sent to the maintainer in Teams. Notification failures must also be reported.
+The automation updates Status and Publication, then closes only issues that meet the completion rules. It never comments on issues or PRs. Each run reports changes, blockers and warnings in the session and sends a summary to the maintainer in Teams; notification failures are reported too.
 
 **Automatic closure requires all of the following:**
 
@@ -138,7 +136,7 @@ It updates Status and Publication, then closes eligible issues. It does not comm
 3. The maintainer's completion record confirms that the implementation is complete, lists the exact merged implementation PRs and matches the SHA-256 hash of the reviewed issue description.
 4. The issue, PRs and release still match when the automation rechecks them before closing.
 
-The completion record is the local JSON file configured in the automation. A maintainer updates it after reviewing the acceptance criteria. The automation reads it but must not create or overwrite it. It controls **closure only**, not Publication.
+The completion record is the local JSON file configured in the automation. Maintainers update it after reviewing the acceptance criteria. The automation reads the record but must not create or overwrite it; the record controls **closure only**, not Publication.
 
 Example entry in that file:
 
@@ -159,9 +157,9 @@ Example entry in that file:
 }
 ```
 
-Keep a backup before editing the record and run a dry-run before applying it. If the record is missing, incomplete or stale, the issue stays open. Do not mark an issue complete just to clear a blocker.
+Back up the record before editing it, then run a dry-run before applying changes. If the record is missing, incomplete or stale, the issue stays open. Do not mark work complete just to clear a blocker.
 
-**If a card looks wrong:** check the next run's report, the `Refs` lines, PR branches and current issue description. A missing reference, an unmerged PR or changed completion evidence needs correction at its source, not a manual move to Done. Work can be released while its completion record is still pending.
+**If a card looks wrong:** review the next run's report, `Refs` lines, PR branches and current issue description. Correct missing references, unmerged PRs or changed completion evidence at the source instead of moving the card manually to **Done**. Work can be released while its completion record is still pending.
 
 ## Steps
 
@@ -169,23 +167,23 @@ Keep a backup before editing the record and run a dry-run before applying it. If
 
 **Who:** Anyone. **Status:** Backlog.
 
-Open the issue in `Azure/agent-landing-zone`, including work for a runtime component. Use the template and provide the problem, expected result and verifiable acceptance criteria. A maintainer transfers component-repository issues to the central repository.
+Open an issue in `Azure/agent-landing-zone` for infrastructure work or an Agent Application component. Use the template to describe the problem, the expected result and acceptance criteria that can be verified. A maintainer transfers issues opened in a component repository to the central repository.
 
 ### 2. Check the issue
 
 **Who:** Copilot through `issue-triage`.
 
-Triage checks the type, affected repositories, duplicates, missing information and acceptance criteria. It adds one **Automated triage** comment, sets the issue type if absent and adds `triaged`. It can also add `needs-info` or recommend `spec-driven`.
+The `issue-triage` workflow checks the issue type, affected repositories, duplicates, missing information and acceptance criteria. It adds one **Automated triage** comment, sets the issue type if needed and adds `triaged`. It may also add `needs-info` or recommend `spec-driven`.
 
-The workflow runs on new or transferred issues, requester responses while `needs-info` is present, and manual dispatch with an issue number. It follows up with the requester for at most two rounds, then leaves further investigation to the maintainer. Manual reassessment updates the existing recommendation instead of adding another triage comment.
+It runs when issues are created or transferred, when requesters respond while `needs-info` is present, or when a maintainer manually dispatches it with an issue number. It follows up with the requester for up to two rounds, then leaves further investigation to the maintainer. A manual reassessment updates the existing recommendation instead of adding another triage comment.
 
-Triage does not assign work, change the Milestone or Status, close issues, remove `review-triage` or restore a `spec-driven` label that a maintainer removed.
+Triage does not assign work, change Milestone or Status, close issues, remove `review-triage` or restore a `spec-driven` label after a maintainer removes it.
 
 ### 3. Set the direction
 
 **Who:** Maintainer. **Approval required.**
 
-Flag issues awaiting a decision with `review-triage`. Review that queue and record constraints or solution guidance in an issue comment beginning with `Maintainer guidance:`.
+Add `review-triage` to issues awaiting a maintainer decision. Review the flagged issues and record any constraints or solution guidance in a comment that begins with `Maintainer guidance:`.
 
 | Decision | Action |
 | --- | --- |
@@ -194,7 +192,7 @@ Flag issues awaiting a decision with `review-triage`. Review that queue and reco
 | Duplicate | Close as a duplicate, select the original issue and remove `review-triage`. |
 | Not planned | Close with that reason, explain why and remove `review-triage`. |
 
-Features use Spec Kit by default. Simple static content or exposure of an existing capability can use the direct path when behavior and defaults are already clear. Tasks use the direct path. Bugs use the bug workflow unless fixing them requires at least two explicit, unresolved behavior decisions. See the [triage criteria](https://github.com/Azure/agent-landing-zone/blob/main/.github/workflows/issue-triage.md) for the precise exceptions.
+Features use Spec Kit by default. Use the direct path for tasks and for simple static content or an existing capability when its behavior and defaults are already clear. Use the bug workflow for bugs unless the fix requires at least two explicit, unresolved behavior decisions. The [triage criteria](https://github.com/Azure/agent-landing-zone/blob/main/.github/workflows/issue-triage.md) describe the exceptions.
 
 ### 4. Plan the work
 
@@ -207,27 +205,27 @@ Features use Spec Kit by default. Simple static content or exposure of an existi
 | Direct, without `spec-driven` | A short plan at the top of the implementation PR: scope, verification and risks. |
 | Spec-driven | A separate spec PR to `develop`, containing `spec.md`, `plan.md` and `tasks.md` under `specs/<number>-<name>/`. |
 
-For Spec Kit, run `speckit-specify`, `speckit-clarify`, `speckit-plan`, `speckit-tasks` and `speckit-analyze`. Stop for the maintainer's answers to numbered questions. Merge the approved spec PR before implementation starts. Planning can inspect components but writes the spec centrally and does not change application code.
+For Spec Kit, run `speckit-specify`, `speckit-clarify`, `speckit-plan`, `speckit-tasks` and `speckit-analyze`. Wait for the maintainer to answer any numbered questions. Merge the approved spec PR before implementation starts. Planning can inspect components, but it writes the spec centrally and does not change application code.
 
-Every plan addresses the issue's maintainer guidance. Add an ADR under `docs/adr/` for hard-to-reverse decisions about boundaries, contracts, identity, data or deployment, regardless of the planning path.
+Every plan must address the maintainer guidance on the issue. Regardless of the planning path, record hard-to-reverse decisions about boundaries, contracts, identity, data or deployment in an ADR under `docs/adr/`.
 
 ### 5. Assign the issue
 
 **Who:** Maintainer. **Status:** In progress.
 
-Assign a person or Copilot. Use `develop` as Copilot's base branch. Agent assignment updates Status automatically. A person starting work moves the card to **In progress**.
+Assign the issue to a person or Copilot, using `develop` as Copilot's base branch. Assigning an agent updates Status automatically. When a person starts work, move the card to **In progress**.
 
 ### 6. Implement and open the PR
 
 **Who:** Assignee. **Publication:** Unpublished once an implementation PR is tracked.
 
-Create `feature/<name>` from `develop` in each affected repository. Implement only the approved scope, add tests and update user-facing documentation in [AI Landing Zones](https://github.com/Azure/AI-Landing-Zones). Keep Bicep and Terraform aligned for infrastructure changes.
+Create a `feature/<name>` branch from `develop` in each affected repository. Implement only the approved scope, add tests and update user-facing documentation in [AI Landing Zones](https://github.com/Azure/AI-Landing-Zones). Keep Bicep and Terraform aligned for infrastructure changes.
 
-Each product repository has its own PR, checks and review. These PRs target `develop`, include `Refs` and link to the central spec when one exists. The central documentation site publishes independently from its `main` branch. Map acceptance criteria to tests or manual evidence, and state what could not be verified. Keep the central issue as the coordination point.
+Each product repository has its own PR, checks and review. Target these PRs to `develop`, include `Refs` and link to the central spec when one exists. The central documentation site publishes independently from `main`. Map each acceptance criterion to a test or manual evidence, note anything you could not verify and use the central issue to coordinate the work.
 
-For bugs, use `speckit-bug-assess`, `speckit-bug-fix` and `speckit-bug-test` with the same slug. Review the assessment before changing code. Keep the reports in `.specify/bugs/<slug>/` and summarize the evidence in the PR.
+For bugs, use `speckit-bug-assess`, `speckit-bug-fix` and `speckit-bug-test` with the same slug. Review the assessment before changing code, keep the reports in `.specify/bugs/<slug>/` and summarize the evidence in the PR.
 
-Open a draft while work is incomplete. When ready, mark it **Ready for review** and approve workflow execution if GitHub requires it. The issue moves to **In Review**. Allow up to one hour for references without a Development link.
+Open a draft PR while work is in progress. When it is ready, mark it **Ready for review** and approve workflow execution if GitHub asks. The issue then moves to **In Review**. After adding `Refs`, allow up to one hour for GitHub to add the PR to the issue's Development section.
 
 ### 7. Review and merge the feature PR
 
@@ -237,25 +235,25 @@ Open a draft while work is incomplete. When ready, mark it **Ready for review** 
 2. Compare the implementation with the spec, ADRs, maintainer guidance and acceptance criteria.
 3. Have the assignee fix findings on the same branch.
 4. Approve and merge to `develop` after the checks pass.
-5. Once all implementation PRs are merged and the scope is complete, update the [completion record](#roadmap-sync) with the exact PR set and reviewed issue-body hash.
+5. After all implementation PRs are merged and the scope is complete, update the [completion record](#roadmap-sync) with the exact PR set and reviewed issue-body hash.
 
-Merged work remains **In Review** while waiting for delivery. Publication stays `Unpublished` until the changes are published. Do not move release work to **Done** after merging a PR.
+Merged work stays in **In Review** until delivery. Publication remains `Unpublished` until the changes appear in a qualifying pre-release. Do not move release work to **Done** just because its PR merged.
 
 ### 8. Prepare the release PR
 
 **Who:** Maintainer and Copilot.
 
-Select the ready changes, not necessarily every issue in a Milestone. Create `release/x.y.z` from `develop`. Update the version, `CHANGELOG.md` and release notes. Release changed components first, then update the umbrella `manifest.json` to the compatible published versions.
+Choose the changes that are ready to ship; you do not have to include every issue in a Milestone. Create `release/x.y.z` from `develop`, then update the version, `CHANGELOG.md` and release notes. Release changed components first and update the umbrella `manifest.json` with their compatible published versions.
 
-Build the `## Issues included` list from the actual merged implementation PRs, not the Milestone alone. Include a `## Component versions` table sourced from the manifest. The issue list describes the release but does not authorize issue closure.
+Build the `## Issues included` list from merged implementation PRs, not from the Milestone alone, and add a `## Component versions` table from the manifest. These lists describe the release; they do not authorize issue closure.
 
-Review any preparation PR into the release branch, then open the release PR to `main`. Add `Refs #N` for each included issue. Do not use closing keywords or Development links to the issues.
+Review and merge any preparation PR into the release branch, then open the release PR to `main`. Add `Refs #N` for every included issue, but do not use closing keywords or link these issues in the PR's Development section.
 
 ### 9. Review and merge the release PR
 
 **Who:** Maintainer. **Approval required.**
 
-Check the selected commits, component versions, changelog, release notes and required CI. Approve and merge to `main`. The issues stay open and Publication stays `Unpublished`.
+Review the selected commits, component versions, changelog, release notes and required CI. After approval, merge the PR to `main`. The issues remain open and Publication stays `Unpublished`.
 
 ### 10. Cut the release
 
@@ -267,15 +265,15 @@ Publish the exact release commit as a **pre-release**, with the tag as the title
 gh release create vX.Y.Z --prerelease --title vX.Y.Z --target <release commit> --notes-file notes.md
 ```
 
-Never publish an umbrella release directly as Latest. Issues whose implementation PRs are all included become `Pre-release` on the next sync. They remain open.
+Do not publish an umbrella release directly as Latest. On the next sync, issues whose implementation PRs are all included move to `Pre-release`, but remain open.
 
 ### 11. Validate in Azure
 
 **Who:** `release-validation.yml`.
 
-Dispatch the workflow with `release_tag=vX.Y.Z`, `providers=both` and `promote=true`. Its daily 09:00 UTC run can also select the highest pre-release newer than Latest. Without a newer pre-release, the daily run revalidates Latest without promotion.
+Run the workflow with `release_tag=vX.Y.Z`, `providers=both` and `promote=true`. Its daily 09:00 UTC schedule can also select the highest pre-release newer than Latest. If there is no newer pre-release, the scheduled run revalidates Latest without promoting anything.
 
-The workflow deploys and tests Bicep and Terraform, attaches the evidence and promotes the release to **Latest** only after both pass. Read the report for the failing provider and command if validation fails.
+The workflow deploys and tests both Bicep and Terraform, attaches the evidence and promotes the release to **Latest** only if both pass. If validation fails, use the report to identify the provider and command that failed.
 
 | Failure | Action |
 | --- | --- |
@@ -283,25 +281,25 @@ The workflow deploys and tests Bicep and Terraform, attaches the evidence and pr
 | Product code or configuration defect | Fix it through `develop`, publish a new patch pre-release and validate it. |
 | Cause unclear | Investigate the evidence and baseline results. Do not assume an Azure outage or promote manually. |
 
-A failed candidate remains a pre-release. Only successful validation promotes it.
+A failed candidate remains a pre-release until validation succeeds.
 
 ### 12. Close the issues
 
 **Who:** Roadmap sync, after the release and completion checks.
 
-The sync sets `Release` when all implementation PRs are in validated Latest. It closes the issue as completed only when the reviewed completion record also matches. Native status synchronization then moves the card to **Done**.
+The sync sets Publication to `Release` when all implementation PRs are in validated Latest. It closes the issue as completed only when the reviewed completion record also matches; GitHub's status sync then moves the card to **Done**.
 
-If evidence is missing or changed, the issue stays open and the report explains the blocker. Update the reviewed evidence or complete the remaining work, not the Status column. Milestone closure remains a separate planning decision.
+If evidence is missing or changed, the issue stays open and the report explains why. Update the reviewed evidence or finish the remaining work instead of changing Status manually. Milestone closure is a separate planning decision.
 
 ### Work without a release
 
-Repository settings, board maintenance and independently published documentation may not need a product release. Validate the result and record evidence in the issue, then close it as completed or move it to **Done**.
+Repository settings, board maintenance and independently published documentation may not need a product release. Validate the result and record the evidence in the issue, then close it as completed or move it to **Done**.
 
-Do not attach an unrelated release to these tasks. Publication can remain empty, or be cleared after closure. The sync skips closed issues and will not restore the value. No completion record is needed for this manual path.
+Do not attach an unrelated release to these tasks. Publication can remain empty or be cleared after closure; the sync skips closed issues and will not restore the value. This manual path does not need a completion record.
 
 ## Hotfixes
 
-Use a hotfix only for a blocking defect or security vulnerability in Latest without a workaround.
+Use a hotfix only when a blocking defect or security vulnerability affects Latest and has no workaround.
 
 1. Open a central issue explaining why the fix cannot wait.
 2. Create `release/x.y.z` from the Latest tag, using the next patch version.
@@ -310,7 +308,7 @@ Use a hotfix only for a blocking defect or security vulnerability in Latest with
 5. Merge the release branch back to `develop`, with `Refs` and without closing keywords.
 6. After validated promotion to Latest, set Publication to `Release` and close the issue with a link to the release.
 
-Hotfix PRs target a release branch, so automatic Publication and closure do not apply. The maintainer performs the final step.
+Because hotfix PRs target a release branch, automatic Publication and closure do not apply. The maintainer completes the final step.
 
 ## Practices and safeguards
 
@@ -321,10 +319,10 @@ Hotfix PRs target a release branch, so automatic Publication and closure do not 
 
 ## Automated maintenance
 
-Maintenance runs alongside feature work and uses the same checks and releases. The [automation guide and prompt](https://gist.github.com/placerda/efed13f40ff69c0fe6b376e29c2257c9) describe its setup.
+Maintenance runs alongside feature work and follows the same checks and release process. See the [automation guide and prompt](https://gist.github.com/placerda/efed13f40ff69c0fe6b376e29c2257c9) for setup details.
 
-The daily local Copilot automation reads Code Quality, CodeQL and Dependabot findings across the five repositories. Per repository, it fixes up to 15 findings in separate quality and security PRs from `develop`. It reports anything it cannot fix safely.
+The daily local Copilot automation checks Code Quality, CodeQL and Dependabot findings across all five repositories. For each repository, it fixes up to 15 findings by opening separate quality and security PRs from `develop`; it reports anything it cannot fix safely.
 
-Quality PRs can merge automatically after required checks pass and GitHub permits the merge. Security and existing Dependabot PRs wait for maintainer review. Secret scanning findings are reported, not handled automatically. Changes ship in a normal release unless the hotfix criteria apply.
+Quality PRs can merge automatically after required checks pass, if GitHub permits it. Security PRs and existing Dependabot PRs wait for maintainer review. The automation reports secret-scanning findings but does not handle them. Changes ship in a normal release unless they meet the hotfix criteria.
 
-The maintainer receives a Teams summary of actions, skipped findings and failures. The computer and app must remain available for local automations.
+The maintainer receives a Teams summary of actions, skipped findings and failures. Keep the computer and app available for local automation runs.
