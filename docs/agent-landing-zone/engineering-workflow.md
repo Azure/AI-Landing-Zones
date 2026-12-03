@@ -18,7 +18,7 @@ Reviewed completion evidence is also required before the issue moves to Done.
 
 </div>
 
-[![Engineering workflow from issue triage to implementation, review, pre-release, Azure validation and completion. Status and Publication are separate at each stage.](../media/runbooks/engineering-workflow.svg)](../media/runbooks/engineering-workflow.svg){: .runbook-diagram__image aria-label="Open full-size engineering workflow diagram"}
+[![Twelve-step engineering workflow with one block per step, compact decision diamonds and color-coded human, automated, waiting and completed states.](../media/runbooks/engineering-workflow.svg)](../media/runbooks/engineering-workflow.svg){: .runbook-diagram__image aria-label="Open full-size engineering workflow diagram"}
 
 [Open full-size diagram](../media/runbooks/engineering-workflow.svg){: .runbook-diagram__open}
 
