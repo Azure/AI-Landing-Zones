@@ -44,6 +44,19 @@ body:has(.alz-home) .md-nav--secondary .md-nav { display: none; }
 .alz-home .home-button--primary { background: var(--home-azure); border-color: var(--home-azure); color: #fff; }
 .alz-home .home-button--primary:hover { background: #0067b6; border-color: #0067b6; }
 .alz-home .foundation-note { margin-top: 26px; color: var(--home-muted); font-size: 13px; }
+.alz-home .ignite-announce { margin-bottom: 20px; scroll-margin-top: 88px; }
+.alz-home .ignite-pill { position: relative; display: inline-flex; max-width: 100%; min-height: 36px; align-items: center; gap: 10px; padding: 3px 14px 3px 3px; border: 1px solid #dfe5ee; border-radius: 999px; background: #fff; box-shadow: 0 1px 2px rgb(23 43 67 / 4%); font-size: 14px; line-height: 20px; white-space: nowrap; transition: border-color .2s ease, background-color .2s ease, box-shadow .2s ease; }
+.alz-home .ignite-pill:hover { border-color: #ccd6e3; background: #fbfcff; box-shadow: 0 6px 18px -10px rgb(64 81 181 / 35%); text-decoration: none; }
+.alz-home .ignite-pill__play { display: grid; flex: none; width: 28px; height: 28px; place-items: center; border-radius: 50%; background: linear-gradient(135deg, #4fd8e6, #8a5cf6 45%, #d23fc2 75%, #fd8758); color: #fff; transition: transform .3s cubic-bezier(.2, .7, .2, 1); }
+.alz-home .ignite-pill__play svg { width: 20px; height: 20px; }
+.alz-home .ignite-pill:hover .ignite-pill__play { transform: scale(1.08); }
+.alz-home .ignite-pill__event { display: inline-flex; flex: none; align-items: center; gap: 10px; color: var(--home-ink); font-weight: 600; }
+.alz-home .ignite-pill__event::after { content: ""; width: 1px; height: 14px; background: #d5dde8; }
+.alz-home .ignite-pill :is(.ignite-pill__title, .ignite-pill__cta) { min-width: 0; overflow: hidden; color: var(--home-muted); text-overflow: ellipsis; transition: color .2s ease; }
+.alz-home .ignite-pill:hover :is(.ignite-pill__title, .ignite-pill__cta) { color: var(--home-body); }
+.alz-home .ignite-pill__cta { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+.alz-home .ignite-pill__arrow { width: 16px; height: 16px; color: #8796a8; transition: transform .2s ease, color .2s ease; }
+.alz-home .ignite-pill:hover .ignite-pill__arrow { color: var(--home-indigo); transform: translateX(3px); }
 .alz-home .section { padding: 44px 0; border-bottom: 1px solid var(--home-line); }
 .alz-home #choose-your-path { font-size: 32px; }
 .alz-home .paths { margin-top: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
@@ -90,6 +103,34 @@ html:has(.home-diagram-viewer[open]) { overflow: hidden; }
 .alz-home .home-diagram-viewer .home-diagram-help { font-size: 13px; max-width: none; color: var(--home-muted); }
 .alz-home .home-diagram-viewport { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; background: var(--home-wash); border: 1px solid var(--home-line); }
 .alz-home .home-diagram-image { max-width: none; height: auto; margin: 0 auto; }
+html:has(.ignite-video[open]) { overflow: hidden; }
+.alz-home .ignite-video { width: min(1056px, calc(100vw - 16px), max(496px, calc((100dvh - 216px) * 16 / 9 + 16px))); max-width: none; max-height: calc(100dvh - 16px); margin: auto; padding: 8px; overflow: auto; border: 0; background: transparent; color: #b9c1db; }
+.alz-home .ignite-video[open] { display: flex; flex-direction: column; gap: 12px; animation: ignite-video-in .32s cubic-bezier(.2, .7, .2, 1); }
+.alz-home .ignite-video::backdrop { background: rgb(5 8 28 / 84%); backdrop-filter: blur(8px); }
+.alz-home .ignite-video[open]::backdrop { animation: ignite-fade-in .32s ease; }
+.alz-home .ignite-video__bar { display: flex; justify-content: flex-end; pointer-events: none; }
+.alz-home .ignite-video__close { display: grid; width: 40px; height: 40px; place-items: center; padding: 0; border: 1px solid rgb(255 255 255 / 22%); border-radius: 50%; background: rgb(255 255 255 / 6%); color: #fff; cursor: pointer; pointer-events: auto; transition: background-color .2s ease, border-color .2s ease; }
+.alz-home .ignite-video__close:hover { border-color: rgb(255 255 255 / 45%); background: rgb(255 255 255 / 14%); }
+.alz-home .ignite-video__close svg { width: 20px; height: 20px; }
+.alz-home .ignite-video__card { flex: none; overflow: hidden; border: 1px solid rgb(255 255 255 / 10%); border-radius: 14px; background: #0a0f33; }
+.alz-home .ignite-video__frame { aspect-ratio: 16 / 9; background: #000; }
+.alz-home .ignite-video__frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+.alz-home .ignite-video__caption { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 12px 40px; padding: 20px 28px 22px; }
+.alz-home .ignite-video__heading { display: grid; gap: 6px; }
+.alz-home .ignite-video__caption::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: linear-gradient(90deg, #4fd8e6, #8a5cf6 40%, #d23fc2 70%, #fd8758); }
+.alz-home .ignite-video__eyebrow { justify-self: start; background: linear-gradient(90deg, #7ce6f0, #b9a2ff 50%, #ffa3d6); -webkit-background-clip: text; background-clip: text; color: transparent; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.alz-home .ignite-video h2 { color: #fff; font-size: 21px; line-height: 1.35; letter-spacing: -.01em; }
+.alz-home .ignite-video__links { display: grid; justify-items: end; gap: 2px; font-size: 14px; }
+.alz-home .ignite-video__links a { display: inline-flex; min-height: 28px; align-items: center; gap: 6px; color: #fff; font-weight: 600; }
+.alz-home .ignite-video__links a:hover { color: #d3dbff; }
+.alz-home .ignite-video__links svg { width: 16px; height: 16px; transform: rotate(-45deg); }
+.alz-home .ignite-video :focus-visible { outline-color: #8fd0ff; }
+@keyframes ignite-video-in { from { opacity: 0; transform: translateY(12px) scale(.985); } }
+@keyframes ignite-fade-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .alz-home :is(.ignite-pill, .ignite-pill *, .ignite-video__close) { transition: none !important; }
+  .alz-home .ignite-video[open], .alz-home .ignite-video[open]::backdrop { animation: none; }
+}
 .alz-home .implementation-table { width: 100%; margin-top: 24px; border-collapse: collapse; table-layout: fixed; }
 .alz-home .implementation-table :is(th, td) { text-align: left; vertical-align: top; border-bottom: 1px solid var(--home-line); padding: 20px 0 20px 24px; }
 .alz-home .implementation-table th:first-child { width: 34%; padding-left: 0; }
@@ -136,6 +177,13 @@ html:has(.home-diagram-viewer[open]) { overflow: hidden; }
 @media (max-width: 900px) {
   .alz-home .hero h1 { font-size: clamp(48px, 8vw, 66px); }
 }
+@media (max-width: 720px) {
+  .alz-home .ignite-pill__title { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+  .alz-home .ignite-pill__cta { position: static; width: auto; height: auto; clip-path: none; }
+  .alz-home .ignite-video__caption { grid-template-columns: minmax(0, 1fr); }
+  .alz-home .ignite-video__links { display: flex; flex-wrap: wrap; gap: 0 24px; }
+  .alz-home .ignite-video__links a { min-height: 40px; }
+}
 @media (max-width: 560px) {
   body:has(.alz-home) .md-main__inner { padding: 0 22px; }
   .alz-home .hero { padding-bottom: 36px; }
@@ -144,6 +192,9 @@ html:has(.home-diagram-viewer[open]) { overflow: hidden; }
   .alz-home .actions { align-items: stretch; flex-direction: column; margin-top: 24px; }
   .alz-home .home-button { justify-content: space-between; font-size: 14px; padding: 12px 16px; }
   .alz-home .foundation-note { font-size: 12px; }
+  .alz-home .ignite-announce { margin-bottom: 18px; }
+  .alz-home .ignite-video__caption { row-gap: 8px; padding: 18px 18px 10px; }
+  .alz-home .ignite-video h2 { font-size: 18px; }
   .alz-home .section { padding: 36px 0; }
   .alz-home h2, .alz-home #choose-your-path { font-size: 27px; }
   .alz-home .paths { grid-template-columns: 1fr; gap: 28px; margin-top: 26px; }
@@ -168,4 +219,6 @@ html:has(.home-diagram-viewer[open]) { overflow: hidden; }
   .alz-home .architecture-workbench .home-tabs { margin: 0 -8px; flex-wrap: nowrap; }
   .alz-home .architecture-workbench .home-tabs button { flex: 1; padding: 12px 4px; font-size: 12px; white-space: normal; }
   .alz-home .home-footer-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; column-gap: 24px; }
+  .alz-home .ignite-pill { gap: 6px; padding-right: 10px; font-size: 13px; }
+  .alz-home .ignite-pill__event { gap: 6px; }
 }
