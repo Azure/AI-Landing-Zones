@@ -2,7 +2,7 @@
 
 Use this process to take a change from an issue to a validated release. Contributors and Copilot implement the work. Maintainers approve its scope, review the PRs and authorize publication.
 
-Track all issues in [Agent Landing Zone Roadmap](https://github.com/orgs/Azure/projects/536). The process covers `Azure/agent-landing-zone` and its four runtime repositories: `agent-app-mcp`, `agent-app-ui`, `agent-app-orchestrator` and `agent-app-ingestion`.
+Track all issues in [Agent Landing Zone Roadmap](https://github.com/orgs/Azure/projects/536). The process covers the `Azure/agent-landing-zone` infrastructure repository and its four Agent Application repositories: `agent-app-mcp`, `agent-app-ui`, `agent-app-orchestrator` and `agent-app-ingestion`.
 
 ## Overview
 
