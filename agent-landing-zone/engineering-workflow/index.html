@@ -6194,9 +6194,10 @@
 <div class="runbook-diagram">
 <div class="runbook-diagram__summary">
 <p>Merging a feature does not ship it: the issue stays in <strong>In Review</strong> until a release is published. Bicep and Terraform validation must pass before a pre-release can become <strong>Latest</strong>. The reviewed completion record must also match before the issue moves to <strong>Done</strong>.</p>
+<p>Colors separate two kinds of human work. Purple steps are agentic engineering, where a person works with Copilot to write specs, code or releases. Teal steps are human review, where a maintainer reads the result and decides whether to merge it.</p>
 </div>
-<p><a aria-label="Open full-size engineering workflow diagram" class="runbook-diagram__image" href="../../media/runbooks/engineering-workflow.svg?v=roles-20261203"><img alt="Twelve-step engineering workflow showing responsible roles and automations, compact decision diamonds and color-coded states." src="../../media/runbooks/engineering-workflow.svg?v=roles-20261203" /></a></p>
-<p><a class="runbook-diagram__open" href="../../media/runbooks/engineering-workflow.svg?v=roles-20261203">Open full-size diagram</a></p>
+<p><a aria-label="Open full-size engineering workflow diagram" class="runbook-diagram__image" href="../../media/runbooks/engineering-workflow.svg?v=work-types-20261203"><img alt="Twelve-step engineering workflow showing responsible roles, agentic engineering steps, human reviews, automations, compact decision diamonds and color-coded states." src="../../media/runbooks/engineering-workflow.svg?v=work-types-20261203" /></a></p>
+<p><a class="runbook-diagram__open" href="../../media/runbooks/engineering-workflow.svg?v=work-types-20261203">Open full-size diagram</a></p>
 </div>
 <p>This flow covers accepted work that needs a release. Duplicate and not-planned issues end during triage. <a href="#work-without-a-release">Work without a release</a> and <a href="#hotfixes">hotfixes</a> follow separate completion rules. Milestones organize planned work but do not gate releases, so maintainers can release a ready subset.</p>
 <p><a id="roadmap-board"></a></p>
@@ -6516,7 +6517,7 @@
 <p><strong>Who:</strong> Maintainer. <strong>Status:</strong> In progress.</p>
 <p>Assign the issue to a person or Copilot, using <code>develop</code> as Copilot's base branch. Assigning an agent updates Status automatically. When a person starts work, move the card to <strong>In progress</strong>.</p>
 <h3 id="6-implement-and-open-the-pr">6. Implement and open the PR</h3>
-<p><strong>Who:</strong> Assignee. <strong>Publication:</strong> Unpublished once an implementation PR is tracked.</p>
+<p><strong>Who:</strong> Assignee, a person or Copilot. <strong>Publication:</strong> Unpublished once an implementation PR is tracked.</p>
 <p>Create a <code>feature/&lt;name&gt;</code> branch from <code>develop</code> in each affected repository. Implement only the approved scope, add tests and update user-facing documentation in <a href="https://github.com/Azure/AI-Landing-Zones">AI Landing Zones</a>. Keep Bicep and Terraform aligned for infrastructure changes.</p>
 <p>Each product repository has its own PR, checks and review. Target these PRs to <code>develop</code>, include <code>Refs</code> and link to the central spec when one exists. The central documentation site publishes independently from <code>main</code>. Map each acceptance criterion to a test or manual evidence, note anything you could not verify and use the central issue to coordinate the work.</p>
 <p>For bugs, use <code>speckit-bug-assess</code>, <code>speckit-bug-fix</code> and <code>speckit-bug-test</code> with the same slug. Review the assessment before changing code, keep the reports in <code>.specify/bugs/&lt;slug&gt;/</code> and summarize the evidence in the PR.</p>
