@@ -18,9 +18,9 @@ Reviewed completion evidence is also required before the issue moves to Done.
 
 </div>
 
-[![Twelve-step engineering workflow with one block per step, compact decision diamonds and color-coded human, automated, waiting and completed states.](../media/runbooks/engineering-workflow.svg)](../media/runbooks/engineering-workflow.svg){: .runbook-diagram__image aria-label="Open full-size engineering workflow diagram"}
+[![Twelve-step engineering workflow with one block per step, compact decision diamonds and color-coded human, automated, waiting and completed states.](../media/runbooks/engineering-workflow.svg?v=4487d848)](../media/runbooks/engineering-workflow.svg?v=4487d848){: .runbook-diagram__image aria-label="Open full-size engineering workflow diagram"}
 
-[Open full-size diagram](../media/runbooks/engineering-workflow.svg){: .runbook-diagram__open}
+[Open full-size diagram](../media/runbooks/engineering-workflow.svg?v=4487d848){: .runbook-diagram__open}
 
 </div>
 
