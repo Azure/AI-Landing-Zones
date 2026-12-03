@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="760" viewBox="0 0 960 760" role="img" aria-labelledby="title description">
+  <title id="title">From an issue to a validated release</title>
+  <desc id="description">Triage and approval lead to planning, implementation and review. Merged work remains In Review. Publication progresses from Unpublished to Pre-release, then Release only after Bicep and Terraform validation. Closure also requires reviewed completion evidence. Failed validation or missing completion evidence leaves the issue open.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#64748b"/>
+    </marker>
+    <style>
+      text { font-family: Segoe UI, Arial, sans-serif; fill: #172b4d; }
+      .heading { font-size: 26px; font-weight: 600; }
+      .label { font-size: 16px; fill: #52657d; }
+      .title { font-size: 22px; font-weight: 600; }
+      .detail { font-size: 18px; fill: #425570; }
+      .step { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; }
+      .gate { fill: #fffaf0; stroke: #d3a453; stroke-width: 1.5; }
+      .done { fill: #f0faf5; stroke: #74a88d; stroke-width: 1.5; }
+      .flow { fill: none; stroke: #64748b; stroke-width: 2; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="960" height="760" rx="14" fill="#fff"/>
+  <text x="32" y="42" class="heading">From an issue to a validated release</text>
+  <text x="32" y="70" class="label">Status tracks work. Publication tracks delivery. Both must be checked.</text>
+
+  <rect x="32" y="100" width="410" height="116" rx="10" class="step"/>
+  <text x="52" y="126" class="label">1-3 / MAINTAINER DECISION</text>
+  <text x="52" y="158" class="title">Create, triage and accept</text>
+  <text x="52" y="189" class="detail">Backlog, then Todo when queued</text>
+
+  <path d="M442 158H516" class="flow"/>
+  <rect x="518" y="100" width="410" height="116" rx="10" class="step"/>
+  <text x="538" y="126" class="label">4-6 / CONTRIBUTOR</text>
+  <text x="538" y="158" class="title">Plan and implement</text>
+  <text x="538" y="189" class="detail">In progress / feature branch</text>
+
+  <path d="M723 216V258" class="flow"/>
+  <rect x="518" y="260" width="410" height="116" rx="10" class="step"/>
+  <text x="538" y="286" class="label">7 / REVIEWERS</text>
+  <text x="538" y="318" class="title">Review and merge to develop</text>
+  <text x="538" y="349" class="detail">In Review / Unpublished</text>
+
+  <path d="M518 318H444" class="flow"/>
+  <rect x="32" y="260" width="410" height="116" rx="10" class="step"/>
+  <text x="52" y="286" class="label">8-10 / PUBLICATION APPROVAL</text>
+  <text x="52" y="318" class="title">Release PR, then pre-release</text>
+  <text x="52" y="349" class="detail">In Review / Pre-release</text>
+
+  <path d="M237 376V418" class="flow"/>
+  <rect x="32" y="420" width="410" height="116" rx="10" class="gate"/>
+  <text x="52" y="446" class="label">11 / AZURE VALIDATION GATE</text>
+  <text x="52" y="478" class="title">Bicep and Terraform pass?</text>
+  <text x="52" y="509" class="detail">No: keep pre-release, retry or fix</text>
+
+  <path d="M442 478H516" class="flow"/>
+  <text x="465" y="466" class="label">Yes</text>
+  <rect x="518" y="420" width="410" height="116" rx="10" class="done"/>
+  <text x="538" y="446" class="label">11 / VALIDATION WORKFLOW</text>
+  <text x="538" y="478" class="title">Promote to Latest</text>
+  <text x="538" y="509" class="detail">In Review / Release</text>
+
+  <path d="M723 536V578" class="flow"/>
+  <rect x="518" y="580" width="410" height="116" rx="10" class="gate"/>
+  <text x="538" y="606" class="label">12 / COMPLETION GATE</text>
+  <text x="538" y="638" class="title">Reviewed record matches?</text>
+  <text x="538" y="669" class="detail">No: keep open and review the blocker</text>
+
+  <path d="M518 638H444" class="flow"/>
+  <text x="465" y="626" class="label">Yes</text>
+  <rect x="32" y="580" width="410" height="116" rx="10" class="done"/>
+  <text x="52" y="606" class="label">12 / ROADMAP SYNC</text>
+  <text x="52" y="638" class="title">Close as completed</text>
+  <text x="52" y="669" class="detail">Done / Release</text>
+  <text x="32" y="734" class="label">A merge is not a release. A release alone does not authorize closure.</text>
+</svg>
