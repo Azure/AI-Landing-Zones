@@ -1,12 +1,14 @@
 # Engineering workflow
 
-This guide explains how work moves from an issue through implementation and review to a validated release. Contributors and Copilot implement approved work; maintainers set its scope, review PRs and authorize publication.
+This guide explains how work moves from an issue through implementation and review to a validated release. Contributors and Copilot implement approved work. Maintainers set its scope, review PRs and authorize publication.
 
-Track all issues in [Agent Landing Zone Roadmap](https://github.com/orgs/Azure/projects/536). This workflow covers the `Azure/agent-landing-zone` infrastructure repository and four Agent Application repositories: `agent-app-mcp`, `agent-app-ui`, `agent-app-orchestrator` and `agent-app-ingestion`.
+Track all issues in the [Agent Landing Zone Roadmap](https://github.com/orgs/Azure/projects/536).
+
+The workflow covers [Agent Landing Zone infrastructure](https://github.com/Azure/agent-landing-zone) and the Agent Application repositories for [MCP](https://github.com/Azure/agent-app-mcp), [UI](https://github.com/Azure/agent-app-ui), [Orchestrator](https://github.com/Azure/agent-app-orchestrator) and [Ingestion](https://github.com/Azure/agent-app-ingestion).
 
 ## Overview
 
-Development happens on `develop`, where feature PRs merge back into the branch. A release branch then carries the reviewed changes to `main`. A pre-release does not close issues; it must pass Azure validation and be promoted to **Latest** first.
+Development happens on `develop`, where feature PRs merge back into the branch. A release branch then carries the reviewed changes to `main`. A pre-release does not close issues. It must pass Azure validation and be promoted to **Latest** first.
 
 <div class="runbook-diagram" markdown="1">
 
@@ -16,13 +18,13 @@ Merging a feature does not ship it: the issue stays in **In Review** until a rel
 
 </div>
 
-[![Twelve-step engineering workflow with one block per step, compact decision diamonds and color-coded human, automated, waiting and completed states.](../media/runbooks/engineering-workflow.svg?v=compact-decisions-20261203)](../media/runbooks/engineering-workflow.svg?v=compact-decisions-20261203){: .runbook-diagram__image aria-label="Open full-size engineering workflow diagram"}
+[![Twelve-step engineering workflow showing responsible roles and automations, compact decision diamonds and color-coded states.](../media/runbooks/engineering-workflow.svg?v=roles-20261203)](../media/runbooks/engineering-workflow.svg?v=roles-20261203){: .runbook-diagram__image aria-label="Open full-size engineering workflow diagram"}
 
-[Open full-size diagram](../media/runbooks/engineering-workflow.svg?v=compact-decisions-20261203){: .runbook-diagram__open}
+[Open full-size diagram](../media/runbooks/engineering-workflow.svg?v=roles-20261203){: .runbook-diagram__open}
 
 </div>
 
-This flow covers accepted work that needs a release. Duplicate and not-planned issues end during triage; [work without a release](#work-without-a-release) and [hotfixes](#hotfixes) follow separate completion rules. Milestones organize planned work but do not gate releases, so maintainers can release a ready subset.
+This flow covers accepted work that needs a release. Duplicate and not-planned issues end during triage. [Work without a release](#work-without-a-release) and [hotfixes](#hotfixes) follow separate completion rules. Milestones organize planned work but do not gate releases, so maintainers can release a ready subset.
 
 ## Roadmap board
 
@@ -48,7 +50,7 @@ Each field answers a different question:
 | **Not planned** | The issue is closed without a planned implementation. |
 | **Duplicate** | The issue was closed as a duplicate of another issue. |
 
-**Moving a card can close or reopen its issue.** Moving it to **Done** or **Not planned** closes it immediately; moving a closed issue to an open column reopens it. To mark an issue as a duplicate, close it on the issue page and select the original. Moving its card to **Duplicate** does not close it.
+**Moving a card can close or reopen its issue.** Moving it to **Done** or **Not planned** closes it immediately. Moving a closed issue to an open column reopens it. To mark an issue as a duplicate, close it on the issue page and select the original. Moving its card to **Duplicate** does not close it.
 
 New and reopened issues start in **Backlog**. GitHub moves an unstarted issue to **Todo** when a person is assigned, and to **In progress** when an agent is assigned. **Ownership does not mean work is queued:** if you assign an owner only, restore **Backlog** after assignment. A person starting work moves it to **In progress**.
 
@@ -59,7 +61,7 @@ New and reopened issues start in **Backlog**. GitHub moves an unstarted issue to
 | At least one open PR is ready for review | **In Review** |
 | No ready PR, but at least one draft PR | **In progress** |
 | Only merged PRs remain | **In Review**, until completion |
-| All PRs closed without merge | Return **In Review** to **In progress**; leave other statuses unchanged. |
+| All PRs closed without merge | Return **In Review** to **In progress** and leave other statuses unchanged. |
 | No PR refers to the issue | No change |
 
 Spec PRs also affect Status, but release and back-merge PRs do not. If PR activity indicates a different status, the next sync can overwrite a manual move between open columns.
@@ -90,7 +92,7 @@ Open the **Board** view and filter by `label:review-triage` to find pending deci
 | `Pre-release` | All implementation PRs are merged and included in a published pre-release. |
 | `Release` | All implementation PRs are included in a validated release promoted to Latest. |
 
-The sync updates this field for open issues with implementation PRs. It checks commit ancestry and the component versions pinned in the release's `manifest.json`; a merge into `develop` or `main` alone does not count as publication.
+The sync updates this field for open issues with implementation PRs. It checks commit ancestry and the component versions pinned in the release's `manifest.json`. A merge into `develop` or `main` alone does not count as publication.
 
 An open implementation PR keeps Publication at `Unpublished`, even if earlier work shipped, so a `Pre-release` value can return to `Unpublished`. The sync preserves an existing `Release` value and reports conflicting evidence for review.
 
@@ -119,15 +121,15 @@ Refs Azure/agent-landing-zone#123
 | Hotfix implementation to a release branch | Can affect Status | No automatic Publication, use the [hotfix procedure](#hotfixes) |
 | Closed without merge | Can end an active review | No |
 
-Merged implementation PRs show that work was integrated; the release tag and manifest show that it was delivered. Neither a release PR nor a merged spec proves that the feature is implemented.
+Merged implementation PRs show that work was integrated, while the release tag and manifest show that it was delivered. Neither a release PR nor a merged spec proves that the feature is implemented.
 
-Do not use `Fixes`, `Closes` or other closing keywords in PR descriptions or commit messages. They can close issues as soon as changes reach `main`, before validation. Even when a PR has a Development link, include `Refs`; missing references are reported and can block publication updates or closure.
+Do not use `Fixes`, `Closes` or other closing keywords in PR descriptions or commit messages. They can close issues as soon as changes reach `main`, before validation. Even when a PR has a Development link, include `Refs`. Missing references are reported and can block publication updates or closure.
 
 ### Roadmap sync
 
 This maintainer automation runs every hour in a local Copilot session under the configured GitHub account, so the computer and app must be available. It processes open `agent-landing-zone` issues on the board and looks for PRs across all five repositories.
 
-The automation updates Status and Publication, then closes only issues that meet the completion rules. It never comments on issues or PRs. Each run reports changes, blockers and warnings in the session and sends a summary to the maintainer in Teams; notification failures are reported too.
+The automation updates Status and Publication, then closes only issues that meet the completion rules. It never comments on issues or PRs. Each run reports changes, blockers and warnings in the session and sends a summary to the maintainer in Teams. Notification failures are reported too.
 
 **Automatic closure requires all of the following:**
 
@@ -136,7 +138,7 @@ The automation updates Status and Publication, then closes only issues that meet
 3. The maintainer's completion record confirms that the implementation is complete, lists the exact merged implementation PRs and matches the SHA-256 hash of the reviewed issue description.
 4. The issue, PRs and release still match when the automation rechecks them before closing.
 
-The completion record is the local JSON file configured in the automation. Maintainers update it after reviewing the acceptance criteria. The automation reads the record but must not create or overwrite it; the record controls **closure only**, not Publication.
+The completion record is the local JSON file configured in the automation. Maintainers update it after reviewing the acceptance criteria. The automation reads the record but must not create or overwrite it. The record controls **closure only**, not Publication.
 
 Example entry in that file:
 
@@ -243,9 +245,9 @@ Merged work stays in **In Review** until delivery. Publication remains `Unpublis
 
 **Who:** Maintainer and Copilot.
 
-Choose the changes that are ready to ship; you do not have to include every issue in a Milestone. Create `release/x.y.z` from `develop`, then update the version, `CHANGELOG.md` and release notes. Release changed components first and update the umbrella `manifest.json` with their compatible published versions.
+Choose the changes that are ready to ship. You do not have to include every issue in a Milestone. Create `release/x.y.z` from `develop`, then update the version, `CHANGELOG.md` and release notes. Release changed components first and update the umbrella `manifest.json` with their compatible published versions.
 
-Build the `## Issues included` list from merged implementation PRs, not from the Milestone alone, and add a `## Component versions` table from the manifest. These lists describe the release; they do not authorize issue closure.
+Build the `## Issues included` list from merged implementation PRs, not from the Milestone alone, and add a `## Component versions` table from the manifest. These lists describe the release. They do not authorize issue closure.
 
 Review and merge any preparation PR into the release branch, then open the release PR to `main`. Add `Refs #N` for every included issue, but do not use closing keywords or link these issues in the PR's Development section.
 
@@ -287,7 +289,7 @@ A failed candidate remains a pre-release until validation succeeds.
 
 **Who:** Roadmap sync, after the release and completion checks.
 
-The sync sets Publication to `Release` when all implementation PRs are in validated Latest. It closes the issue as completed only when the reviewed completion record also matches; GitHub's status sync then moves the card to **Done**.
+The sync sets Publication to `Release` when all implementation PRs are in validated Latest. It closes the issue as completed only when the reviewed completion record also matches. GitHub's status sync then moves the card to **Done**.
 
 If evidence is missing or changed, the issue stays open and the report explains why. Update the reviewed evidence or finish the remaining work instead of changing Status manually. Milestone closure is a separate planning decision.
 
@@ -295,7 +297,7 @@ If evidence is missing or changed, the issue stays open and the report explains 
 
 Repository settings, board maintenance and independently published documentation may not need a product release. Validate the result and record the evidence in the issue, then close it as completed or move it to **Done**.
 
-Do not attach an unrelated release to these tasks. Publication can remain empty or be cleared after closure; the sync skips closed issues and will not restore the value. This manual path does not need a completion record.
+Do not attach an unrelated release to these tasks. Publication can remain empty or be cleared after closure. The sync skips closed issues and will not restore the value. This manual path does not need a completion record.
 
 ## Hotfixes
 
@@ -321,7 +323,7 @@ Because hotfix PRs target a release branch, automatic Publication and closure do
 
 Maintenance runs alongside feature work and follows the same checks and release process. See the [automation guide and prompt](https://gist.github.com/placerda/efed13f40ff69c0fe6b376e29c2257c9) for setup details.
 
-The daily local Copilot automation checks Code Quality, CodeQL and Dependabot findings across all five repositories. For each repository, it fixes up to 15 findings by opening separate quality and security PRs from `develop`; it reports anything it cannot fix safely.
+The daily local Copilot automation checks Code Quality, CodeQL and Dependabot findings across all five repositories. For each repository, it fixes up to 15 findings by opening separate quality and security PRs from `develop`. It reports anything it cannot fix safely.
 
 Quality PRs can merge automatically after required checks pass, if GitHub permits it. Security PRs and existing Dependabot PRs wait for maintainer review. The automation reports secret-scanning findings but does not handle them. Changes ship in a normal release unless they meet the hotfix criteria.
 
