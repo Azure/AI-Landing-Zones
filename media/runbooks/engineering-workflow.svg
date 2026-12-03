@@ -24,7 +24,7 @@
   <rect width="960" height="1996" rx="14" fill="#fff"/>
   <text x="32" y="42" class="heading">From an issue to a validated release</text>
   <text x="32" y="70" class="label">Status tracks work. Publication tracks delivery. A merge is not a release.</text>
-  <rect x="32" y="92" width="22" height="22" rx="4" class="step"/><text x="62" y="109" class="label">Human step</text><rect x="232" y="92" width="22" height="22" rx="4" class="review"/><text x="262" y="109" class="label">Human review</text><rect x="452" y="92" width="22" height="22" rx="4" class="agentic"/><text x="482" y="109" class="label">Agentic engineering with Copilot</text>
+  <rect x="32" y="92" width="22" height="22" rx="4" class="step"/><text x="62" y="109" class="label">Human work</text><rect x="232" y="92" width="22" height="22" rx="4" class="agentic"/><text x="262" y="109" class="label">Agentic engineering</text>
   <rect x="32" y="126" width="22" height="22" rx="4" class="auto"/><text x="62" y="143" class="label">Automated step</text><path d="M243 126L254 137L243 148L232 137Z" class="gate"/><text x="262" y="143" class="label">Decision</text><rect x="452" y="126" width="22" height="22" rx="4" class="stop"/><text x="482" y="143" class="label">Stops or waits</text><rect x="672" y="126" width="22" height="22" rx="4" class="done"/><text x="702" y="143" class="label">Completed</text>
   <g transform="translate(0 36)">
   <rect x="210.0" y="150" width="380" height="82" rx="10" class="step"/>
@@ -53,7 +53,7 @@
 <text x="400.0" y="899" class="detail" text-anchor="middle">In Review · Unpublished</text>
 <text x="358.0" y="948" class="q" text-anchor="end">7. Checks pass?</text>
 <path d="M400 960L428.0 988.0L400 1016L372.0 988.0Z" class="gate"/>
-<rect x="210.0" y="1064" width="380" height="82" rx="10" class="review"/>
+<rect x="210.0" y="1064" width="380" height="82" rx="10" class="step"/>
 <text x="400.0" y="1087" class="title" text-anchor="middle">7. Merge to develop</text>
 <text x="400.0" y="1113" class="actor" text-anchor="middle">Who: Maintainer and reviewers</text>
 <text x="400.0" y="1137" class="detail" text-anchor="middle">Completion record · In Review</text>
@@ -61,7 +61,7 @@
 <text x="400.0" y="1187" class="title" text-anchor="middle">8. Prepare the release PR</text>
 <text x="400.0" y="1213" class="actor" text-anchor="middle">Who: Maintainer and Copilot</text>
 <text x="400.0" y="1237" class="detail" text-anchor="middle">release/x.y.z → main · Refs #N</text>
-<rect x="210.0" y="1264" width="380" height="82" rx="10" class="review"/>
+<rect x="210.0" y="1264" width="380" height="82" rx="10" class="step"/>
 <text x="400.0" y="1287" class="title" text-anchor="middle">9. Review and merge the release PR</text>
 <text x="400.0" y="1313" class="actor" text-anchor="middle">Who: Maintainer</text>
 <text x="400.0" y="1337" class="detail" text-anchor="middle">Publication: Unpublished</text>
