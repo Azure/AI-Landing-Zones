@@ -24,6 +24,10 @@ LEGACY_ANCHORS = (
     "design-and-resources", "cloud-adoption-framework", "well-architected-framework",
     "roadmap", "contributing", "trademarks",
 )
+IGNITE_TITLE = "Production-ready Microsoft Foundry agents with Azure AI Landing Zones"
+IGNITE_WATCH = "https://www.youtube.com/watch?v=YCsWHd7VDOk"
+IGNITE_EMBED = "https://www.youtube-nocookie.com/embed/YCsWHd7VDOk?autoplay=1&rel=0"
+IGNITE_SESSION = "https://ignite.microsoft.com/en-US/sessions/BRK284"
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -598,6 +602,8 @@ def run(base, screenshots):
         page = browser.new_page(viewport={"width": 1440, "height": 1000})
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
+        page.route("https://www.youtube-nocookie.com/**", lambda route: route.fulfill(
+            content_type="text/html", body="<!doctype html><title>Video</title>"))
         page.goto(base)
         page.locator("[data-home-enhanced]").first.wait_for()
         if screenshots:
@@ -611,6 +617,10 @@ def run(base, screenshots):
             page.goto(base)
         expect(page.locator(".hero h1")).to_have_text("Build AI.On solid ground.")
         expect(page.locator(".home-button--primary")).to_have_text("Deploy AI Landing Zone")
+        pill = page.locator(".ignite-pill")
+        expect(pill).to_have_attribute("href", IGNITE_WATCH)
+        expect(pill).to_have_attribute("aria-haspopup", "dialog")
+        expect(pill).to_have_accessible_name(f"Ignite 2026 {IGNITE_TITLE} Watch the session")
         architecture = page.locator(".architecture-workbench")
         expect(architecture.get_by_role("tab")).to_have_text(
             ["Agent Landing Zone", "AI Gateway Landing Zone", "Standalone"]
@@ -653,6 +663,14 @@ def run(base, screenshots):
             assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth"), width
             assert page.locator(".md-sidebar--secondary").is_hidden()
             assert page.locator(".home-mobile-contents").count() == 0
+            hero = page.locator(".hero").bounding_box()
+            announcement = pill.bounding_box()
+            assert announcement["x"] >= hero["x"] - 1, (width, announcement)
+            assert announcement["x"] + announcement["width"] <= hero["x"] + hero["width"] + 1, (width, announcement)
+            assert announcement["height"] <= 38, (width, announcement)
+            label = pill.locator(".ignite-pill__cta" if width <= 720 else ".ignite-pill__title")
+            assert label.evaluate("""element => element.getBoundingClientRect().width > 1 &&
+                element.scrollWidth <= element.clientWidth"""), width
             short_copy = page.locator(
                 ".hero > p, .section > p, .path > p, .use-case > p, "
                 ".guidance-layout header > p, .resources > p"
@@ -718,6 +736,49 @@ def run(base, screenshots):
                 heading = page.locator(".implementation-table tbody th").first.bounding_box()
                 table = page.locator(".implementation-table").bounding_box()
                 assert abs(heading["width"] - table["width"]) < 2, width
+        video = page.locator(".ignite-video")
+        player = video.locator("iframe")
+        close_video = video.get_by_role("button", name="Close video", exact=True)
+        for width, height in ((1440, 1000), (390, 844)):
+            page.set_viewport_size({"width": width, "height": height})
+            original_overflow = page.locator("html").evaluate("element => getComputedStyle(element).overflow")
+            if width == 1440:
+                pill.focus()
+                pill.press("Enter")
+            else:
+                pill.click()
+            expect(video).to_be_visible()
+            expect(close_video).to_be_focused()
+            expect(video.get_by_role("heading", name=IGNITE_TITLE, exact=True)).to_be_visible()
+            expect(player).to_have_attribute("src", IGNITE_EMBED)
+            expect(player).to_have_attribute("title", f"{IGNITE_TITLE} (YouTube video)")
+            expect(video.get_by_role("link", name="Session details (opens in a new tab)")).to_have_attribute(
+                "href", IGNITE_SESSION)
+            expect(video.get_by_role("link", name="Watch on YouTube (opens in a new tab)")).to_have_attribute(
+                "href", IGNITE_WATCH)
+            assert page.locator("html").evaluate("element => getComputedStyle(element).overflow") == "hidden"
+            frame = player.bounding_box()
+            assert abs(frame["width"] * 9 / 16 - frame["height"]) < 2, (width, frame)
+            dialog = video.bounding_box()
+            assert dialog["x"] >= 0 and dialog["y"] >= 0, (width, dialog)
+            assert dialog["x"] + dialog["width"] <= width and dialog["y"] + dialog["height"] <= height, (width, dialog)
+            assert video.evaluate("element => element.scrollHeight <= element.clientHeight"), width
+            if screenshots:
+                page.screenshot(path=str(screenshots / f"home-ignite-video-{width}.png"))
+            if width == 1440:
+                page.keyboard.press("Escape")
+            else:
+                close_video.click()
+            expect(video).to_be_hidden()
+            expect(player).to_have_count(0)
+            expect(pill).to_be_focused()
+            assert page.locator("html").evaluate("element => getComputedStyle(element).overflow") == original_overflow
+        page.set_viewport_size({"width": 1440, "height": 1000})
+        pill.click()
+        expect(video).to_be_visible()
+        page.mouse.click(5, 5)
+        expect(video).to_be_hidden()
+        expect(player).to_have_count(0)
         viewer = page.locator(".home-diagram-viewer")
         enlarged = viewer.locator(".home-diagram-image")
         for width, names in ((1440, ("standalone", "hub", "gateway")),
@@ -909,9 +970,13 @@ def run(base, screenshots):
             assert fallback.locator(f"#architecture-{name} figcaption a").get_attribute("href")
         assert fallback.locator(".home-diagram-trigger").count() == 0
         assert fallback.locator(".architecture-workbench .home-tabs").is_hidden()
+        fallback_pill = fallback.locator(".ignite-pill")
+        assert fallback_pill.get_attribute("href") == IGNITE_WATCH
+        assert fallback_pill.get_attribute("aria-haspopup") is None
+        assert fallback.locator(".ignite-video").is_hidden()
         context.close()
         browser.close()
-    print("PASS: homepage layout, full-width diagrams, accessible zoom viewer, tabs, lifecycle navigation, native navigation/search, MCP operator path and rendered contracts, legacy anchors, no-JS fallback and page isolation")
+    print("PASS: homepage layout, Ignite session player, full-width diagrams, accessible zoom viewer, tabs, lifecycle navigation, native navigation/search, MCP operator path and rendered contracts, legacy anchors, no-JS fallback and page isolation")
 
 
 def main():

@@ -70,6 +70,32 @@
   });
   window.addEventListener("resize", () => { if (viewer.open) sizeDiagram(); });
 
+  const video = home.querySelector(".ignite-video");
+  const videoTrigger = home.querySelector("[data-ignite-video]");
+  if (video && videoTrigger) {
+    const frame = video.querySelector(".ignite-video__frame");
+    let pressed;
+    videoTrigger.setAttribute("aria-haspopup", "dialog");
+    videoTrigger.addEventListener("click", event => {
+      if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const player = document.createElement("iframe");
+      player.src = videoTrigger.dataset.igniteVideo;
+      player.title = `${video.querySelector("h2").textContent} (YouTube video)`;
+      player.allow = "autoplay; encrypted-media; picture-in-picture; web-share";
+      player.allowFullscreen = true;
+      player.referrerPolicy = "strict-origin-when-cross-origin";
+      frame.replaceChildren(player);
+      video.showModal();
+    });
+    video.querySelector("[data-ignite-close]").addEventListener("click", () => video.close());
+    video.addEventListener("pointerdown", event => { pressed = event.target; });
+    video.addEventListener("click", event => {
+      if (event.target === video && pressed === video) video.close();
+    });
+    video.addEventListener("close", () => frame.replaceChildren());
+  }
+
   const selectors = new Map();
   home.querySelectorAll("[data-home-tabs]").forEach(group => {
     const tablist = group.querySelector('[role="tablist"]');

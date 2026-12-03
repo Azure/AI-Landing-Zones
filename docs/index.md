@@ -9,6 +9,23 @@ hide:
 
 <section class="hero" id="top" markdown="1">
 
+<div class="ignite-announce" id="ignite-2026">
+<a class="ignite-pill" href="https://www.youtube.com/watch?v=YCsWHd7VDOk" data-ignite-video="https://www.youtube-nocookie.com/embed/YCsWHd7VDOk?autoplay=1&amp;rel=0"><span class="ignite-pill__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7.2v9.6c0 .8.9 1.3 1.6.8l7.3-4.8c.6-.4.6-1.2 0-1.6L10.6 6.4C9.9 5.9 9 6.4 9 7.2z" fill="currentColor"/></svg></span> <span class="ignite-pill__event">Ignite 2026</span> <span class="ignite-pill__title">Production-ready Microsoft Foundry agents with Azure AI Landing Zones</span> <span class="ignite-pill__cta">Watch the session</span> <svg class="ignite-pill__arrow" aria-hidden="true"><use href="#home-arrow"/></svg></a>
+<dialog class="ignite-video" aria-labelledby="ignite-video-title">
+<div class="ignite-video__bar"><button class="ignite-video__close" type="button" data-ignite-close autofocus aria-label="Close video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+<div class="ignite-video__card">
+<div class="ignite-video__frame"></div>
+<div class="ignite-video__caption">
+<div class="ignite-video__heading">
+<p class="ignite-video__eyebrow">Microsoft Ignite 2026 <span aria-hidden="true">&middot;</span> BRK284</p>
+<h2 id="ignite-video-title">Production-ready Microsoft Foundry agents with Azure AI Landing Zones</h2>
+</div>
+<p class="ignite-video__links"><a href="https://ignite.microsoft.com/en-US/sessions/BRK284" target="_blank" rel="noopener">Session details<span class="home-sr-only"> (opens in a new tab)</span><svg aria-hidden="true"><use href="#home-arrow"/></svg></a><a href="https://www.youtube.com/watch?v=YCsWHd7VDOk" target="_blank" rel="noopener">Watch on YouTube<span class="home-sr-only"> (opens in a new tab)</span><svg aria-hidden="true"><use href="#home-arrow"/></svg></a></p>
+</div>
+</div>
+</dialog>
+</div>
+
 # Build AI.<span>On solid ground.</span> { #ai-landing-zones }
 
 Reference architectures and deployable Azure foundations for your AI applications and agents.
