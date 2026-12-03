@@ -100,7 +100,7 @@
 <text x="390" y="692" class="edge" text-anchor="end">No (plan in PR)</text>
 <path d="M372.0 988.0H100V859.0H208.0" class="flow"/>
 <text x="364.0" y="980.0" class="edge" text-anchor="end">No</text>
-<text x="108" y="851.0" class="edge">Fix on same branch</text>
+<text x="32" y="838.0" class="edge">Fix on the same branch</text>
 <rect x="660" y="1493.0" width="280" height="66" rx="10" class="stop"/>
 <text x="800.0" y="1521.0" class="title" text-anchor="middle">Stays pre-release</text>
 <text x="800.0" y="1545.0" class="detail" text-anchor="middle">Rerun, or fix via a new patch</text>
