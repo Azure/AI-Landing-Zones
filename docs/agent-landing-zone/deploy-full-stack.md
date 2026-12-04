@@ -72,6 +72,7 @@ For another task, use the matching guide:
 | --- | --- |
 | Deploy Azure resources without the application | [Deploy infra only](deploy-infra-only.md) |
 | Deploy your own application | [Bring your own app](build-your-own-app.md) |
+| Deploy into a landing zone your Azure team owns | [Deploy to an existing landing zone](deploy-existing-landing-zone.md) |
 | Update or recover an existing installation | [Updates & recovery](deployment-operations.md) |
 
 This procedure does not convert conversations or workflow state from an
@@ -545,6 +546,8 @@ If provisioning deferred private configuration, complete it from a connected
 computer before deployment.
 Do not bypass permission, network or configuration failures.
 Do not replace an immutable image digest with a tag.
+
+<span id="deploy-to-an-infrastructure-only-environment"></span>
 
 For an already configured infrastructure-only environment, keep the same
 checkout, inputs and application binding.

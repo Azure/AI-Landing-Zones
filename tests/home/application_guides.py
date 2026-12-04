@@ -16,7 +16,7 @@ APPLICATION_GUIDES = (
     "operations", "application-monitoring", "agentops", "local-development",
     "customize-components", "application-api", "application-testing",
     "inline-visuals-contract",
-    "build-your-own-app",
+    "build-your-own-app", "deploy-existing-landing-zone",
 )
 DIAGRAM_GUIDES = (
     "workflows", "hosted-agents", "agent-strategies", "agent-tools",

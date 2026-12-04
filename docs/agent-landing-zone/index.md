@@ -99,7 +99,8 @@ inputs. Custom-only applications do not inherit reference MCP, SQL or catalogs.
 - **Do I need only the Azure resources?** Deploy the infrastructure only
   [with&nbsp;Bicep](deploy-infra-only.md) or [with&nbsp;Terraform](deploy-terraform-infra-only.md).
 - **Want the reference application?** Use [Bicep](deploy-full-stack.md) or
-  [Terraform](deploy-terraform-full-stack.md) for the full stack.
+  [Terraform](deploy-terraform-full-stack.md) for the full stack, or
+  [deploy to an existing landing zone](deploy-existing-landing-zone.md).
 
 For an existing environment, **Operate** brings together
 [updates and recovery](deployment-operations.md) and
