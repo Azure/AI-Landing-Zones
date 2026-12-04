@@ -80,7 +80,7 @@ nav:
           - "Engineering workflow": agent-landing-zone/engineering-workflow.md
       - Agent Application:
           - "Overview": agent-landing-zone/application.md
-          - "Deploy to an existing landing zone": agent-landing-zone/deploy-existing-landing-zone.md
+          - "Deploy app only": agent-landing-zone/deploy-existing-landing-zone.md
           - Agents:
               - "Hosting": agent-landing-zone/hosted-agents.md
               - "Agents & prompts": agent-landing-zone/agent-strategies.md

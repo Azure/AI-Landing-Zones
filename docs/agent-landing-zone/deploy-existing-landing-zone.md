@@ -13,9 +13,9 @@ Choose the path that matches how the infrastructure was created.
 
 | Situation | Path |
 | --- | --- |
-| The Agent Landing Zone infrastructure was already provisioned with the Bicep or Terraform infrastructure-only flow. | [Infrastructure already deployed with Bicep or Terraform](#infrastructure-already-deployed-with-bicep-or-terraform) (supported) |
-| The Azure team has already created Foundry, AI Search, Cosmos DB, Storage, App Configuration, Container Registry and the Container Apps environment without the Bicep or Terraform templates. `azd provision` will not run. | [Resources provisioned by your Azure team](#resources-provisioned-by-your-azure-team) (manual) |
-| You start from an empty subscription. | [Get started](get-started.md) or [Deploy full stack](deploy-full-stack.md) for a full deployment |
+| The Agent Landing Zone infrastructure was already provisioned with the Bicep or Terraform infrastructure-only flow. | [Infrastructure already deployed with Bicep or Terraform](#infrastructure-already-deployed-with-bicep-or-terraform) (`azd deploy`) |
+| The Azure team has already created Foundry, AI Search, Cosmos DB, Storage, App Configuration, Container Registry and the Container Apps environment without the Bicep or Terraform templates. `azd provision` will not run. | [Resources provisioned by your Azure team](#resources-provisioned-by-your-azure-team) (step&nbsp;by&nbsp;step) |
+| You start from an empty subscription. | [Get started](get-started.md), or a full deployment with [Bicep](deploy-full-stack.md) or&nbsp;[Terraform](deploy-terraform-full-stack.md) |
 
 `azd deploy` needs a prior `azd provision` from the same environment. When
 your Azure team provisioned the resources, you replace its checks with the
