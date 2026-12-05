@@ -474,8 +474,20 @@ def check_application_mcp_documentation(page, base):
     assert "no NL2SQL catalog, model or secret grants" in content.inner_text()
 
 
+def check_agent_init_commands():
+    for source in (ROOT / "docs" / "agent-landing-zone").rglob("*.md"):
+        markdown = source.read_text(encoding="utf-8")
+        # Join shell and PowerShell continuation lines before checking each command.
+        markdown = re.sub(r"[ \t]+[\\`]\n[ \t]*", " ", markdown)
+        for command in re.findall(r"\bazd[ \t]+init\b[^`\n]*", markdown):
+            if "Azure/agent-landing-zone" in command:
+                branches = re.findall(r"\s--branch(?:\s+|=)(\S+)", command)
+                assert branches == ["latest"], (source.name, command)
+
+
 def check_agent_page_inventory(page, base):
     """Every central Agent page must build, including linked compatibility pages."""
+    check_agent_init_commands()
     sources = sorted((ROOT / "docs" / "agent-landing-zone").glob("*.md"))
     assert sources
     for source in sources:

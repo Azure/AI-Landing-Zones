@@ -137,14 +137,14 @@ Create a new project directory outside any existing checkout:
 ```bash
 mkdir agent-landing-zone
 cd agent-landing-zone
-azd init --template Azure/agent-landing-zone .
+azd init --template Azure/agent-landing-zone --branch latest .
 ```
 
 When prompted, choose an **environment name**.
 Initialization creates and selects that local azd environment.
 Do not run `azd env new` again in Step 2.
 To supply the name in the command, use
-`azd init --template Azure/agent-landing-zone --environment <environment-name> .`
+`azd init --template Azure/agent-landing-zone --branch latest --environment <environment-name> .`
 instead of the init command above.
 
 Keep the trailing `.` so azd puts the template in the current directory.

@@ -61,17 +61,18 @@ CLI login authenticates the operator; it does not grant application admission or
     $PSNativeCommandUseErrorActionPreference = $true
     New-Item -ItemType Directory agent-landing-zone
     Set-Location agent-landing-zone
-    azd init --template Azure/agent-landing-zone --branch v7.5.19 --environment <environment-name> .
+    azd init --template Azure/agent-landing-zone --branch latest --environment <environment-name> .
     ```
 
 Initialization creates and selects the local environment.
 It does not deploy Azure resources.
-The command uses the current validated release.
+The `latest` branch always points to the current validated release.
 To check which releases passed validation, see [Validated releases](validated-releases.md).
 
 4. Keep the trailing `.` in the initialization command.
 5. Do not add `--up` or create the same local environment again.
 6. Confirm `azure.yaml`, `manifest.json` and `main.parameters.json` exist in the project root.
+   Record the top-level `tag` from `manifest.json` for the jumpbox checkout.
 7. Run all subsequent lifecycle commands from this project root.
 8. Prepare the Python environment:
 
@@ -286,12 +287,12 @@ Portal Bastion access does not require native RDP tunneling.
     $PSNativeCommandUseErrorActionPreference = $true
     git clone https://github.com/Azure/agent-landing-zone.git
     Set-Location agent-landing-zone
-    git checkout --detach 770119d614ec8ed23dd2784ecf25889eb05e3412
-    git rev-parse HEAD
+    git checkout --detach "refs/tags/<recorded-release-tag>"
+    git describe --tags --exact-match HEAD
     ```
 
-4. Compare the reported commit with `770119d614ec8ed23dd2784ecf25889eb05e3412`.
-5. Stop if the revisions differ.
+4. Compare the reported tag with the release tag recorded on the initial computer.
+5. Stop if the tags differ.
 6. Prepare Python and the Foundry extension in this checkout:
 
     ```powershell

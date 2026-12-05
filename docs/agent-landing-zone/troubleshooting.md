@@ -71,7 +71,7 @@ and `main.parameters.json`. Run `azd env list` there to confirm the local
 environment.
 
 **Correct:** for a fresh installation, create and enter a new empty directory,
-then run `azd init --template Azure/agent-landing-zone .`. The trailing `.`
+then run `azd init --template Azure/agent-landing-zone --branch latest .`. The trailing `.`
 explicitly uses the current directory; without it, current azd creates a
 template-named subdirectory. Interactive init creates/selects the named
 environment, so do not follow it with another `azd env new`.

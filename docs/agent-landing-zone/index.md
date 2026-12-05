@@ -52,7 +52,7 @@ provider and the platform's service configuration. The workflow separates
 preparing Azure resources from publishing application code.
 
 Start a new project with
-[`azd init --template Azure/agent-landing-zone .`](deploy-full-stack.md#step-1-initialize-the-project)
+[`azd init --template Azure/agent-landing-zone --branch latest .`](deploy-full-stack.md#step-1-initialize-the-project)
 in a new empty project directory. Init prepares the template and local
 environment, not Azure resources. Follow the selected provider's guide before
 provisioning.

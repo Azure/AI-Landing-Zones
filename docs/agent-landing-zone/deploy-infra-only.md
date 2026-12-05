@@ -53,14 +53,14 @@ Create a **new, empty project directory**, outside any existing checkout:
 ```bash
 mkdir agent-landing-zone
 cd agent-landing-zone
-azd init --template Azure/agent-landing-zone .
+azd init --template Azure/agent-landing-zone --branch latest .
 ```
 
 The trailing `.` initializes the current directory rather than creating a
 template-named subdirectory. Interactive init asks for the environment name
 and creates/selects it; **do not create it again in Step 2**. To supply the
 name explicitly, use
-`azd init --template Azure/agent-landing-zone --environment <environment-name> .`
+`azd init --template Azure/agent-landing-zone --branch latest --environment <environment-name> .`
 instead of the init command above. Initialization does not provision resources;
 leave `--up` off until the required choices have been configured.
 

@@ -4,7 +4,8 @@ Before we recommend a release for new deployments, we deploy it for real in
 Azure, end to end, with both Bicep and Terraform. Only a release that passes
 that run becomes **Latest** on
 [GitHub Releases](https://github.com/Azure/agent-landing-zone/releases/latest).
-If you are starting a new deployment, that is the one to use.
+The `latest` branch always points to the release marked **Latest**.
+The deployment guides use this branch to initialize new projects.
 
 <div class="runbook-diagram" markdown="1">
 

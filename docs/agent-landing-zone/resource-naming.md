@@ -70,6 +70,52 @@ Restoring previous inputs does not move data or clean up resources already
 created under other names. Follow [Updates & recovery](deployment-operations.md)
 and review dependencies, data and access before any cleanup.
 
+## Foundry capability-host names
+
+Capability hosts are children of the Foundry account and project. Their names
+are independent of parent names, private endpoints and service connections.
+Set these inputs before the host's first creation:
+
+| Environment input | Native parameter | Default |
+| --- | --- | --- |
+| `AI_FOUNDRY_ACCOUNT_CAPABILITY_HOST_NAME` | `aiFoundryAccountCapabilityHostName` | Generated for explicitly created account hosts |
+| `AI_FOUNDRY_PROJECT_CAPABILITY_HOST_NAME` | `aiFoundryProjectCapabilityHostName` | Generated project-host name |
+
+Omitted, null or empty values preserve generation. The generated name is
+`chagent` followed by the corresponding parent name with hyphens removed.
+For example, account `aif-chat-dev-eus-001` produces
+`chagentaifchatdeveus001`, and project `aifp-chat-dev-eus-001` produces
+`chagentaifpchatdeveus001`.
+
+A supplied name must contain 1-255 ASCII letters, digits, hyphens or
+underscores and start with a letter or digit. Case is preserved. Whitespace,
+dots and slashes are rejected, not removed.
+
+For a new project host:
+
+```bash
+azd env set AI_FOUNDRY_PROJECT_CAPABILITY_HOST_NAME Project_Host-01
+```
+
+Set the account input independently only when the accelerator explicitly
+creates that account host. Agent-subnet injection
+(`networkIsolation=true` and `deployAiFoundrySubnet=true`) makes the account
+host service-managed. Its account-name override is rejected. A project
+override remains supported. Network isolation without an injected agent
+subnet still permits an explicit account-host override.
+
+Both names require Foundry, project and Agent Service creation to be enabled.
+An override for a disabled capability is rejected.
+
+These are creation-only inputs, not rename or migration controls. A verified
+existing host with the same requested name is accepted. A different name,
+unreadable inventory or in-progress provisioning blocks the operation.
+Retain an established custom input on subsequent runs. Do not remove it to
+request a return to the generated name. Terraform also verifies generated
+effective names, so clearing a custom input is rejected rather than authorizing
+host replacement.
+See [capability-host recovery](deployment-operations.md#foundry-capability-host-naming).
+
 ## Provider and service details
 
 Both providers consume naming overrides from root `main.parameters.json`.

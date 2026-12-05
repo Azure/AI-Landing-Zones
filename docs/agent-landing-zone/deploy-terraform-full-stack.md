@@ -47,7 +47,7 @@ Replace every `<placeholder>` with an approved value before running a command.
 Complete [foundation preparation Steps 1–4](deploy-terraform-infra-only.md#procedure):
 
 - Initialize a new empty project directory with
-  `azd init --template Azure/agent-landing-zone .` as shown in that guide.
+  `azd init --template Azure/agent-landing-zone --branch latest .` as shown in that guide.
   Keep the environment init creates; do not follow it with `azd env new`.
 - Configure the **root**
   `azure.yaml` once with `infra.provider: terraform` and
