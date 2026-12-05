@@ -6067,13 +6067,13 @@ run the command on one line.</p>
 <p>Create a <strong>new, empty directory</strong>, outside an existing checkout:</p>
 <div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>agent-landing-zone
 <span class="nb">cd</span><span class="w"> </span>agent-landing-zone
-azd<span class="w"> </span>init<span class="w"> </span>--template<span class="w"> </span>Azure/agent-landing-zone<span class="w"> </span>.
+azd<span class="w"> </span>init<span class="w"> </span>--template<span class="w"> </span>Azure/agent-landing-zone<span class="w"> </span>--branch<span class="w"> </span>latest<span class="w"> </span>.
 </code></pre></div>
 <p>The trailing <code>.</code> initializes the current directory rather than creating a
 template-named subdirectory. Interactive init asks for an environment name
 and creates/selects it; <strong>do not create it again in Step 2</strong>. To supply the
 name explicitly, use
-<code>azd init --template Azure/agent-landing-zone --environment &lt;environment-name&gt; .</code>
+<code>azd init --template Azure/agent-landing-zone --branch latest --environment &lt;environment-name&gt; .</code>
 instead of the init command above. Initialization does not provision resources.
 Do not add <code>--up</code>: select Terraform and configure its backend and inputs first.</p>
 <p><a href="../deploy-full-stack/#prepare-python">Prepare Python</a> in this project and

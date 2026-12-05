@@ -7159,6 +7159,34 @@ copied between DEV, TEST and PROD.</p>
 <p><a href="../resource-naming/">Resource naming</a> explains defaults, overrides and name
 stability. Names resolve before the first provision. Later changes can create
 new resources instead of updating existing ones.</p>
+<table>
+<thead>
+<tr>
+<th>Optional environment input</th>
+<th>Native parameter</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AI_FOUNDRY_ACCOUNT_CAPABILITY_HOST_NAME</code></td>
+<td><code>aiFoundryAccountCapabilityHostName</code></td>
+<td>Empty, generated explicit account-host name</td>
+</tr>
+<tr>
+<td><code>AI_FOUNDRY_PROJECT_CAPABILITY_HOST_NAME</code></td>
+<td><code>aiFoundryProjectCapabilityHostName</code></td>
+<td>Empty, generated project-host name</td>
+</tr>
+</tbody>
+</table>
+<p>These independent names apply only to initial capability-host creation.
+Null and empty values preserve generated naming. Supplied values must be
+1-255 ASCII letters, digits, hyphens or underscores, beginning with a letter
+or digit. Names are used exactly. Disabled capabilities reject overrides.
+An account override is unsupported with agent-subnet injection, where the
+service owns that host. A project override remains supported.
+See <a href="../resource-naming/#foundry-capability-host-names">formats, examples and lifecycle limits</a>.</p>
 <h3 id="resource-group-destinations">Resource group destinations</h3>
 <p>This <strong>Agent azd</strong> interface is shared by the product's Bicep and integrated
 Terraform paths using the compatible components pinned by the platform

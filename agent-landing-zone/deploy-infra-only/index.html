@@ -6297,13 +6297,13 @@ to identify the resources for your deployment.</p>
 <p>Create a <strong>new, empty project directory</strong>, outside any existing checkout:</p>
 <div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>agent-landing-zone
 <span class="nb">cd</span><span class="w"> </span>agent-landing-zone
-azd<span class="w"> </span>init<span class="w"> </span>--template<span class="w"> </span>Azure/agent-landing-zone<span class="w"> </span>.
+azd<span class="w"> </span>init<span class="w"> </span>--template<span class="w"> </span>Azure/agent-landing-zone<span class="w"> </span>--branch<span class="w"> </span>latest<span class="w"> </span>.
 </code></pre></div>
 <p>The trailing <code>.</code> initializes the current directory rather than creating a
 template-named subdirectory. Interactive init asks for the environment name
 and creates/selects it; <strong>do not create it again in Step 2</strong>. To supply the
 name explicitly, use
-<code>azd init --template Azure/agent-landing-zone --environment &lt;environment-name&gt; .</code>
+<code>azd init --template Azure/agent-landing-zone --branch latest --environment &lt;environment-name&gt; .</code>
 instead of the init command above. Initialization does not provision resources;
 leave <code>--up</code> off until the required choices have been configured.</p>
 <p>Run all lifecycle commands from this root, not from <code>infra/</code>.

@@ -1411,6 +1411,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#foundry-capability-host-names" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Foundry capability-host names
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#provider-and-service-details" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5741,6 +5752,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#foundry-capability-host-names" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Foundry capability-host names
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#provider-and-service-details" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5846,6 +5868,58 @@ permissions, not just Reader access.</p>
 <p>Restoring previous inputs does not move data or clean up resources already
 created under other names. Follow <a href="../deployment-operations/">Updates &amp; recovery</a>
 and review dependencies, data and access before any cleanup.</p>
+<h2 id="foundry-capability-host-names">Foundry capability-host names</h2>
+<p>Capability hosts are children of the Foundry account and project. Their names
+are independent of parent names, private endpoints and service connections.
+Set these inputs before the host's first creation:</p>
+<table>
+<thead>
+<tr>
+<th>Environment input</th>
+<th>Native parameter</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AI_FOUNDRY_ACCOUNT_CAPABILITY_HOST_NAME</code></td>
+<td><code>aiFoundryAccountCapabilityHostName</code></td>
+<td>Generated for explicitly created account hosts</td>
+</tr>
+<tr>
+<td><code>AI_FOUNDRY_PROJECT_CAPABILITY_HOST_NAME</code></td>
+<td><code>aiFoundryProjectCapabilityHostName</code></td>
+<td>Generated project-host name</td>
+</tr>
+</tbody>
+</table>
+<p>Omitted, null or empty values preserve generation. The generated name is
+<code>chagent</code> followed by the corresponding parent name with hyphens removed.
+For example, account <code>aif-chat-dev-eus-001</code> produces
+<code>chagentaifchatdeveus001</code>, and project <code>aifp-chat-dev-eus-001</code> produces
+<code>chagentaifpchatdeveus001</code>.</p>
+<p>A supplied name must contain 1-255 ASCII letters, digits, hyphens or
+underscores and start with a letter or digit. Case is preserved. Whitespace,
+dots and slashes are rejected, not removed.</p>
+<p>For a new project host:</p>
+<div class="highlight"><pre><span></span><code>azd<span class="w"> </span>env<span class="w"> </span><span class="nb">set</span><span class="w"> </span>AI_FOUNDRY_PROJECT_CAPABILITY_HOST_NAME<span class="w"> </span>Project_Host-01
+</code></pre></div>
+<p>Set the account input independently only when the accelerator explicitly
+creates that account host. Agent-subnet injection
+(<code>networkIsolation=true</code> and <code>deployAiFoundrySubnet=true</code>) makes the account
+host service-managed. Its account-name override is rejected. A project
+override remains supported. Network isolation without an injected agent
+subnet still permits an explicit account-host override.</p>
+<p>Both names require Foundry, project and Agent Service creation to be enabled.
+An override for a disabled capability is rejected.</p>
+<p>These are creation-only inputs, not rename or migration controls. A verified
+existing host with the same requested name is accepted. A different name,
+unreadable inventory or in-progress provisioning blocks the operation.
+Retain an established custom input on subsequent runs. Do not remove it to
+request a return to the generated name. Terraform also verifies generated
+effective names, so clearing a custom input is rejected rather than authorizing
+host replacement.
+See <a href="../deployment-operations/#foundry-capability-host-naming">capability-host recovery</a>.</p>
 <h2 id="provider-and-service-details">Provider and service details</h2>
 <p>Both providers consume naming overrides from root <code>main.parameters.json</code>.
 Do not assume their generated names are identical. For Terraform, follow

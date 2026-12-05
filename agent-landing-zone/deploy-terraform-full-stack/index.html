@@ -5970,7 +5970,7 @@ checks; anonymous or workload identity is not a fallback for source permissions.
 <p>Complete <a href="../deploy-terraform-infra-only/#procedure">foundation preparation Steps 1–4</a>:</p>
 <ul>
 <li>Initialize a new empty project directory with
-  <code>azd init --template Azure/agent-landing-zone .</code> as shown in that guide.
+  <code>azd init --template Azure/agent-landing-zone --branch latest .</code> as shown in that guide.
   Keep the environment init creates; do not follow it with <code>azd env new</code>.</li>
 <li>Configure the <strong>root</strong>
   <code>azure.yaml</code> once with <code>infra.provider: terraform</code> and

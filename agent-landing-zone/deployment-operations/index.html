@@ -1211,6 +1211,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#foundry-capability-host-naming" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Foundry capability-host naming
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#postgresql-data-protection" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5675,6 +5686,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#foundry-capability-host-naming" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Foundry capability-host naming
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#postgresql-data-protection" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5709,7 +5731,7 @@
 <p>Use the existing deployment guides for changes to a deployed environment. Choose your
 infrastructure provider below and follow the linked procedure, including its
 prerequisites, validation and recovery guidance.</p>
-<p><code>azd init --template Azure/agent-landing-zone .</code> is for a new local project,
+<p><code>azd init --template Azure/agent-landing-zone --branch latest .</code> is for a new local project,
 not an update or recovery command. For an existing installation, keep its
 reviewed source, select the existing environment with
 <code>azd env select &lt;environment-name&gt;</code> and preserve provider, inputs and private
@@ -5808,6 +5830,49 @@ Vault permissions. Metadata rejection precedes dependent changes.</p>
 Do not roll a store-free environment back to store-dependent hooks. Recovery
 does not delete an existing store or convert an application's runtime mode in
 place. See <a href="../configuration/#runtime-configuration-mode">runtime configuration mode</a>.</p>
+<h2 id="foundry-capability-host-naming">Foundry capability-host naming</h2>
+<p><a href="../resource-naming/#foundry-capability-host-names">Capability-host names</a> are
+initial-creation inputs. The hooks verify the selected provider, native parent
+names and read-only inventory before dependent provisioning. Generic preflight
+skip options do not bypass this check.</p>
+<p>For a mismatch, restore the original name and parent inputs. Remove a proposed
+override only if the existing deployment originally used generated naming.
+Keep an established custom input on every subsequent run. For unreadable or
+in-progress inventory, restore read access or wait for provisioning to finish
+and retry. Do not delete a host, import a service-owned account host or change
+its subnet binding to make a naming override succeed.</p>
+<p>Native callers outside <code>azd</code> must run the same check before preview and apply.
+Export the selected environment's subscription, tenant, environment name,
+resource-group destinations and location, matching the native operation.
+Use composed Bicep parameters or Terraform's resolved diagnostic envelope,
+not the raw placeholder file:</p>
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>config.deployment.capability_hosts<span class="w"> </span>--provider<span class="w"> </span>bicep<span class="w"> </span>--input<span class="w"> </span>infra/bicep/main.parameters.json
+python<span class="w"> </span>-m<span class="w"> </span>config.deployment.capability_hosts<span class="w"> </span>--provider<span class="w"> </span>terraform<span class="w"> </span>--input<span class="w"> </span>infra/shared/main.parameters.json
+</code></pre></div>
+<p>Run only the command for the provider selected in <code>azure.yaml</code>. The check
+evaluates that foundation's shared native naming code locally, without
+deploying resources or reading Terraform state. A supplied override therefore
+requires the pinned Bicep compiler or Terraform executable, plus ARM read
+access to the selected scope. Without overrides, this Python check adds no
+inventory or compiler work.</p>
+<p>Bicep uses incremental deployment. Terraform checks native inventory for
+every enabled, accelerator-managed host, including generated names. Removing
+an established custom input therefore cannot authorize a replacement with
+the generated name.</p>
+<p>Terraform requires a known inventory decision during <code>plan</code>. A different
+existing name, unreadable inventory or an apply-time-only decision blocks
+planning before a host replacement can run. This does not add
+<code>create_before_destroy</code> to hosts or parent dependencies, or authorize a rename,
+automatic import or migration. Restore read access and the last successful
+name and parent inputs before planning again. Do not use partial targeting
+or state edits to bypass this check.</p>
+<p>For deliberate teardown after a rejected change, restore the last successful
+inputs before running the provider's normal removal procedure. This applies
+to pending parent inputs too, not only the host name.</p>
+<p>Inventory is a point-in-time check, not a transaction lock. Use one authorized
+writer, rerun verification before applying a saved plan and discard stale
+plans. Service singleton enforcement is the final race boundary. Do not
+bypass a rejection or delete the current host.</p>
 <h2 id="postgresql-data-protection">PostgreSQL data protection</h2>
 <p><a href="../postgresql/#protection-recovery-and-deliberate-removal">Optional PostgreSQL recovery/removal</a>
 requires the original immutable creation-intent record and independent server

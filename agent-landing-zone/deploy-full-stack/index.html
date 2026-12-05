@@ -6747,13 +6747,13 @@ Keep the same azd environment selected throughout the procedure.</p>
 <p>Create a new project directory outside any existing checkout:</p>
 <div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>agent-landing-zone
 <span class="nb">cd</span><span class="w"> </span>agent-landing-zone
-azd<span class="w"> </span>init<span class="w"> </span>--template<span class="w"> </span>Azure/agent-landing-zone<span class="w"> </span>.
+azd<span class="w"> </span>init<span class="w"> </span>--template<span class="w"> </span>Azure/agent-landing-zone<span class="w"> </span>--branch<span class="w"> </span>latest<span class="w"> </span>.
 </code></pre></div>
 <p>When prompted, choose an <strong>environment name</strong>.
 Initialization creates and selects that local azd environment.
 Do not run <code>azd env new</code> again in Step 2.
 To supply the name in the command, use
-<code>azd init --template Azure/agent-landing-zone --environment &lt;environment-name&gt; .</code>
+<code>azd init --template Azure/agent-landing-zone --branch latest --environment &lt;environment-name&gt; .</code>
 instead of the init command above.</p>
 <p>Keep the trailing <code>.</code> so azd puts the template in the current directory.
 Without it, azd creates a subdirectory.
