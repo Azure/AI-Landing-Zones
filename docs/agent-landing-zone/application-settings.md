@@ -109,6 +109,26 @@ the prerequisites are ready. Verify a real allowed-source query and a
 denied-source query, not just a successful key write.
 Use the feature-specific guide for all additional required settings.
 
+### Configure classic Search retrieval
+
+When `SEARCH_RETRIEVAL_ENABLED` is `true`, configure these optional settings
+under the `agent-lz` label through the same declaration path:
+
+| Setting | Default | Supported values |
+| --- | --- | --- |
+| `SEARCH_QUERY_TYPE` | `vector_semantic_hybrid` | `simple`, `semantic`, `vector`, `vector_simple_hybrid`, `vector_semantic_hybrid` |
+| `SEARCH_RETRIEVAL_MODE` | `always` | `always`, `auto` |
+
+Choose a query type supported by the Search index. With `always`, the agent
+requires a Search call when classic Search is its only tool. When other tools
+are available, the model chooses which tool to use. `auto` leaves that choice
+to the model even when Search is the only tool. An unsupported value fails
+validation.
+
+These settings do not enable Search or provision its resources. Functional
+settings are captured for a run after the provider refreshes. An existing
+workflow continues with its captured settings.
+
 ## Change a setting
 
 1. Select the intended environment and check
@@ -227,6 +247,8 @@ An unavailable required store is a readiness failure, not an offline mode.
 | `HOSTED_WORKFLOW_BASE_URL` | Actual separate workflow Hosted publication endpoint |
 | `DURABLE_TASK_SCHEDULER_CONNECTION_STRING` | Native managed-identity binding using the actual scheduler output and configured task hub |
 | `SEARCH_RETRIEVAL_ENABLED` | `false`; native Search tool capability |
+| `SEARCH_QUERY_TYPE` | `vector_semantic_hybrid`; classic Search query type |
+| `SEARCH_RETRIEVAL_MODE` | `always`; requires retrieval when classic Search is the only tool |
 | `FOUNDRY_IQ_ENABLED` | `false`; native Foundry IQ capability |
 | `TOOLBOX_ENDPOINT` | Platform-derived project Toolbox endpoint under `agent-lz`, required for native Hosted Foundry IQ, structural rather than a user-configurable auth mode |
 | `MCP_ENABLED` | `false`; native MCP connection/registration, derived by the integrated server lifecycle; does not select server toolsets |
