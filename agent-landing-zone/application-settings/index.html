@@ -2421,6 +2421,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Configure an agent capability">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#configure-classic-search-retrieval" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configure classic Search retrieval
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -5829,6 +5846,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Configure an agent capability">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#configure-classic-search-retrieval" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configure classic Search retrieval
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -6093,6 +6127,38 @@ application-setting declaration.</p>
 the prerequisites are ready. Verify a real allowed-source query and a
 denied-source query, not just a successful key write.
 Use the feature-specific guide for all additional required settings.</p>
+<h3 id="configure-classic-search-retrieval">Configure classic Search retrieval</h3>
+<p>When <code>SEARCH_RETRIEVAL_ENABLED</code> is <code>true</code>, configure these optional settings
+under the <code>agent-lz</code> label through the same declaration path:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Supported values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SEARCH_QUERY_TYPE</code></td>
+<td><code>vector_semantic_hybrid</code></td>
+<td><code>simple</code>, <code>semantic</code>, <code>vector</code>, <code>vector_simple_hybrid</code>, <code>vector_semantic_hybrid</code></td>
+</tr>
+<tr>
+<td><code>SEARCH_RETRIEVAL_MODE</code></td>
+<td><code>always</code></td>
+<td><code>always</code>, <code>auto</code></td>
+</tr>
+</tbody>
+</table>
+<p>Choose a query type supported by the Search index. With <code>always</code>, the agent
+requires a Search call when classic Search is its only tool. When other tools
+are available, the model chooses which tool to use. <code>auto</code> leaves that choice
+to the model even when Search is the only tool. An unsupported value fails
+validation.</p>
+<p>These settings do not enable Search or provision its resources. Functional
+settings are captured for a run after the provider refreshes. An existing
+workflow continues with its captured settings.</p>
 <h2 id="change-a-setting">Change a setting</h2>
 <ol>
 <li>Select the intended environment and check
@@ -6285,6 +6351,14 @@ An unavailable required store is a readiness failure, not an offline mode.</p>
 <tr>
 <td><code>SEARCH_RETRIEVAL_ENABLED</code></td>
 <td><code>false</code>; native Search tool capability</td>
+</tr>
+<tr>
+<td><code>SEARCH_QUERY_TYPE</code></td>
+<td><code>vector_semantic_hybrid</code>; classic Search query type</td>
+</tr>
+<tr>
+<td><code>SEARCH_RETRIEVAL_MODE</code></td>
+<td><code>always</code>; requires retrieval when classic Search is the only tool</td>
 </tr>
 <tr>
 <td><code>FOUNDRY_IQ_ENABLED</code></td>
