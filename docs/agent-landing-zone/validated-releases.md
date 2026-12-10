@@ -52,6 +52,16 @@ Next, the release validation workflow deploys it live, first with Bicep and
 then with Terraform. The two runs go one after the other because both connect
 to the same shared hub network.
 
+Validation starts in `westus3` by default. If complete evidence shows the
+Azure error `ManagedEnvironmentCapacityHeavyUsageError`, the workflow retries
+both providers together in `swedencentral`. If that region reports the same
+capacity error, it tries `eastus`. Both providers must pass in the same region.
+Other failures do not trigger regional fallback.
+Maintainers can change the order with the `RELEASE_VALIDATION_REGION_ORDER`
+repository variable, which must list all three regions exactly once.
+Single-provider runs, baseline comparisons, and runs with a manually selected
+location do not use fallback.
+
 When both pass, the workflow attaches the evidence and promotes the release to
 Latest. Nobody promotes a release by hand. If either provider fails, the
 release stays a pre-release, and the fix ships in a new patch release that
@@ -75,7 +85,7 @@ from one release to the next.
 | `DEPLOY_ACR_TASK_AGENT_POOL` | `true` |
 | `DEPLOY_INGESTION_CONTAINER_APP` | `false` |
 | `DEPLOY_JUMPBOX`, `DEPLOY_BASTION` | `false` |
-| Region | `swedencentral` |
+| Region | `westus3` by default, with regional fallback |
 
 Everything else keeps its default. Instead of the landing zone jumpbox, the
 run uses a VNet-connected host that is peered with the landing zone, as
