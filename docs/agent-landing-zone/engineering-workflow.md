@@ -8,13 +8,13 @@ The workflow covers [Agent Landing Zone infrastructure](https://github.com/Azure
 
 ## Overview
 
-Development happens on the `develop` branch, where feature PRs are merged. A release branch then carries the reviewed changes from `develop` to `main`. A pre-release does not close issues. It must first pass Azure validation and be promoted to **Latest**, the release GitHub marks as current for users.
+Development happens on the `develop` branch, where feature PRs are merged. A release branch then carries the reviewed changes from `develop` to `main`. Publishing a pre-release does not close issues. The release-validation workflow runs the Azure checks after publication and promotes the release to **Latest** only after both Bicep and Terraform pass. **Latest** is the release GitHub marks as current for users.
 
 <div class="runbook-diagram" markdown="1">
 
 <div class="runbook-diagram__summary" markdown="1">
 
-Merging a feature does not ship it: the issue stays in **In Review** until its release is validated. Bicep and Terraform validation must pass before a pre-release can become **Latest**. The maintainer's [completion record](#board-sync) must also match before the issue moves to **Done**.
+Merging a feature does not ship it: the issue stays in **In Review** until its release is validated. Publish the release as a pre-release first. The workflow promotes it to **Latest** only after Azure validation passes for both Bicep and Terraform. The maintainer's [completion record](#board-sync) must also match before the issue moves to **Done**.
 
 Gray marks human work, including review. Purple marks agentic engineering, where you work with Copilot on specs, implementation or releases.
 
