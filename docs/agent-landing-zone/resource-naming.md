@@ -70,6 +70,59 @@ Restoring previous inputs does not move data or clean up resources already
 created under other names. Follow [Updates & recovery](deployment-operations.md)
 and review dependencies, data and access before any cleanup.
 
+## Private endpoint names
+
+Use the optional `AZURE_PRIVATE_ENDPOINT_NAMES` JSON object to name each
+accelerator-owned Private Endpoint independently of its connected service
+resource. Set the values before the endpoint is first created. An omitted or
+empty value keeps the existing generated name.
+
+```bash
+azd env set AZURE_PRIVATE_ENDPOINT_NAMES '{"storage":"pe-data-storage","foundry":"pe-ai-account"}'
+```
+
+The supported keys are stable identifiers, not service resource names:
+
+| Key | Endpoint |
+| --- | --- |
+| `postgresql` | Optional PostgreSQL |
+| `durableTask` | Durable Task Scheduler |
+| `storage` | Agent Application Blob storage |
+| `cosmos` | Agent Application Cosmos DB |
+| `search` | Agent Application Search |
+| `keyVault` | Agent Application Key Vault |
+| `appConfig` | App Configuration |
+| `containerApps` | Container Apps environment |
+| `acr` | Container Registry |
+| `speech` | Azure AI Speech |
+| `ampls` | Azure Monitor Private Link Scope |
+| `foundrySearch` | Foundry Agent Service Search |
+| `foundryStorage` | Foundry Agent Service Blob storage |
+| `foundry` | Foundry account |
+| `foundryCosmos` | Foundry-associated Cosmos DB |
+| `foundryKeyVault` | Foundry-associated Key Vault |
+
+A name must contain 2-64 characters, start with a letter or digit, use only
+letters, digits, underscores, periods or hyphens, and end with a letter, digit
+or underscore. Names are case-insensitively unique among enabled endpoints in
+the private endpoint resource group. An override for a disabled endpoint does
+not enable or create it. The override changes only the Private Endpoint
+resource name. It does not change the service name, private-link connection,
+subnet, DNS integration or outputs.
+
+!!! warning "Existing endpoint names cannot be changed safely"
+    Custom names are supported when an endpoint is first created. Renaming an
+    existing endpoint is unsupported. Terraform can replace it, while a Bicep
+    incremental deployment can create a second endpoint and leave the old one.
+    Do not use this setting as a migration or cleanup workflow.
+
+!!! warning "Bicep Assertions are experimental"
+    The Bicep duplicate-name check uses an experimental feature and emits an
+    ARM template with `languageVersion: 2.1-experimental`. Microsoft advises
+    enabling experimental Bicep features for testing only, not production.
+    Azure deployment acceptance has not been validated for this change. Review
+    [Bicep feature availability](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/feature-availability)
+    and validate in the target environment before adopting it.
 ## Foundry capability-host names
 
 Capability hosts are children of the Foundry account and project. Their names
