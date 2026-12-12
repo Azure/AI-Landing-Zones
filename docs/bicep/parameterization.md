@@ -331,6 +331,12 @@ For `deploymentMode=ailz-integrated` or hybrid hub-and-spoke designs. See the
 
 The BYO IDs that drive this section (`hubIntegrationHubVnetResourceId`, `hubIntegrationExistingRouteTableResourceId`) are listed in the [Networking BYO table above](#networking).
 
+Both egress inputs may be omitted for isolated deployments with
+`useExistingVNet=true`, `deploySubnets=false`, and `deployAzureFirewall=false`.
+In [customer-managed routing](../agent-landing-zone/configuration.md#customer-managed-routing),
+the existing subnet routing stays customer-owned. Other isolated deployments
+with the local firewall disabled still need exactly one explicit egress input.
+
 ## DNS zone link suffix
 
 | Parameter | Default | Env variable | Description |

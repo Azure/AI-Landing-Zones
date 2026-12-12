@@ -100,10 +100,12 @@ directions separately.
 
 With `DEPLOYMENT_MODE=ailz-integrated` and isolation, provisioning rejects the
 default local Basic firewall. Either set `AZURE_FIREWALL_SKU=Standard`, or set
-`DEPLOY_AZURE_FIREWALL=false` and select exactly one approved egress path:
+`DEPLOY_AZURE_FIREWALL=false`. With the local firewall off, select
 `HUB_INTEGRATION_EGRESS_NEXT_HOP_IP` or
-`HUB_INTEGRATION_EXISTING_ROUTE_TABLE_RESOURCE_ID`. These do
-not configure P2S client routes or authentication. Use the
+`HUB_INTEGRATION_EXISTING_ROUTE_TABLE_RESOURCE_ID`, unless you are reusing the
+VNet and all required subnets in
+[customer-managed routing mode](configuration.md#customer-managed-routing).
+These settings do not configure P2S client routes or authentication. Use the
 [reuse reference](configuration.md#existing-resources) for other reuse inputs.
 
 For a fresh VPN-only deployment, you may explicitly set `DEPLOY_JUMPBOX=false`

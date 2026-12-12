@@ -1043,6 +1043,28 @@ Disable local firewall, Bastion or NAT creation explicitly when the hub
 supplies those services. `DEPLOYMENT_MODE=ailz-integrated` does not do this
 or change hub resources automatically.
 
+### Customer-managed routing
+
+When the network team already manages routing on the workload subnets, set
+`NETWORK_ISOLATION=true`, `USE_EXISTING_VNET=true`, `DEPLOY_SUBNETS=false`, and
+`DEPLOY_AZURE_FIREWALL=false`. Supply `EXISTING_VNET_RESOURCE_ID` and leave both
+`HUB_INTEGRATION_EGRESS_NEXT_HOP_IP` and
+`HUB_INTEGRATION_EXISTING_ROUTE_TABLE_RESOURCE_ID` unset. Defaults do not change.
+
+Bicep and Terraform do not create a firewall, route table, default route, or
+subnet routing association in this mode. Existing subnet requirements and
+private access settings still apply. Preflight reports the mode for information
+only. The network team remains responsible for routing, outbound connectivity,
+DNS, and applicable network security controls. Passing preflight does not verify
+connectivity. Explicit egress inputs keep their existing behavior and remain
+mutually exclusive.
+
+For an existing deployment, preserve existing route resources. Bicep incremental
+deployment leaves omitted resources in place. If Terraform previously created
+the route table and default route from a next-hop input, complete the
+[one-time Terraform routing handoff](deploy-terraform-infra-only.md#hand-off-existing-routing-to-the-network-team)
+before removing that input and applying the new configuration.
+
 ### Existing resources
 
 Supported resource-ID inputs select reuse instead of creation:

@@ -78,6 +78,10 @@ peering, routes, DNS, gateway transit and changes to shared resources.
 Policy-managed DNS and explicitly reused DNS zones are alternative arrangements.
 Their owners must provide the necessary links and readiness.
 
+With [customer-managed routing](configuration.md#customer-managed-routing), the
+network team keeps ownership of existing subnet routes and must verify DNS and
+outbound connectivity separately from preflight.
+
 ### BYO hub Private DNS checklist
 
 When central hub DNS or Azure Policy manages Private DNS instead of standalone

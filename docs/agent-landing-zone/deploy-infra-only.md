@@ -203,6 +203,10 @@ before provisioning. A network operator may need to complete reverse peering
 and DNS links as soon as a fresh spoke VNet exists, before bootstrap can finish.
 Use an existing, approved production hub with its network and DNS owners.
 
+If the network team already provides the spoke VNet, required subnets, and
+routes, use [customer-managed routing](configuration.md#customer-managed-routing)
+instead of the explicit next-hop or route-table configuration for a new spoke.
+
 #### Public service endpoints
 
 Use this option only for an organization-approved, short-lived evaluation or

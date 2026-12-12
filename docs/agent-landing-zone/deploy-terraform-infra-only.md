@@ -362,6 +362,40 @@ initialization uses `-upgrade`; the exact pins constrain provider selection.
 Read-only lock-file validation runs separately in CI, not as an inline azd
 option. Review provider and module updates deliberately.
 
+### Hand off existing routing to the network team
+
+This one-time procedure applies only when switching an existing Terraform
+deployment to [customer-managed routing](configuration.md#customer-managed-routing)
+and its state already contains the route table and default route created for an
+explicit next hop. It is not needed for a new deployment. Without the handoff,
+Terraform can plan to delete the existing table and route.
+
+1. Pause other Terraform runs. Use the original initialized root and confirm
+   the environment's subscription, backend, state key, and workspace. Save a
+   verified, access-controlled state backup outside the checkout. State can
+   contain secrets.
+2. Use `terraform state list` and `terraform state show` to identify the exact
+   table resource in `module.network_route_table` and the corresponding
+   `azapi_resource.network_default_route` instance. Match both Azure IDs and
+   record the existing route and subnet associations.
+3. Before changing the routing inputs, use `terraform state rm -dry-run` with
+   the two verified instance addresses. Then use `terraform state rm` with
+   those same addresses and state locking enabled. Do not select a whole
+   module, use a wildcard, or remove subnet or firewall state. This removes
+   only Terraform ownership, not the Azure resources.
+4. Select customer-managed routing and review the plan before applying. Stop if
+   the plan creates, updates, or destroys routing resources, or changes a subnet
+   routing association. This procedure does not transfer ownership of
+   Terraform-managed VNet, subnet, or firewall resources. After applying,
+   verify the original table, route, and subnet associations remain unchanged.
+   The network team now owns the preserved routing resources.
+
+To abort before applying, restore the prior inputs and recover the two state
+entries under an owner-reviewed plan. Restore the backup only if no other
+state writes occurred and it still matches Azure. Otherwise reconcile or
+re-import the exact resources instead of replacing newer state. Review a fresh
+plan before any apply.
+
 ## Add the application later
 
 With the same configured foundation and bound application, continue at

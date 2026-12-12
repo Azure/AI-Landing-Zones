@@ -69,8 +69,11 @@ resources and behavior; the preset alone does not enable isolation or wire a hub
 
 With a next-hop IP, the template creates a spoke route table with `0.0.0.0/0`
 to the hub appliance. A supplied route table is reused, not rewritten.
-Neither input being set does not enforce hub egress. Confirm region, association
-permissions and routes before choosing a shared table.
+If the deployment manages the VNet or subnets and the local firewall is off,
+select one of these inputs. When reusing the VNet and all required subnets with
+[customer-managed routing](../agent-landing-zone/configuration.md#customer-managed-routing),
+leave both unset and have the network team provide egress. Confirm region,
+association permissions and routes before choosing a shared table.
 
 Allow required spoke source CIDRs and destinations before bootstrap, image pulls
 and data-plane configuration. Review the

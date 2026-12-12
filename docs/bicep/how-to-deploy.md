@@ -28,6 +28,15 @@ address, DNS, routing, access and ownership contracts. Optional
 [Application Gateway ingress](public-ingress.md) is separate from private
 service access.
 
+### Reuse subnets with customer-managed routing
+
+Use [customer-managed routing](../agent-landing-zone/configuration.md#customer-managed-routing)
+when the network team already owns the VNet, subnets, and egress. Confirm that
+the required subnets, DNS, and outbound access are ready before provisioning.
+Bicep incremental deployment leaves existing routing resources and subnet route
+associations in place. An informational preflight result does not verify
+connectivity.
+
 ### Private build pool ordering
 
 The private Container Registry build agent pool has an explicit `dependsOn` on the **conditionally deployed BYO-VNet subnet module**. When that module creates the build subnet, the pool must wait for it to complete; constructing a subnet resource ID alone does not establish deployment ordering.

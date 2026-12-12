@@ -150,6 +150,12 @@ See [Agent App MCP Server](../agent-landing-zone/agent-app-mcp.md).
 | Public IP (NAT) | 🔒 | (auto) | Standard, Static |
 | Hub peering | 🔒 | `hubIntegrationHubVnetResourceId` | Spoke→hub only; reverse peering stays operator-owned |
 
+In [customer-managed routing](../agent-landing-zone/configuration.md#customer-managed-routing),
+no local firewall, route table, default route, or subnet routing association is
+created. Private endpoints and applicable public-access restrictions are
+unchanged. An explicit hub next-hop IP still creates the local table and
+default route, and an explicitly supplied table remains externally owned.
+
 ### Public ingress add-on (`publicIngress.enabled=true`)
 
 | Resource | Marker | Flag / parameter | Default config |
