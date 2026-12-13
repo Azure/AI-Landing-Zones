@@ -14,7 +14,7 @@ Development happens on the `develop` branch, where feature PRs are merged. A rel
 
 <div class="runbook-diagram__summary" markdown="1">
 
-Merging a feature does not ship it: the issue stays in **In Review** until its release is validated. Publish the release as a pre-release first. The workflow promotes it to **Latest** only after Azure validation passes for both Bicep and Terraform. The maintainer's [completion record](#board-sync) must also match before the issue moves to **Done**.
+Merging a feature does not ship it: once no implementation PR remains ready for review, the issue returns to **In progress** until completion. Publish the release as a pre-release first. The workflow promotes it to **Latest** only after Azure validation passes for both Bicep and Terraform. The maintainer's [completion record](#board-sync) must also match before the issue moves to **Done**.
 
 Gray marks human work, including review. Purple marks agentic engineering, where you work with Copilot on specs, implementation or releases.
 
@@ -72,7 +72,7 @@ Features use [Spec Kit](https://github.com/github/spec-kit) by default. Use the 
 | Direct, without `spec-driven` | A short plan at the top of the implementation PR: scope, verification and risks. |
 | Spec-driven | A separate spec PR to `develop`, containing `spec.md`, `plan.md` and `tasks.md` under `specs/<number>-<name>/`. |
 
-For Spec Kit, run `speckit-specify`, `speckit-clarify`, `speckit-plan`, `speckit-tasks` and `speckit-analyze`. Wait for the maintainer to answer any numbered questions. Merge the approved spec PR before implementation starts. Planning can inspect components, but it writes the spec centrally and does not change application code.
+For Spec Kit, run `speckit-specify`, `speckit-clarify`, `speckit-plan`, `speckit-tasks` and `speckit-analyze`. Wait for the maintainer to answer any numbered questions. Merge the approved spec PR before implementation starts. Planning can inspect components, but it writes the spec centrally and does not change application code. A spec-only or ADR-only PR does not put the issue in **In Review**, even when ready for review.
 
 Every plan must address the maintainer guidance on the issue. Regardless of the planning path, record hard-to-reverse decisions about boundaries, contracts, identity, data or deployment in an architecture decision record (ADR) under `docs/adr/`.
 
@@ -104,7 +104,7 @@ Open a draft PR while work is in progress. When it is ready, mark it **Ready for
 4. Approve and merge to `develop` after the checks pass.
 5. After all implementation PRs are merged and the scope is complete, update the [completion record](#board-sync) with the exact PR set and reviewed issue-body hash.
 
-Merged work stays in **In Review** until delivery. Publication remains `Unpublished` until the changes appear in a qualifying pre-release. Do not move release work to **Done** just because its PR merged.
+When no implementation PR remains ready for review, Board sync returns the issue to **In progress**. Publication remains `Unpublished` until the changes appear in a qualifying pre-release. Do not move release work to **Done** just because its PR merged.
 
 ### 8. Prepare the release PR
 
@@ -132,7 +132,7 @@ Publish the exact release commit as a **pre-release**, with the tag as the title
 gh release create vX.Y.Z --prerelease --title vX.Y.Z --target <release commit> --notes-file notes.md
 ```
 
-Do not publish an umbrella release directly as Latest. On the next sync, Publication changes to `Pre-release` for issues whose implementation PRs are all included. Those issues stay open in **In Review**.
+Do not publish an umbrella release directly as Latest. On the next sync, Publication changes to `Pre-release` for issues whose implementation PRs are all included. Those issues stay open in **In progress** until completion.
 
 ### 11. Validate in Azure
 
@@ -196,20 +196,20 @@ Status tells you where the work is in its journey. A typical issue moves from le
 | --- | --- | --- |
 | **Backlog** | The issue is accepted or still waiting for a decision, but it is not queued yet. | It was created or reopened. |
 | **Todo** | The issue was chosen to start next. | A maintainer queues it, or a person is assigned. |
-| **In progress** | A person or Copilot is working on it. | Work starts, an agent is assigned or a draft PR is opened. |
-| **In Review** | A PR is ready for review, or the merged work is waiting for a validated release. | A PR is marked ready. The card stays here after the merge. |
+| **In progress** | Work is being planned or implemented, or merged work is waiting for completion. | Work starts, a spec or ADR PR is opened, or no implementation PR remains ready for review. |
+| **In Review** | An implementation PR is ready for review. | An implementation PR is marked ready. |
 | **Done** | The work is complete and the issue is closed. | Board sync closes it after the release, or a maintainer closes [work without a release](#work-without-a-release). |
 | **Not planned** | The issue was closed without an implementation. | A maintainer declined it during triage. |
 | **Duplicate** | Another issue already covers the request. | A maintainer closed it as a duplicate. |
 
-For example, when Copilot opens a draft PR with `Refs #123`, the next sync moves issue 123 to **In progress**. When the PR is marked ready, the issue moves to **In Review**. It stays there after the merge, because merged code is not yet a validated release.
+For example, when Copilot opens a draft implementation PR with `Refs #123`, the next sync moves issue 123 to **In progress**. When that PR is marked ready, the issue moves to **In Review**. After it merges, the next sync returns the issue to **In progress** unless another implementation PR is ready. A spec or ADR PR keeps the issue in **In progress** unless an implementation PR is ready.
 
 A few behaviors are worth knowing:
 
 - **Moving a card changes the issue.** Moving a card to **Done** or **Not planned** closes the issue, and moving a closed issue to an open column reopens it. Duplicates work differently: we close them on the issue page and select the original issue, because moving the card alone does not close it.
 - **Assignment can move cards.** GitHub moves an issue that has not started to **Todo** when a person is assigned, and to **In progress** when an agent is assigned. When we assign an owner long before the work starts, we move the card back to **Backlog** so **Todo** only shows work that is really queued.
 - **Pull requests have the final word.** Board sync recalculates Status from the PRs every hour. A manual move between open columns can be overwritten if the PRs tell a different story.
-- **Development links are a shortcut.** Linking a PR in the issue's **Development** section lets GitHub update Status sooner, but `Refs` is still required. We avoid linking PRs that target `main`, because merging one could close the issue before the release is validated.
+- **Development links are a shortcut.** Linking a PR in the issue's **Development** section lets GitHub update Status sooner, but `Refs` is still required. GitHub can temporarily move an issue to **In Review** for a linked spec or ADR PR. Board sync corrects this on its next successful run if no implementation PR is ready. We avoid linking PRs that target `main`, because merging one could close the issue before the release is validated.
 
 ### Labels: triage results and pending decisions {: #labels data-toc-label="Labels" }
 
@@ -266,7 +266,7 @@ Each kind of PR plays a different role:
 | PR | Moves Status | Counts toward Publication |
 | --- | --- | --- |
 | Implementation to `develop` or `main` | Yes | Yes, including code, tests, CI and documentation |
-| Spec or ADR only, under `specs/` or `docs/adr/` | Yes | No |
+| Spec or ADR only, under `specs/` or `docs/adr/` | In progress, unless an implementation PR is ready | No |
 | Release branch to `main` | No | No, it only carries the implementation commits |
 | Back-merge from `main` or a release branch to `develop` | No | No |
 | Hotfix implementation to a release branch | Can move Status | No, the maintainer completes it as part of the [hotfix](#hotfixes) |
