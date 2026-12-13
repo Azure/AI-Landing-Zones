@@ -6277,7 +6277,7 @@
 <p>Development happens on the <code>develop</code> branch, where feature PRs are merged. A release branch then carries the reviewed changes from <code>develop</code> to <code>main</code>. Publishing a pre-release does not close issues. The release-validation workflow runs the Azure checks after publication and promotes the release to <strong>Latest</strong> only after both Bicep and Terraform pass. <strong>Latest</strong> is the release GitHub marks as current for users.</p>
 <div class="runbook-diagram">
 <div class="runbook-diagram__summary">
-<p>Merging a feature does not ship it: the issue stays in <strong>In Review</strong> until its release is validated. Publish the release as a pre-release first. The workflow promotes it to <strong>Latest</strong> only after Azure validation passes for both Bicep and Terraform. The maintainer's <a href="#board-sync">completion record</a> must also match before the issue moves to <strong>Done</strong>.</p>
+<p>Merging a feature does not ship it: once no implementation PR remains ready for review, the issue returns to <strong>In progress</strong> until completion. Publish the release as a pre-release first. The workflow promotes it to <strong>Latest</strong> only after Azure validation passes for both Bicep and Terraform. The maintainer's <a href="#board-sync">completion record</a> must also match before the issue moves to <strong>Done</strong>.</p>
 <p>Gray marks human work, including review. Purple marks agentic engineering, where you work with Copilot on specs, implementation or releases.</p>
 </div>
 <p><a aria-label="Open full-size engineering workflow diagram" class="runbook-diagram__image" href="../../media/runbooks/engineering-workflow.svg?v=board-sync-20261204"><img alt="Twelve-step engineering workflow showing responsible roles, human work, agentic engineering steps and automations, compact decision diamonds and color-coded states." src="../../media/runbooks/engineering-workflow.svg?v=board-sync-20261204" /></a></p>
@@ -6344,7 +6344,7 @@
 </tr>
 </tbody>
 </table>
-<p>For Spec Kit, run <code>speckit-specify</code>, <code>speckit-clarify</code>, <code>speckit-plan</code>, <code>speckit-tasks</code> and <code>speckit-analyze</code>. Wait for the maintainer to answer any numbered questions. Merge the approved spec PR before implementation starts. Planning can inspect components, but it writes the spec centrally and does not change application code.</p>
+<p>For Spec Kit, run <code>speckit-specify</code>, <code>speckit-clarify</code>, <code>speckit-plan</code>, <code>speckit-tasks</code> and <code>speckit-analyze</code>. Wait for the maintainer to answer any numbered questions. Merge the approved spec PR before implementation starts. Planning can inspect components, but it writes the spec centrally and does not change application code. A spec-only or ADR-only PR does not put the issue in <strong>In Review</strong>, even when ready for review.</p>
 <p>Every plan must address the maintainer guidance on the issue. Regardless of the planning path, record hard-to-reverse decisions about boundaries, contracts, identity, data or deployment in an architecture decision record (ADR) under <code>docs/adr/</code>.</p>
 <h3 id="5-assign-the-issue">5. Assign the issue</h3>
 <p><strong>Who:</strong> Maintainer. <strong>Status:</strong> In progress.</p>
@@ -6364,7 +6364,7 @@
 <li>Approve and merge to <code>develop</code> after the checks pass.</li>
 <li>After all implementation PRs are merged and the scope is complete, update the <a href="#board-sync">completion record</a> with the exact PR set and reviewed issue-body hash.</li>
 </ol>
-<p>Merged work stays in <strong>In Review</strong> until delivery. Publication remains <code>Unpublished</code> until the changes appear in a qualifying pre-release. Do not move release work to <strong>Done</strong> just because its PR merged.</p>
+<p>When no implementation PR remains ready for review, Board sync returns the issue to <strong>In progress</strong>. Publication remains <code>Unpublished</code> until the changes appear in a qualifying pre-release. Do not move release work to <strong>Done</strong> just because its PR merged.</p>
 <h3 id="8-prepare-the-release-pr">8. Prepare the release PR</h3>
 <p><strong>Who:</strong> Maintainer and Copilot.</p>
 <p>Choose the changes that are ready to ship. You do not have to include every issue in a Milestone. Create <code>release/x.y.z</code> from <code>develop</code>, then update the version, <code>CHANGELOG.md</code> and release notes. Release changed components first and update the umbrella <code>manifest.json</code> with their compatible published versions.</p>
@@ -6378,7 +6378,7 @@
 <p>Publish the exact release commit as a <strong>pre-release</strong>, with the tag as the title:</p>
 <div class="highlight"><pre><span></span><code>gh release create vX.Y.Z --prerelease --title vX.Y.Z --target &lt;release commit&gt; --notes-file notes.md
 </code></pre></div>
-<p>Do not publish an umbrella release directly as Latest. On the next sync, Publication changes to <code>Pre-release</code> for issues whose implementation PRs are all included. Those issues stay open in <strong>In Review</strong>.</p>
+<p>Do not publish an umbrella release directly as Latest. On the next sync, Publication changes to <code>Pre-release</code> for issues whose implementation PRs are all included. Those issues stay open in <strong>In progress</strong> until completion.</p>
 <h3 id="11-validate-in-azure">11. Validate in Azure</h3>
 <p><strong>Who:</strong> <code>release-validation.yml</code>.</p>
 <p>Run the workflow with <code>release_tag=vX.Y.Z</code>, <code>providers=both</code> and <code>promote=true</code>. Its daily 09:00 UTC schedule can also select the highest pre-release newer than Latest. If there is no newer pre-release, the scheduled run revalidates Latest without promoting anything.</p>
@@ -6471,13 +6471,13 @@
 </tr>
 <tr>
 <td><strong>In progress</strong></td>
-<td>A person or Copilot is working on it.</td>
-<td>Work starts, an agent is assigned or a draft PR is opened.</td>
+<td>Work is being planned or implemented, or merged work is waiting for completion.</td>
+<td>Work starts, a spec or ADR PR is opened, or no implementation PR remains ready for review.</td>
 </tr>
 <tr>
 <td><strong>In Review</strong></td>
-<td>A PR is ready for review, or the merged work is waiting for a validated release.</td>
-<td>A PR is marked ready. The card stays here after the merge.</td>
+<td>An implementation PR is ready for review.</td>
+<td>An implementation PR is marked ready.</td>
 </tr>
 <tr>
 <td><strong>Done</strong></td>
@@ -6496,13 +6496,13 @@
 </tr>
 </tbody>
 </table>
-<p>For example, when Copilot opens a draft PR with <code>Refs #123</code>, the next sync moves issue 123 to <strong>In progress</strong>. When the PR is marked ready, the issue moves to <strong>In Review</strong>. It stays there after the merge, because merged code is not yet a validated release.</p>
+<p>For example, when Copilot opens a draft implementation PR with <code>Refs #123</code>, the next sync moves issue 123 to <strong>In progress</strong>. When that PR is marked ready, the issue moves to <strong>In Review</strong>. After it merges, the next sync returns the issue to <strong>In progress</strong> unless another implementation PR is ready. A spec or ADR PR keeps the issue in <strong>In progress</strong> unless an implementation PR is ready.</p>
 <p>A few behaviors are worth knowing:</p>
 <ul>
 <li><strong>Moving a card changes the issue.</strong> Moving a card to <strong>Done</strong> or <strong>Not planned</strong> closes the issue, and moving a closed issue to an open column reopens it. Duplicates work differently: we close them on the issue page and select the original issue, because moving the card alone does not close it.</li>
 <li><strong>Assignment can move cards.</strong> GitHub moves an issue that has not started to <strong>Todo</strong> when a person is assigned, and to <strong>In progress</strong> when an agent is assigned. When we assign an owner long before the work starts, we move the card back to <strong>Backlog</strong> so <strong>Todo</strong> only shows work that is really queued.</li>
 <li><strong>Pull requests have the final word.</strong> Board sync recalculates Status from the PRs every hour. A manual move between open columns can be overwritten if the PRs tell a different story.</li>
-<li><strong>Development links are a shortcut.</strong> Linking a PR in the issue's <strong>Development</strong> section lets GitHub update Status sooner, but <code>Refs</code> is still required. We avoid linking PRs that target <code>main</code>, because merging one could close the issue before the release is validated.</li>
+<li><strong>Development links are a shortcut.</strong> Linking a PR in the issue's <strong>Development</strong> section lets GitHub update Status sooner, but <code>Refs</code> is still required. GitHub can temporarily move an issue to <strong>In Review</strong> for a linked spec or ADR PR. Board sync corrects this on its next successful run if no implementation PR is ready. We avoid linking PRs that target <code>main</code>, because merging one could close the issue before the release is validated.</li>
 </ul>
 <h3 id="labels">Labels: triage results and pending decisions</h3>
 <p><a id="triage-label"></a></p>
@@ -6596,7 +6596,7 @@
 </tr>
 <tr>
 <td>Spec or ADR only, under <code>specs/</code> or <code>docs/adr/</code></td>
-<td>Yes</td>
+<td>In progress, unless an implementation PR is ready</td>
 <td>No</td>
 </tr>
 <tr>
