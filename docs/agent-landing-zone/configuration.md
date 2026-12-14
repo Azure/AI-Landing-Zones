@@ -1071,6 +1071,51 @@ Azure Policy manages DNS records instead of the template. Policy coverage
 and links need agreement with the DNS owner. Policy-managed DNS and explicit
 existing-zone IDs are mutually exclusive DNS arrangements.
 
+### Additional Foundry projects
+
+The existing Foundry project remains the primary project and the only project
+bound to the application runtime. Additional projects are infrastructure-only.
+Application configuration, hosted agents and other default-project
+capabilities are not automatically deployed into them.
+
+To create additional projects, set `additionalAiFoundryProjects.value` in root
+`main.parameters.json`. The default is `[]`. For example:
+
+```json
+"additionalAiFoundryProjects": {
+  "value": [
+    { "name": "sales", "displayName": "Sales" },
+    { "name": "research", "description": "Research project" }
+  ]
+}
+```
+
+Each name must be 2–64 ASCII characters, start with a letter or digit and use
+only letters, digits, `.`, `_` or `-`. Names must be unique ignoring case and
+must not match the primary project. `displayName` and `description` are
+optional strings and each defaults to the project name. The Foundry account and
+primary project must be enabled.
+
+Use `azd provision` for Bicep deployments with additional projects. Direct
+Bicep deployment is not supported for this collection. With either provider,
+the `azd` path requires PowerShell 7 and read-only ownership preflight.
+`PREFLIGHT_SKIP` cannot be used with a nonempty collection. Terraform also
+requires a verified project inventory at plan time. Existing projects without
+the accelerator's ownership marker cannot be adopted.
+
+Omitting a previously created project from a later list retains it. The
+`DEPLOYMENT_METADATA.resources.foundryProject.additionalProjects` output
+describes only the current list, not all retained projects. Retirement is a
+separate owner-approved operation. See
+[project lifecycle and recovery](deployment-operations.md#additional-foundry-projects).
+
+Projects have separate identities and access scopes, but share the Foundry
+account and backing services. This is not complete data or cost isolation.
+Review project access separately. With Agent Service enabled, each project
+gets its own project host and platform-required backing-service grants.
+Additional projects can increase shared Cosmos DB capacity and costs. Size and
+monitor the shared backing services for the combined workload.
+
 ### Foundry backing resources
 
 Foundry Agent Service can create a separate Search, Storage and Cosmos DB
@@ -1291,7 +1336,7 @@ The selected application also affects the resource footprint.
 | `BUILD_MODE` | `local` uses Docker on the deployment host. `acr-task` uses Azure Container Registry. Unset values select a mode as described below. |
 | `RUN_FROM_JUMPBOX` | `false`, `0`, `no` or `skip` defers isolated post-provision. A truthy value requests private connectivity checks, even when the warning flag is set. It does not provide connectivity. |
 | `AZURE_SKIP_NETWORK_ISOLATION_WARNING` | `true` defers isolated post-provision configuration unless `RUN_FROM_JUMPBOX` explicitly requests a connectivity check. |
-| `PREFLIGHT_SKIP` | `true` skips regional and infrastructure preflight checks, not application-definition or topology validation. |
+| `PREFLIGHT_SKIP` | `true` skips regional and infrastructure preflight checks, not application-definition or topology validation. Rejected when `additionalAiFoundryProjects` is nonempty. |
 | `AGENTLZ_REGIONAL_PREFLIGHT_SKIP` | `true` skips only the regional quota and availability check. |
 | `AGENTLZ_APP_DEFINITION` | Path to a custom application definition. See [Custom applications](build-your-own-app.md). |
 

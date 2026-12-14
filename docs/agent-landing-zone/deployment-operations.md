@@ -79,6 +79,25 @@ Do not roll a store-free environment back to store-dependent hooks. Recovery
 does not delete an existing store or convert an application's runtime mode in
 place. See [runtime configuration mode](configuration.md#runtime-configuration-mode).
 
+## Additional Foundry projects
+
+The configured additional-project list is additive. Removing an entry does
+not retire the project, its host or its platform grants. The deployment
+metadata lists only currently configured projects. Review the Foundry account
+and ownership inventory to identify retained projects.
+
+Preflight rejects invalid names, primary-project collisions, unowned name
+collisions and unverified inventory. Restore the selected account and naming
+inputs, read permissions and access to the complete inventory before retrying.
+Do not delete a project, remove its ownership marker or bypass preflight to
+make an update succeed.
+
+Terraform also protects additional projects against implicit destruction.
+An incomplete inventory or a proposed destroy can block a plan, including
+environment teardown. Project retirement requires separate owner approval and
+a reviewed process covering data, hosts, grants and shared resources. It is
+not performed by omitting the input.
+
 ## Foundry capability-host naming
 
 [Capability-host names](resource-naming.md#foundry-capability-host-names) are

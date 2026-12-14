@@ -410,6 +410,11 @@ azd down --no-prompt
 ```
 
 Without `--force`, that Terraform command previews and skips deletion.
+Additional Foundry projects have Terraform destruction protection. A teardown
+that includes them can be blocked even after deletion approval. Follow a
+separately reviewed project retirement process instead of removing an input or
+bypassing the protection. See
+[additional Foundry projects](deployment-operations.md#additional-foundry-projects).
 After separate deletion approval, interactive `azd down` requests confirmation.
 Automation can use `azd down --force` only to explicitly authorize destruction,
 through the same single-writer queue. Do not use force or purge as a repair

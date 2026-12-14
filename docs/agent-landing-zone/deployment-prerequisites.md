@@ -204,7 +204,7 @@ Install these tools on the computer that will run `azd`.
 | [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) | Always |
 | [Azure Developer CLI (azd)](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd) | Always |
 | [Git](https://git-scm.com/downloads) | Always. The hooks use it to check out and validate pinned component source. |
-| [PowerShell 7](https://learn.microsoft.com/powershell/scripting/install/installing-powershell) | Windows |
+| [PowerShell 7](https://learn.microsoft.com/powershell/scripting/install/installing-powershell) | Windows, or `azd` provisioning with additional Foundry projects on any platform |
 | [Python 3.12 with the hook dependencies](deploy-full-stack.md#prepare-python) | Always |
 | Bash, jq and curl | Linux or macOS |
 | [Terraform, in the supported version](deploy-terraform-infra-only.md#prerequisites) | Terraform |
