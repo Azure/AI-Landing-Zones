@@ -162,7 +162,7 @@ If delivery evidence is missing or changed, the issue stays open and the report 
 
 Repository settings, board maintenance and independently published documentation may not need a product release. Validate the result and record the evidence in the issue, then close it as completed or move it to **Done**.
 
-Do not attach an unrelated release to these tasks. Publication can remain empty or be cleared after closure. The sync skips closed issues and will not restore the value.
+Do not attach an unrelated release to these tasks. Publication can remain empty or be cleared after closure. The sync does not change Publication on closed issues.
 
 ## Concepts behind the steps
 
@@ -304,7 +304,7 @@ Both run as local Copilot sessions under the maintainer's GitHub account, so the
 
 #### Board sync: how cards move and issues close {: #board-sync data-toc-label="Board sync" }
 
-Board sync is the reason most cards move without anyone touching them. Every hour, it reads the open `agent-landing-zone` issues on the board, finds the PRs that mention them across all five repositories and compares them with the published releases. It then updates Status and Publication and closes issues that meet the delivery checks. Before closing, it records delivery in an issue comment. Its report lists changes, blockers and warnings.
+Board sync is the reason most cards move without anyone touching them. Every hour, it reads `agent-landing-zone` issues on the board, finds the PRs that mention them across all five repositories and compares them with the published releases. It updates Status and Publication on open issues and closes issues that meet the delivery checks. Before closing, it records delivery in an issue comment. For a completed issue already closed without a receipt, it adds one only when it can verify a release containing all implementation PRs. It does not reopen the issue or change its fields. Its report lists changes, blockers and warnings.
 
 Closing an issue needs more care than moving a card. A release proves that code shipped, but not that the issue's acceptance criteria were met. Reviewers must check those criteria before merging. The sync closes an issue only when:
 
@@ -313,6 +313,8 @@ Closing an issue needs more care than moving a card. A release proves that code 
 3. The issue, PRs and release still match when the sync checks them again right before closing.
 
 No separate manual completion record is required. When a card looks wrong, the report explains why. The cause is usually a missing `Refs` line, an unmerged PR or delivery evidence that needs review. We fix the cause instead of moving the card to **Done** manually, and the next run updates the board.
+
+The receipt links a validated release and the implementation PRs. For a previously closed issue without a receipt, the sync looks for the earliest published validated release containing all referenced implementation PRs. A missing reference or incomplete delivery blocks the receipt rather than guessing. Standard Bicep and Terraform validation does not necessarily test every feature-specific scenario.
 
 #### Automated maintenance: daily quality and security fixes {: #automated-maintenance data-toc-label="Automated maintenance" }
 
