@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="1996" viewBox="0 0 960 1996" role="img" aria-labelledby="title description">
   <title id="title">From an issue to a validated release</title>
-  <desc id="description">Flowchart of the twelve engineering workflow steps, identifying the responsible roles and automations. Decisions include maintainer acceptance, spec-driven planning, review, Azure validation and the completion record. Rejected issues close. Failed validation stays pre-release. Missing completion evidence keeps the issue open.</desc>
+  <desc id="description">Flowchart of the twelve engineering workflow steps, identifying the responsible roles and automations. Decisions include maintainer acceptance, spec-driven planning, review, Azure validation and delivery checks. Rejected issues close. Failed validation stays pre-release. Missing delivery evidence keeps the issue open.</desc>
   <defs>
     <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#64748b"/></marker>
     <style>
@@ -56,7 +56,7 @@
 <rect x="210.0" y="1064" width="380" height="82" rx="10" class="step"/>
 <text x="400.0" y="1087" class="title" text-anchor="middle">7. Merge to develop</text>
 <text x="400.0" y="1113" class="actor" text-anchor="middle">Who: Maintainer and reviewers</text>
-<text x="400.0" y="1137" class="detail" text-anchor="middle">Completion record · In Review</text>
+<text x="400.0" y="1137" class="detail" text-anchor="middle">Status: In Review</text>
 <rect x="210.0" y="1164" width="380" height="82" rx="10" class="agentic"/>
 <text x="400.0" y="1187" class="title" text-anchor="middle">8. Prepare the release PR</text>
 <text x="400.0" y="1213" class="actor" text-anchor="middle">Who: Maintainer and Copilot</text>
