@@ -74,7 +74,7 @@ Ask an Azure administrator who can create role assignments to assign **Contribut
 ### Additional Azure roles
 
 | Applies when | Role | Scope | Why it is needed |
-| --- | --- | --- |
+| --- | --- | --- | --- |
 | You deploy a Hosted agent, set `GRANT_HOSTED_AGENT_PROJECT_MANAGER=false`, and the deployment identity does not already have **Foundry User** on the project. | **Foundry User** | Foundry project | Lets the deployment identity read and prepare the Hosted agent in the project. |
 
 By default, `GRANT_HOSTED_AGENT_PROJECT_MANAGER=true`. The template then assigns **Foundry Project Manager** to the deployment identity on the Foundry project. If you set the variable to `false`, make sure the identity already has **Foundry User** on that project. If it does not, ask the Foundry administrator to assign the role in the table above.
