@@ -6201,9 +6201,24 @@ Complete only the sections that apply to your deployment.</p>
 <p><strong>Option B: The deployment creates the resource groups</strong></p>
 <p>Ask an Azure administrator who can create role assignments to assign <strong>Contributor</strong> and <strong>Role Based Access Control Administrator</strong> to the deployment identity at subscription scope. The deployment identity needs these roles at subscription scope because it creates the resource groups and assigns roles before those groups exist.</p>
 <h3 id="additional-azure-roles">Additional Azure roles</h3>
-<p>| Applies when | Role | Scope | Why it is needed |
-| --- | --- | --- |
-| You deploy a Hosted agent, set <code>GRANT_HOSTED_AGENT_PROJECT_MANAGER=false</code>, and the deployment identity does not already have <strong>Foundry User</strong> on the project. | <strong>Foundry User</strong> | Foundry project | Lets the deployment identity read and prepare the Hosted agent in the project. |</p>
+<table>
+<thead>
+<tr>
+<th>Applies when</th>
+<th>Role</th>
+<th>Scope</th>
+<th>Why it is needed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>You deploy a Hosted agent, set <code>GRANT_HOSTED_AGENT_PROJECT_MANAGER=false</code>, and the deployment identity does not already have <strong>Foundry User</strong> on the project.</td>
+<td><strong>Foundry User</strong></td>
+<td>Foundry project</td>
+<td>Lets the deployment identity read and prepare the Hosted agent in the project.</td>
+</tr>
+</tbody>
+</table>
 <p>By default, <code>GRANT_HOSTED_AGENT_PROJECT_MANAGER=true</code>. The template then assigns <strong>Foundry Project Manager</strong> to the deployment identity on the Foundry project. If you set the variable to <code>false</code>, make sure the identity already has <strong>Foundry User</strong> on that project. If it does not, ask the Foundry administrator to assign the role in the table above.</p>
 <h3 id="roles-the-template-assigns">Roles the template assigns</h3>
 <p>When the same identity runs provision and deploy, do not request these roles separately. During provision, the template assigns the listed roles to that identity for the selected services. The last column explains what each role lets the deployment do. If a different identity runs <code>azd deploy</code>, see <a href="#another-identity-deploys-the-application">Another identity deploys the application</a>. New role assignments can take several minutes to apply. If a step fails with an authorization error just after provision, wait and run it again.</p>
