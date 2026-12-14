@@ -235,13 +235,13 @@ Status tells you whether the work is done. Publication tells you whether users c
 | Empty | No implementation PR exists yet, or the work does not ship in a release, such as planning, spec-only work or repository settings. |
 | `Unpublished` | Implementation has started, but not all of the merged changes are in a published release. |
 | `Pre-release` | All implementation PRs are included in a published pre-release that is waiting for Azure validation. |
-| `Release` | All implementation PRs are included in a validated release promoted to **Latest**. |
+| `Release` | All implementation PRs are included in **Latest**, with verified validation evidence. |
 
 For example, a fix merged into `develop` shows `Unpublished`. When release `vX.Y.Z` is published as a pre-release, the issue shows `Pre-release`. After Bicep and Terraform validation pass and `vX.Y.Z` becomes **Latest**, the issue shows `Release`.
 
 Board sync updates this field for open issues. A merge into `develop` or `main` is not enough, because the sync checks commit history and the component versions pinned in the release's `manifest.json`. If new implementation work starts after a pre-release, the value returns to `Unpublished` until that work ships too. An existing `Release` value is kept even when later evidence conflicts, and the conflict is reported for review. In that case, `Release` shows the last validated delivery, not proof that every later PR has shipped.
 
-**Publication is not completion.** A released issue can stay open until a maintainer confirms that the implementation meets its acceptance criteria. The sync also skips closed issues, cards in **Done**, archived items and draft cards, so older completed issues may have no Publication value. We review those individually instead of updating them in bulk.
+**Publication is not completion.** A released issue can stay open when delivery checks are blocked. Reviewers check the acceptance criteria before merging. The sync does not change Publication on closed issues, cards in **Done**, archived items or draft cards, so older completed issues may have no Publication value. We review those individually instead of updating them in bulk.
 
 ### Pull requests: how code links to issues {: #pull-requests data-toc-label="Pull requests" }
 
@@ -309,12 +309,14 @@ Board sync is the reason most cards move without anyone touching them. Every hou
 Closing an issue needs more care than moving a card. A release proves that code shipped, but not that the issue's acceptance criteria were met. Reviewers must check those criteria before merging. The sync closes an issue only when:
 
 1. All implementation PRs are merged and included in **Latest**, including the pinned component commits.
-2. `release-validation.yml` validated Bicep and Terraform and promoted that release.
+2. The sync verifies successful Bicep and Terraform evidence for that release from `release-validation.yml`. It accepts qualifying promotion evidence or recorded revalidation of Latest.
 3. The issue, PRs and release still match when the sync checks them again right before closing.
 
 No separate manual completion record is required. When a card looks wrong, the report explains why. The cause is usually a missing `Refs` line, an unmerged PR or delivery evidence that needs review. We fix the cause instead of moving the card to **Done** manually, and the next run updates the board.
 
-The receipt links a validated release and the implementation PRs. For a previously closed issue without a receipt, the sync looks for the earliest published validated release containing all referenced implementation PRs. A missing reference or incomplete delivery blocks the receipt rather than guessing. Standard Bicep and Terraform validation does not necessarily test every feature-specific scenario.
+The receipt links a validated release and the implementation PRs. For a previously closed issue without a receipt, the sync checks published releases in order for one containing all referenced implementation PRs. If the first matching release lacks sufficient validation evidence, it reports a blocker rather than choosing a later release. Existing release links, missing references or incomplete delivery also require review. Standard Bicep and Terraform validation does not necessarily test every feature-specific scenario.
+
+The promotion workflow attaches provider evidence and records it in the release notes. A later successful revalidation of Latest can also provide evidence through its recorded workflow run. Preserve those notes, links and assets when editing a release. If evidence is missing, investigate the run rather than adding an unverified claim or marker.
 
 #### Automated maintenance: daily quality and security fixes {: #automated-maintenance data-toc-label="Automated maintenance" }
 
