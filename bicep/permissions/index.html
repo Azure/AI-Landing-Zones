@@ -5755,14 +5755,29 @@ principal ID, whether system-assigned or an approved user-assigned identity.</p>
 </thead>
 <tbody>
 <tr>
+<td>Foundry Agent Consumer</td>
+<td>Foundry project</td>
+<td>Call the agent endpoint with the frontend's own identity.</td>
+</tr>
+<tr>
 <td>App Configuration Data Reader</td>
 <td>Application configuration store</td>
-<td>Read relevant runtime keys; this does not grant Key Vault access.</td>
+<td>Read relevant runtime keys when runtime configuration uses App Configuration. This does not grant Key Vault access.</td>
 </tr>
 <tr>
 <td>AcrPull</td>
 <td>Application container registry</td>
 <td>Pull the UI image.</td>
+</tr>
+<tr>
+<td>Storage Blob Data Reader</td>
+<td>Application storage account</td>
+<td>Read application blobs.</td>
+</tr>
+<tr>
+<td>Storage Blob Delegator</td>
+<td>Application storage account</td>
+<td>UI's declared Blob-delegation capability. Delegation-key access is not user or source authorization.</td>
 </tr>
 <tr>
 <td>Key Vault Secrets User</td>
@@ -5775,9 +5790,9 @@ principal ID, whether system-assigned or an approved user-assigned identity.</p>
 <td>When the UI's declared retrieval-reader capability needs protected citation authorization.</td>
 </tr>
 <tr>
-<td>Storage Blob Delegator</td>
-<td>Declared existing Storage resource</td>
-<td>UI's declared Blob-delegation capability; delegation-key access is not user/source authorization.</td>
+<td>Durable Task Data Contributor</td>
+<td>Durable Task Scheduler task hub</td>
+<td>Only with Container Apps orchestration and Durable Task Scheduler. Workflow state for the UI client.</td>
 </tr>
 <tr>
 <td>Scoped Cosmos metadata access</td>
@@ -5786,9 +5801,7 @@ principal ID, whether system-assigned or an approved user-assigned identity.</p>
 </tr>
 </tbody>
 </table>
-<p>The implicit base grants are configuration read and image pull.
-Other assignments follow actual declared consumers; do not add model access,
-arbitrary secrets or Cosmos checkpoints to the UI.
+<p>Do not add model access, arbitrary secrets or Cosmos checkpoints to the UI.
 Delegated Foundry and shared-source Storage calls use the signed-in user's
 token. Broader UI workload grants do not fix a denied user call or authorize
 another user's native session.

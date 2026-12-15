@@ -7300,7 +7300,7 @@ that identity in the Entra directory. It is not an application's client ID.</p>
 </tr>
 <tr>
 <td><code>AZURE_PRINCIPAL_ID</code></td>
-<td>Deployment identity's object ID for service setup and access. azd resolves it for Bicep. Terraform preprovision detects a missing value for ordinary CLI, service-principal and managed-identity authentication.</td>
+<td>Object ID of the identity that runs <code>azd provision</code>. Provisioning uses it to grant service setup roles. <code>azd deploy</code> does not use it. azd resolves it for Bicep. Terraform preprovision detects a missing value for ordinary CLI, service-principal and managed-identity authentication.</td>
 </tr>
 </tbody>
 </table>
@@ -8571,7 +8571,9 @@ SharePoint, SQL, MCP and other custom destinations need their own review.</p>
 </tr>
 </tbody>
 </table>
-<p>For managed policies, the runner needs management-plane subnet reads and
+<p>For every isolated deployment, the runner needs
+<code>Microsoft.Network/virtualNetworks/subnets/read</code> on the workload VNet to
+resolve source prefixes. For managed policies, it also needs
 <code>Microsoft.Network/firewallPolicies/ruleCollectionGroups/read</code> and <code>write</code>
 on the deployment policy. The reconciler does not write the parent policy.
 For external policies, the network owner compares the report with their own

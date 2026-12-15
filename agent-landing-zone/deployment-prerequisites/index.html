@@ -6163,14 +6163,15 @@ Request a role only if the deployment identity lacks the required access.</p>
 </tr>
 <tr>
 <td>Have your Azure team manage project access for a Hosted agent</td>
-<td>Set <code>GRANT_HOSTED_AGENT_PROJECT_MANAGER=false</code> to skip the automatic role assignment. The identity that deploys the agent must still be able to read the project and create or update agents. If it lacks this access, ask your administrator to grant <strong>Foundry User</strong> on the <strong>Foundry project</strong> once the project exists. See <a href="#hosted-checks">when access is checked</a>.</td>
+<td>The automatic <strong>Foundry Project Manager</strong> grant applies only to the bundled Hosted orchestrator. Set <code>GRANT_HOSTED_AGENT_PROJECT_MANAGER=false</code> to skip it. For a custom Hosted component, the template never grants it. In both cases, the identity that deploys the agent must be able to read the project and create or update agents. If it lacks this access, ask your administrator to grant <strong>Foundry User</strong> on the <strong>Foundry project</strong>. See <a href="#hosted-checks">when access is checked</a>.</td>
 </tr>
 </tbody>
 </table>
 <p><span id="hosted-checks"></span></p>
 <details>
 <summary>When does the template check Hosted agent access?</summary>
-<p>By default, the template grants <strong>Foundry Project Manager</strong> on the project to the identity that runs <code>azd provision</code>.
+<p>By default, for the bundled Hosted orchestrator, the template grants <strong>Foundry Project Manager</strong> on the project to the identity that runs <code>azd provision</code>.
+It does not make this grant for a custom Hosted component.
 If a different pipeline runs <code>azd deploy</code>, that pipeline does not inherit the grant.</p>
 <ul>
 <li><strong>The project exists:</strong> The check verifies that the deployment identity can read the project and read and write agents. If an existing role already grants those permissions, no additional role is needed for this check.</li>
@@ -6229,7 +6230,7 @@ If a different identity runs <code>azd deploy</code>, ask the resource administr
 </tr>
 <tr>
 <td>Foundry project</td>
-<td>Foundry Project Manager, when Hosted agent preparation or deployment uses the <a href="#hosted-checks">automatic assignment</a></td>
+<td>Foundry Project Manager, for the bundled Hosted orchestrator when the <a href="#hosted-checks">automatic assignment</a> is enabled</td>
 <td>Create and configure the Hosted agent.</td>
 </tr>
 <tr>
@@ -6252,13 +6253,13 @@ If a different identity runs <code>azd deploy</code>, ask the resource administr
 <ul>
 <li><strong>Recommended Azure RBAC:</strong> Grant that identity <strong>Contributor</strong> and <strong>Role Based Access Control Administrator</strong> on both resource groups: Foundry (<code>AZURE_RESOURCE_GROUP</code>) and Application (<code>AZURE_APP_RESOURCE_GROUP</code>). These are not the minimum scopes.</li>
 <li><strong>Resource access:</strong> Grant the applicable <a href="#roles-the-template-assigns">service roles</a>, <a href="#additional-azure-roles">Foundry project access</a> and <a href="#shared-resources">shared-resource roles</a>. <a href="../../bicep/permissions/">Runtime roles</a> go to the application identities.</li>
-<li><strong>Private deployment with Azure Firewall:</strong> <code>azd deploy</code> adds the application's <a href="../configuration/#outbound-access">outbound rules</a> to the <code>AgentLzComponentEgress</code> rule collection group. It does not change other rules.<ul>
-<li><strong>Template created the firewall policy:</strong> Grant a custom role with subnet read plus <code>Microsoft.Network/firewallPolicies/ruleCollectionGroups/read</code> and <code>write</code> on that policy. <strong>Contributor</strong> on the Network resource group also works, but grants more access.</li>
-<li><strong>Network team manages the policy:</strong> No firewall permission is needed. <code>azd deploy</code> does not change the policy. It prints the required rules in its output. Send that list to the network team to review and apply. See <a href="../deploy-infra-only/#review-component-egress">Review component egress</a>.</li>
+<li><strong>Private deployment with Azure Firewall:</strong> <code>azd deploy</code> reads the workload subnet prefixes and builds the application's <a href="../configuration/#outbound-access">outbound rules</a>. In both cases below, grant <code>Microsoft.Network/virtualNetworks/subnets/read</code> on the workload VNet.<ul>
+<li><strong>Template created the firewall policy:</strong> <code>azd deploy</code> writes the rules to the <code>AgentLzComponentEgress</code> rule collection group and does not change other rules. Also grant <code>Microsoft.Network/firewallPolicies/ruleCollectionGroups/read</code> and <code>write</code> on that policy. <strong>Contributor</strong> on the Network resource group also works, but grants more access.</li>
+<li><strong>Network team manages the policy:</strong> <code>azd deploy</code> does not read or change the policy. It prints the required rules in its output. Send that list to the network team to review and apply. See <a href="../deploy-infra-only/#review-component-egress">Review component egress</a>.</li>
 </ul>
 </li>
 <li><strong>Terraform only:</strong> Grant access to the existing state backend for <a href="../deploy-terraform-full-stack/#deploy-the-application">deployment metadata checks</a>.</li>
-<li><strong>azd settings:</strong> Set <code>AZURE_PRINCIPAL_ID</code> to the object ID of the identity that runs <code>azd deploy</code>. For a service principal or managed identity, also set <code>AZURE_PRINCIPAL_TYPE=ServicePrincipal</code>. These settings do not grant access.</li>
+<li><strong>azd settings:</strong> Do not change <code>AZURE_PRINCIPAL_ID</code> or <code>AZURE_PRINCIPAL_TYPE</code>. <code>azd deploy</code> does not use them. Provisioning uses them to grant the <a href="#roles-the-template-assigns">roles above</a>, so keep them set to the provisioning identity.</li>
 </ul>
 <details>
 <summary>Scope deploy-only permissions to individual resources</summary>
@@ -6291,6 +6292,10 @@ Azure RBAC roles do not replace these Microsoft Entra permissions and settings.<
 <tr>
 <td>Deploy Agent App MCP Server and authorize applications to call it</td>
 <td>Assign <strong>Cloud Application Administrator</strong> in the Microsoft Entra tenant to the identity that runs <code>azd deploy</code>. Use time-bound activation, such as Privileged Identity Management, when available. The hook registers the API, creates its service principal and grants <code>MCP.Invoke</code> to callers. See <a href="../agent-app-mcp/#authentication-and-endpoint">MCP authentication</a>.</td>
+</tr>
+<tr>
+<td>Deploy PostgreSQL</td>
+<td>The identity that runs <code>azd provision</code> must be able to read the configured PostgreSQL administrator (user, group or service principal) in Microsoft Entra ID. Preflight and provisioning look it up by object ID. A pipeline service principal without this read access fails with <code>POSTGRESQL_ADMIN_LOOKUP_FAILED</code>. See <a href="../postgresql/">PostgreSQL</a>.</td>
 </tr>
 </tbody>
 </table>
