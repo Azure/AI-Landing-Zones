@@ -223,11 +223,11 @@ Hosted image preparation remains part of application deployment.
 
 Use the [Azure permissions checklist](deployment-prerequisites.md#azure-permissions) for existing groups, group creation, role assignments and shared resources.
 
-Resource-group Contributor and scoped RBAC administration do not grant Entra
-directory reads. For platform-output client-ID discovery, restricted automation
-can instead supply `AGENTLZ_COMPONENT_IDENTITIES` as a nonsecret JSON map of
-Container App component names to pre-resolved managed-identity client IDs,
-without granting broad directory rights.
+The deployment reads each Container App's managed identity client ID through
+Azure Resource Manager, including system-assigned identities. It does not need
+Microsoft Entra directory read. To supply the IDs explicitly, set
+`AGENTLZ_COMPONENT_IDENTITIES` to a nonsecret JSON map of Container App
+component names to managed-identity client IDs.
 
 The workflow records the mapping with the environment and uses the deploying
 identity's permissions. Preserve that mapping for provisioning, deployment

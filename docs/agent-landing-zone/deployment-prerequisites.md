@@ -182,10 +182,6 @@ Ask the **Microsoft Entra administrator** to complete these steps when you deplo
 **Applies only when** you deploy Agent App MCP Server.
 During `azd deploy`, the deployment identity uses Microsoft Graph to create the MCP API app registration and its service principal. It also assigns the `MCP.Invoke` app role to the callers. For these operations, assign the [Cloud Application Administrator](https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator) Microsoft Entra role to the deployment identity. This role is not needed to deploy the orchestrator or a custom application in Container Apps. See [how to assign Microsoft Entra roles](https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal) and [MCP authentication](agent-app-mcp.md#authentication-and-endpoint).
 
-### Directory read for pipelines
-
-**Applies when** the deployment identity is a service principal that cannot read Microsoft Entra ID. The deploy hooks need component identity IDs to configure access. Set `AGENTLZ_COMPONENT_IDENTITIES` to provide those IDs instead of granting broad directory read. See [resource group permissions](configuration.md#resource-group-permissions).
-
 ## Terraform state
 
 Ask the administrator who manages the Terraform state storage to complete these steps.

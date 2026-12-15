@@ -392,8 +392,9 @@ to the azd environment.
 `AGENTLZ_IDENTITY_<COMPONENT>_CLIENT_ID` and the JSON `identities` array
 contain discovered Container App identity client IDs, not principal IDs.
 Hosted runtime identities are created later, during application deployment.
-Missing or ambiguous identities fail publication; system-assigned identity
-resolution also requires the exact Entra service-principal read.
+Missing or ambiguous identities fail publication. Client IDs, including those of
+system-assigned identities, are read through Azure Resource Manager without
+Microsoft Entra directory read.
 `AGENTLZ_COMPONENT_IDENTITIES` is an explicit override input, not an automatic output.
 
 ```bash
