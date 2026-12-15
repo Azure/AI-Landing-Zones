@@ -41,16 +41,17 @@ principal ID, whether system-assigned or an approved user-assigned identity.
 
 | Role | Scope | Purpose |
 | --- | --- | --- |
-| App Configuration Data Reader | Application configuration store | Read relevant runtime keys; this does not grant Key Vault access. |
+| Foundry Agent Consumer | Foundry project | Call the agent endpoint with the frontend's own identity. |
+| App Configuration Data Reader | Application configuration store | Read relevant runtime keys when runtime configuration uses App Configuration. This does not grant Key Vault access. |
 | AcrPull | Application container registry | Pull the UI image. |
+| Storage Blob Data Reader | Application storage account | Read application blobs. |
+| Storage Blob Delegator | Application storage account | UI's declared Blob-delegation capability. Delegation-key access is not user or source authorization. |
 | Key Vault Secrets User | Required UI authentication secret references | Only for the declared UI authentication secret consumer, not implicit base access. |
 | Search Index Data Reader | Selected Search resource | When the UI's declared retrieval-reader capability needs protected citation authorization. |
-| Storage Blob Delegator | Declared existing Storage resource | UI's declared Blob-delegation capability; delegation-key access is not user/source authorization. |
+| Durable Task Data Contributor | Durable Task Scheduler task hub | Only with Container Apps orchestration and Durable Task Scheduler. Workflow state for the UI client. |
 | Scoped Cosmos metadata access | `native-ui-metadata`, `/principal_id` owner `tid:oid` | Frontend-only when workflow mode, `both`, history, feedback or attachments selects product metadata. |
 
-The implicit base grants are configuration read and image pull.
-Other assignments follow actual declared consumers; do not add model access,
-arbitrary secrets or Cosmos checkpoints to the UI.
+Do not add model access, arbitrary secrets or Cosmos checkpoints to the UI.
 Delegated Foundry and shared-source Storage calls use the signed-in user's
 token. Broader UI workload grants do not fix a denied user call or authorize
 another user's native session.

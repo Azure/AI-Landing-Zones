@@ -255,7 +255,7 @@ that identity in the Entra directory. It is not an application's client ID.
 | --- | --- |
 | `AZURE_ENV_NAME` | Environment name, created/selected during `azd init` for a new project or `azd env new` for an additional environment. Used to derive resource names. |
 | `AZURE_LOCATION` | Primary Azure region. Set it before provision so the first-run hook can create the additional resource groups. |
-| `AZURE_PRINCIPAL_ID` | Deployment identity's object ID for service setup and access. azd resolves it for Bicep. Terraform preprovision detects a missing value for ordinary CLI, service-principal and managed-identity authentication. |
+| `AZURE_PRINCIPAL_ID` | Object ID of the identity that runs `azd provision`. Provisioning uses it to grant service setup roles. `azd deploy` does not use it. azd resolves it for Bicep. Terraform preprovision detects a missing value for ordinary CLI, service-principal and managed-identity authentication. |
 
 For certificate, OIDC or custom managed-identity authentication, explicitly
 set `AZURE_PRINCIPAL_ID` and `AZURE_PRINCIPAL_TYPE` to identify the caller.
@@ -1112,7 +1112,9 @@ SharePoint, SQL, MCP and other custom destinations need their own review.
 | Isolated with a deployment-managed firewall | Reconciles only marked application rules in `AgentLzComponentEgress`, priority 400 |
 | Isolated with an external firewall | Reports required rules and components without egress declarations. Never reads or mutates the external policy |
 
-For managed policies, the runner needs management-plane subnet reads and
+For every isolated deployment, the runner needs
+`Microsoft.Network/virtualNetworks/subnets/read` on the workload VNet to
+resolve source prefixes. For managed policies, it also needs
 `Microsoft.Network/firewallPolicies/ruleCollectionGroups/read` and `write`
 on the deployment policy. The reconciler does not write the parent policy.
 For external policies, the network owner compares the report with their own

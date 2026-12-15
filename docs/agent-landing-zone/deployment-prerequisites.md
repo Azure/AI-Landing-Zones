@@ -152,14 +152,15 @@ Request a role only if the deployment identity lacks the required access.
 | Send diagnostic logs to another team's Log Analytics workspace | **Log Analytics Contributor** on the **workspace**, or a custom role with `Microsoft.OperationalInsights/workspaces/read` and `Microsoft.OperationalInsights/workspaces/sharedKeys/action`. |
 | Send Foundry telemetry to an existing Application Insights resource | **Reader** on the **Application Insights resource**. Get the connection string from its owner. |
 | Store the Terraform [state file](#terraform-state) in a separate Azure Storage account | **Reader** on the **state storage account** to look up its Blob endpoint, and **Storage Blob Data Contributor** on the **state container** to read and write the file. |
-| Have your Azure team manage project access for a Hosted agent | Set `GRANT_HOSTED_AGENT_PROJECT_MANAGER=false` to skip the automatic role assignment. The identity that deploys the agent must still be able to read the project and create or update agents. If it lacks this access, ask your administrator to grant **Foundry User** on the **Foundry project** once the project exists. See [when access is checked](#hosted-checks). |
+| Have your Azure team manage project access for a Hosted agent | The automatic **Foundry Project Manager** grant applies only to the bundled Hosted orchestrator. Set `GRANT_HOSTED_AGENT_PROJECT_MANAGER=false` to skip it. For a custom Hosted component, the template never grants it. In both cases, the identity that deploys the agent must be able to read the project and create or update agents. If it lacks this access, ask your administrator to grant **Foundry User** on the **Foundry project**. See [when access is checked](#hosted-checks). |
 
 <span id="hosted-checks"></span>
 
 <details markdown="1">
 <summary>When does the template check Hosted agent access?</summary>
 
-By default, the template grants **Foundry Project Manager** on the project to the identity that runs `azd provision`.
+By default, for the bundled Hosted orchestrator, the template grants **Foundry Project Manager** on the project to the identity that runs `azd provision`.
+It does not make this grant for a custom Hosted component.
 If a different pipeline runs `azd deploy`, that pipeline does not inherit the grant.
 
 - **The project exists:** The check verifies that the deployment identity can read the project and read and write agents. If an existing role already grants those permissions, no additional role is needed for this check.
@@ -191,7 +192,7 @@ If a different identity runs `azd deploy`, ask the resource administrators to gr
 | Workload storage account | Storage Blob Data Contributor | Read and write workload blobs. This is separate from Terraform state storage. |
 | Workload Azure Cosmos DB for NoSQL account | Cosmos DB Built-in Data Contributor | Read and write application data. This is a Cosmos DB data role, not an Azure IAM role. |
 | Foundry account | Cognitive Services OpenAI User, Cognitive Services User | Read the account and use model deployments during agent setup. |
-| Foundry project | Foundry Project Manager, when Hosted agent preparation or deployment uses the [automatic assignment](#hosted-checks) | Create and configure the Hosted agent. |
+| Foundry project | Foundry Project Manager, for the bundled Hosted orchestrator when the [automatic assignment](#hosted-checks) is enabled | Create and configure the Hosted agent. |
 | Speech resource | Cognitive Services Contributor, Cognitive Services User | Configure and use Speech. |
 | Container registry | AcrPush, AcrPull | Push built images and pull them for deployment. |
 
@@ -207,11 +208,11 @@ If a different user or pipeline runs `azd deploy`, keep the [original azd enviro
 
 - **Recommended Azure RBAC:** Grant that identity **Contributor** and **Role Based Access Control Administrator** on both resource groups: Foundry (`AZURE_RESOURCE_GROUP`) and Application (`AZURE_APP_RESOURCE_GROUP`). These are not the minimum scopes.
 - **Resource access:** Grant the applicable [service roles](#roles-the-template-assigns), [Foundry project access](#additional-azure-roles) and [shared-resource roles](#shared-resources). [Runtime roles](../bicep/permissions.md) go to the application identities.
-- **Private deployment with Azure Firewall:** `azd deploy` adds the application's [outbound rules](configuration.md#outbound-access) to the `AgentLzComponentEgress` rule collection group. It does not change other rules.
-  - **Template created the firewall policy:** Grant a custom role with subnet read plus `Microsoft.Network/firewallPolicies/ruleCollectionGroups/read` and `write` on that policy. **Contributor** on the Network resource group also works, but grants more access.
-  - **Network team manages the policy:** No firewall permission is needed. `azd deploy` does not change the policy. It prints the required rules in its output. Send that list to the network team to review and apply. See [Review component egress](deploy-infra-only.md#review-component-egress).
+- **Private deployment with Azure Firewall:** `azd deploy` reads the workload subnet prefixes and builds the application's [outbound rules](configuration.md#outbound-access). In both cases below, grant `Microsoft.Network/virtualNetworks/subnets/read` on the workload VNet.
+  - **Template created the firewall policy:** `azd deploy` writes the rules to the `AgentLzComponentEgress` rule collection group and does not change other rules. Also grant `Microsoft.Network/firewallPolicies/ruleCollectionGroups/read` and `write` on that policy. **Contributor** on the Network resource group also works, but grants more access.
+  - **Network team manages the policy:** `azd deploy` does not read or change the policy. It prints the required rules in its output. Send that list to the network team to review and apply. See [Review component egress](deploy-infra-only.md#review-component-egress).
 - **Terraform only:** Grant access to the existing state backend for [deployment metadata checks](deploy-terraform-full-stack.md#deploy-the-application).
-- **azd settings:** Set `AZURE_PRINCIPAL_ID` to the object ID of the identity that runs `azd deploy`. For a service principal or managed identity, also set `AZURE_PRINCIPAL_TYPE=ServicePrincipal`. These settings do not grant access.
+- **azd settings:** Do not change `AZURE_PRINCIPAL_ID` or `AZURE_PRINCIPAL_TYPE`. `azd deploy` does not use them. Provisioning uses them to grant the [roles above](#roles-the-template-assigns), so keep them set to the provisioning identity.
 
 <details markdown="1">
 <summary>Scope deploy-only permissions to individual resources</summary>
@@ -237,6 +238,7 @@ Azure RBAC roles do not replace these Microsoft Entra permissions and settings.
 | Deploy the reference web application with Microsoft Entra ID sign-in | **Before full-stack provisioning:** [Register the UI application](application-auth.md#configure-login-in-order), add its delegated permissions and obtain any required consent. If registration is restricted, ask your Microsoft Entra administrator to register the application or grant you **Application Developer**.<br>**Before you deploy the UI:** Finish any pending registration and consent. Configure the [final redirect URI and client credential](application-auth.md#3-register-the-final-https-callback). |
 | Provision infrastructure for a Hosted agent in Foundry | Before `azd provision`, set `HOSTED_AGENT_RESOURCE_SCOPE` to the approved Foundry audience followed by `/.default`. **Example:** If your endpoint accepts tokens for `https://ai.azure.com`, use `https://ai.azure.com/.default`. See [Choose and validate the token scope](#hosted-agent-token-scope). |
 | Deploy Agent App MCP Server and authorize applications to call it | Assign **Cloud Application Administrator** in the Microsoft Entra tenant to the identity that runs `azd deploy`. Use time-bound activation, such as Privileged Identity Management, when available. The hook registers the API, creates its service principal and grants `MCP.Invoke` to callers. See [MCP authentication](agent-app-mcp.md#authentication-and-endpoint). |
+| Deploy PostgreSQL | The identity that runs `azd provision` must be able to read the configured PostgreSQL administrator (user, group or service principal) in Microsoft Entra ID. Preflight and provisioning look it up by object ID. A pipeline service principal without this read access fails with `POSTGRESQL_ADMIN_LOOKUP_FAILED`. See [PostgreSQL](postgresql.md). |
 
 <span id="hosted-agent-token-scope"></span>
 
