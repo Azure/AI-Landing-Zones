@@ -7260,11 +7260,11 @@ composition. Do not replace the lifecycle with three manual deployments.
 Hosted image preparation remains part of application deployment.</p>
 <h4 id="resource-group-permissions">Resource group permissions</h4>
 <p>Use the <a href="../deployment-prerequisites/#azure-permissions">Azure permissions checklist</a> for existing groups, group creation, role assignments and shared resources.</p>
-<p>Resource-group Contributor and scoped RBAC administration do not grant Entra
-directory reads. For platform-output client-ID discovery, restricted automation
-can instead supply <code>AGENTLZ_COMPONENT_IDENTITIES</code> as a nonsecret JSON map of
-Container App component names to pre-resolved managed-identity client IDs,
-without granting broad directory rights.</p>
+<p>The deployment reads each Container App's managed identity client ID through
+Azure Resource Manager, including system-assigned identities. It does not need
+Microsoft Entra directory read. To supply the IDs explicitly, set
+<code>AGENTLZ_COMPONENT_IDENTITIES</code> to a nonsecret JSON map of Container App
+component names to managed-identity client IDs.</p>
 <p>The workflow records the mapping with the environment and uses the deploying
 identity's permissions. Preserve that mapping for provisioning, deployment
 and recovery.</p>

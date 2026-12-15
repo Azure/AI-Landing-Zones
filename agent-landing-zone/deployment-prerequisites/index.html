@@ -1472,17 +1472,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#directory-read-for-pipelines" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Directory read for pipelines
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
@@ -6014,17 +6003,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#directory-read-for-pipelines" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Directory read for pipelines
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
@@ -6368,8 +6346,6 @@ After provision, an administrator for the document storage account and the Found
 <h3 id="agent-app-mcp-server">Agent App MCP Server</h3>
 <p><strong>Applies only when</strong> you deploy Agent App MCP Server.
 During <code>azd deploy</code>, the deployment identity uses Microsoft Graph to create the MCP API app registration and its service principal. It also assigns the <code>MCP.Invoke</code> app role to the callers. For these operations, assign the <a href="https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator">Cloud Application Administrator</a> Microsoft Entra role to the deployment identity. This role is not needed to deploy the orchestrator or a custom application in Container Apps. See <a href="https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal">how to assign Microsoft Entra roles</a> and <a href="../agent-app-mcp/#authentication-and-endpoint">MCP authentication</a>.</p>
-<h3 id="directory-read-for-pipelines">Directory read for pipelines</h3>
-<p><strong>Applies when</strong> the deployment identity is a service principal that cannot read Microsoft Entra ID. The deploy hooks need component identity IDs to configure access. Set <code>AGENTLZ_COMPONENT_IDENTITIES</code> to provide those IDs instead of granting broad directory read. See <a href="../configuration/#resource-group-permissions">resource group permissions</a>.</p>
 <h2 id="terraform-state">Terraform state</h2>
 <p>Ask the administrator who manages the Terraform state storage to complete these steps.
 <strong>Applies when</strong> you deploy with Terraform. Skip this section for Bicep.</p>

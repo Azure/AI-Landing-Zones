@@ -6628,8 +6628,9 @@ to the azd environment.</p>
 <code>AGENTLZ_IDENTITY_&lt;COMPONENT&gt;_CLIENT_ID</code> and the JSON <code>identities</code> array
 contain discovered Container App identity client IDs, not principal IDs.
 Hosted runtime identities are created later, during application deployment.
-Missing or ambiguous identities fail publication; system-assigned identity
-resolution also requires the exact Entra service-principal read.
+Missing or ambiguous identities fail publication. Client IDs, including those of
+system-assigned identities, are read through Azure Resource Manager without
+Microsoft Entra directory read.
 <code>AGENTLZ_COMPONENT_IDENTITIES</code> is an explicit override input, not an automatic output.</p>
 <div class="highlight"><pre><span></span><code>az<span class="w"> </span>appconfig<span class="w"> </span>kv<span class="w"> </span>show<span class="w"> </span>--endpoint<span class="w"> </span>&lt;app-configuration-endpoint&gt;<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--key<span class="w"> </span>AGENTLZ_PLATFORM_OUTPUTS<span class="w"> </span>--label<span class="w"> </span>agent-lz<span class="w"> </span>--auth-mode<span class="w"> </span>login
