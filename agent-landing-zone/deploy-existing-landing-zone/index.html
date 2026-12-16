@@ -6056,7 +6056,7 @@ Use this guide when your Azure team owns the subscription, network, DNS and the 
 <td>Run <code>azd deploy</code>. See <a href="#infrastructure-already-deployed-with-bicep-or-terraform">Infrastructure already deployed with Bicep or Terraform</a>.</td>
 </tr>
 <tr>
-<td>Your Azure team created the application resources without the templates. <code>azd provision</code> will not run.</td>
+<td>Your Azure team created the application resources without the Agent Landing Zone templates. <code>azd provision</code> will not run.</td>
 <td>Configure and deploy manually. See <a href="#resources-provisioned-by-your-azure-team">Resources provisioned by your Azure team</a>.</td>
 </tr>
 <tr>
@@ -6077,9 +6077,9 @@ On the manual path, the steps below replace those provisioning checks.
 <p>For details, see <a href="../deploy-full-stack/#deploy-to-an-infrastructure-only-environment">deploy to an infrastructure-only environment</a>.</p>
 <h2 id="resources-provisioned-by-your-azure-team">Resources provisioned by your Azure team</h2>
 <p>Use this path only when your Azure team has already created the application resources and will not let the Bicep or Terraform deployment create them.</p>
-<p>The templates always create the application's own resources: the Foundry account, AI Search, Cosmos DB, Storage, App Configuration, Key Vault, Container Registry and Container Apps environment.
-You cannot point them to instances that your Azure team already created.</p>
-<p>The templates can reuse:</p>
+<p>Infrastructure provisioning (<code>azd provision</code> with the Agent Landing Zone Bicep or Terraform templates) always creates the application's own resources: the Foundry account, AI Search, Cosmos DB, Storage, App Configuration, Key Vault, Container Registry and Container Apps environment.
+It cannot use instances that your Azure team already created. The application repositories have no infrastructure templates. They only deploy images.</p>
+<p>Provisioning can reuse:</p>
 <ul>
 <li>Shared platform resources, such as the VNet, private DNS zones and monitoring. See <a href="../configuration/#existing-resources">existing resources</a>.</li>
 <li>A dedicated backing set for Foundry Agent Service. See <a href="../configuration/#foundry-backing-resources">Foundry backing resources</a>.</li>
