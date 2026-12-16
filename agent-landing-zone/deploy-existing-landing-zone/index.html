@@ -6077,14 +6077,6 @@ On the manual path, the steps below replace those provisioning checks.
 <p>For details, see <a href="../deploy-full-stack/#deploy-to-an-infrastructure-only-environment">deploy to an infrastructure-only environment</a>.</p>
 <h2 id="resources-provisioned-by-your-azure-team">Resources provisioned by your Azure team</h2>
 <p>Use this path only when your Azure team has already created the application resources and will not let the Bicep or Terraform deployment create them.</p>
-<p>Infrastructure provisioning (<code>azd provision</code> with the Agent Landing Zone Bicep or Terraform templates) always creates the application's own resources: the Foundry account, AI Search, Cosmos DB, Storage, App Configuration, Key Vault, Container Registry and Container Apps environment.
-It cannot use instances that your Azure team already created. The application repositories have no infrastructure templates. They only deploy images.</p>
-<p>Provisioning can reuse:</p>
-<ul>
-<li>Shared platform resources, such as the VNet, private DNS zones and monitoring. See <a href="../configuration/#existing-resources">existing resources</a>.</li>
-<li>A dedicated backing set for Foundry Agent Service. See <a href="../configuration/#foundry-backing-resources">Foundry backing resources</a>.</li>
-<li>An existing registry for Hosted agent images.</li>
-</ul>
 <h3 id="overview-of-the-steps">Overview of the steps</h3>
 <table>
 <thead>
