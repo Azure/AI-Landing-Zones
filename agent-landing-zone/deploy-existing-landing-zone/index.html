@@ -1534,21 +1534,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#objective" class="md-nav__link">
+  <a href="#choose-your-path" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Objective
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#when-to-use" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        When to use
+        Choose your path
       
     </span>
   </a>
@@ -1579,10 +1568,21 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#what-can-be-reused" class="md-nav__link">
+  <a href="#overview-of-the-steps" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What can be reused
+        Overview of the steps
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-you-can-reuse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What you can reuse
       
     </span>
   </a>
@@ -1630,6 +1630,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Step 3: Assign roles">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#optional-assign-roles-with-the-script" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Optional: assign roles with the script
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
         
@@ -5813,21 +5830,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#objective" class="md-nav__link">
+  <a href="#choose-your-path" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Objective
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#when-to-use" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        When to use
+        Choose your path
       
     </span>
   </a>
@@ -5858,10 +5864,21 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#what-can-be-reused" class="md-nav__link">
+  <a href="#overview-of-the-steps" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What can be reused
+        Overview of the steps
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-you-can-reuse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What you can reuse
       
     </span>
   </a>
@@ -5909,6 +5926,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Step 3: Assign roles">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#optional-assign-roles-with-the-script" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Optional: assign roles with the script
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
         
@@ -6004,57 +6038,98 @@
 
 
 <h1 id="deploy-to-an-existing-landing-zone">Deploy to an existing landing zone</h1>
-<h2 id="objective">Objective</h2>
-<p>Deploy the Agent Application into a landing zone that your organization
-already operates. This guide is for application and platform teams whose
-Azure team owns the subscription, network, DNS and the Azure services the
-application uses.</p>
-<h2 id="when-to-use">When to use</h2>
-<p>Choose the path that matches how the infrastructure was created.</p>
+<p>Deploy the Agent Application into a landing zone that your organization already operates.
+Use this guide when your Azure team owns the subscription, network, DNS and the Azure services that the application uses.</p>
+<p><span id="objective"></span>
+<span id="when-to-use"></span></p>
+<h2 id="choose-your-path">Choose your path</h2>
 <table>
 <thead>
 <tr>
-<th>Situation</th>
-<th>Path</th>
+<th>Your situation</th>
+<th>What to do</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>The Agent Landing Zone infrastructure was already provisioned with the Bicep or Terraform infrastructure-only flow.</td>
-<td><a href="#infrastructure-already-deployed-with-bicep-or-terraform">Infrastructure already deployed with Bicep or Terraform</a> (<code>azd deploy</code>)</td>
+<td>The infrastructure was provisioned with the Bicep or Terraform infrastructure-only flow.</td>
+<td>Run <code>azd deploy</code>. See <a href="#infrastructure-already-deployed-with-bicep-or-terraform">Infrastructure already deployed with Bicep or Terraform</a>.</td>
 </tr>
 <tr>
-<td>The Azure team has already created Foundry, AI Search, Cosmos DB, Storage, App Configuration, Container Registry and the Container Apps environment without the Bicep or Terraform templates. <code>azd provision</code> will not run.</td>
-<td><a href="#resources-provisioned-by-your-azure-team">Resources provisioned by your Azure team</a> (step&nbsp;by&nbsp;step)</td>
+<td>Your Azure team created the application resources without the templates. <code>azd provision</code> will not run.</td>
+<td>Configure and deploy manually. See <a href="#resources-provisioned-by-your-azure-team">Resources provisioned by your Azure team</a>.</td>
 </tr>
 <tr>
 <td>You start from an empty subscription.</td>
-<td><a href="../get-started/">Get started</a>, or a full deployment with <a href="../deploy-full-stack/">Bicep</a> or&nbsp;<a href="../deploy-terraform-full-stack/">Terraform</a></td>
+<td>Use <a href="../get-started/">Get started</a>, or a full deployment with <a href="../deploy-full-stack/">Bicep</a> or&nbsp;<a href="../deploy-terraform-full-stack/">Terraform</a>.</td>
 </tr>
 </tbody>
 </table>
-<p><code>azd deploy</code> needs a prior <code>azd provision</code> from the same environment. When
-your Azure team provisioned the resources, you replace its checks with the
-manual steps below. <a href="../validated-releases/">Validated releases</a> do not
-cover these steps.</p>
+<p><code>azd deploy</code> needs a prior <code>azd provision</code> from the same environment.
+On the manual path, the steps below replace those provisioning checks.
+<a href="../validated-releases/">Validated releases</a> do not cover the manual path.</p>
 <h2 id="infrastructure-already-deployed-with-bicep-or-terraform">Infrastructure already deployed with Bicep or Terraform</h2>
-<p>Use this path when the Agent Landing Zone infrastructure was provisioned
-with <a href="../deploy-infra-only/">Bicep infrastructure only</a> or
-<a href="../deploy-terraform-infra-only/">Terraform infrastructure only</a>. Add the
-application with <code>azd deploy</code> and no new provision, as described in
-<a href="../deploy-full-stack/#deploy-to-an-infrastructure-only-environment">deploy to an infrastructure-only environment</a>.</p>
+<p>Use this path when the infrastructure was provisioned with <a href="../deploy-infra-only/">Bicep infrastructure only</a> or <a href="../deploy-terraform-infra-only/">Terraform infrastructure only</a>.</p>
+<ol>
+<li>Use the same azd environment that ran <code>azd provision</code>.</li>
+<li>Run <code>azd deploy</code>. Do not provision again.</li>
+</ol>
+<p>For details, see <a href="../deploy-full-stack/#deploy-to-an-infrastructure-only-environment">deploy to an infrastructure-only environment</a>.</p>
 <h2 id="resources-provisioned-by-your-azure-team">Resources provisioned by your Azure team</h2>
-<p>Use this path only when the Azure team has already created the application
-resources and will not let the Bicep or Terraform deployment create them.</p>
-<p>The Bicep and Terraform templates cannot adopt an existing Foundry account, application AI
-Search, Cosmos DB, Storage, App Configuration, Key Vault, Container
-Registry or Container Apps environment. It reuses only shared platform
-resources such as the network, DNS and monitoring. See
-<a href="../configuration/#existing-resources">existing resources</a>.</p>
-<p>You still reuse the application repositories' deploy scripts, the role
-mapping and the Search index templates. You replace the provisioning record
-with manual configuration.</p>
-<h3 id="what-can-be-reused">What can be reused</h3>
+<p>Use this path only when your Azure team has already created the application resources and will not let the Bicep or Terraform deployment create them.</p>
+<p>The templates always create the application's own resources: the Foundry account, AI Search, Cosmos DB, Storage, App Configuration, Key Vault, Container Registry and Container Apps environment.
+You cannot point them to instances that your Azure team already created.</p>
+<p>The templates can reuse:</p>
+<ul>
+<li>Shared platform resources, such as the VNet, private DNS zones and monitoring. See <a href="../configuration/#existing-resources">existing resources</a>.</li>
+<li>A dedicated backing set for Foundry Agent Service. See <a href="../configuration/#foundry-backing-resources">Foundry backing resources</a>.</li>
+<li>An existing registry for Hosted agent images.</li>
+</ul>
+<h3 id="overview-of-the-steps">Overview of the steps</h3>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Who usually does it</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#step-1-confirm-the-resources">1. Confirm the resources</a></td>
+<td>Azure team and application team</td>
+<td>Resource IDs for every resource</td>
+</tr>
+<tr>
+<td><a href="#step-2-configure-each-container-app">2. Configure each Container App</a></td>
+<td>Application team</td>
+<td>Identity, environment variables and ingress</td>
+</tr>
+<tr>
+<td><a href="#step-3-assign-roles">3. Assign roles</a></td>
+<td>Azure team</td>
+<td>Runtime roles for each identity</td>
+</tr>
+<tr>
+<td><a href="#step-4-seed-app-configuration">4. Seed App Configuration</a></td>
+<td>Application team</td>
+<td>Settings under label <code>agent-lz</code></td>
+</tr>
+<tr>
+<td><a href="#step-5-create-the-search-index">5. Create the Search index</a></td>
+<td>Application team</td>
+<td>RAG index</td>
+</tr>
+<tr>
+<td><a href="#step-6-deploy-the-images">6. Deploy the images</a></td>
+<td>Application team</td>
+<td>Running Container Apps</td>
+</tr>
+</tbody>
+</table>
+<h3 id="what-you-can-reuse">What you can reuse</h3>
+<p>You still use the deploy scripts, the role mapping and the Search index templates.
+You replace the provisioning record with manual configuration.</p>
 <table>
 <thead>
 <tr>
@@ -6072,7 +6147,7 @@ with manual configuration.</p>
 <tr>
 <td><code>config.appdefinition --assign-roles</code></td>
 <td>Agent Landing Zone</td>
-<td>Assigns component roles when resource IDs are set and apps are tagged. Grants fewer roles than the matrix.</td>
+<td>Assigns component roles when resource IDs are set and apps are tagged. Grants fewer roles than the <a href="#resource-and-identity-prerequisites">prerequisites list</a>.</td>
 </tr>
 <tr>
 <td><code>config/search/search.j2</code></td>
@@ -6084,24 +6159,18 @@ with manual configuration.</p>
 <td>Agent Landing Zone</td>
 <td>Schema of the <code>AGENTLZ_PLATFORM_OUTPUTS</code> setting in App Configuration</td>
 </tr>
-<tr>
-<td><code>azd deploy</code>, <code>config.search.setup</code>, <code>config.containerapps.setup</code> and other configurators that run after provision</td>
-<td>Both</td>
-<td>Not usable. They need the provisioning record from <code>azd provision</code>.</td>
-</tr>
 </tbody>
 </table>
+<p>You cannot use <code>azd deploy</code>, <code>config.search.setup</code>, <code>config.containerapps.setup</code> or other configurators that run after provision.
+They need the provisioning record from <code>azd provision</code>.</p>
 <h3 id="agree-on-responsibilities-and-permissions">Agree on responsibilities and permissions</h3>
-<p>Agree who does each task before you start. A typical split is:</p>
+<p>Agree who does each task before you start. A typical split:</p>
 <ol>
-<li>The Azure team creates the resources, private endpoints, DNS records
-   and managed identities. It can also assign the runtime roles in Step 3.</li>
-<li>The application team configures the Container Apps, seeds App
-   Configuration, creates the Search index and deploys the images.</li>
+<li>The Azure team creates the resources, private endpoints, DNS records and managed identities. It can also assign the runtime roles in Step 3.</li>
+<li>The application team configures the Container Apps, seeds App Configuration, creates the Search index and deploys the images.</li>
 </ol>
-<p>Each step needs only scoped roles on the resources it changes, and no step
-needs <strong>Owner</strong>. Before you start, share the detailed list below with the
-Azure team.</p>
+<p>Each step needs only scoped roles on the resources it changes. No step needs <strong>Owner</strong>.
+Share the two lists below with your Azure team before you start.</p>
 <details>
 <summary>Permissions for each step</summary>
 <table>
@@ -6170,25 +6239,15 @@ Azure team.</p>
 </tr>
 </tbody>
 </table>
-<p>User Access Administrator can also assign the Azure roles, but it has
-broader rights. The Azure team can add a condition to the Role Based Access
-Control Administrator assignment that allows only the Azure roles in Step 3.</p>
-<p>Cosmos DB data roles are not Azure RBAC roles, so Role Based Access Control
-Administrator and Cosmos DB Operator cannot assign them. The custom role needs
-<code>sqlRoleDefinitions/read</code>, <code>sqlRoleAssignments/read</code> and
-<code>sqlRoleAssignments/write</code> on <code>Microsoft.DocumentDB/databaseAccounts</code>.</p>
-<p>See
-<a href="https://learn.microsoft.com/azure/role-based-access-control/built-in-roles/databases">Azure built-in roles for databases</a>,
-<a href="https://learn.microsoft.com/azure/role-based-access-control/role-assignments-portal-subscription-admin#step-5-add-a-condition">role assignment conditions</a>,
-<a href="../deployment-prerequisites/#azure-permissions">Azure permissions</a> and
-<a href="../deployment-prerequisites/#microsoft-entra-id">Microsoft Entra ID</a>.</p>
+<ul>
+<li><strong>Least privilege:</strong> User Access Administrator can also assign the Azure roles, but it has broader rights. Add a condition to the Role Based Access Control Administrator assignment that allows only the Azure roles in Step 3.</li>
+<li><strong>Cosmos DB data roles:</strong> these are not Azure RBAC roles, so Role Based Access Control Administrator and Cosmos DB Operator cannot assign them. The custom role needs <code>sqlRoleDefinitions/read</code>, <code>sqlRoleAssignments/read</code> and <code>sqlRoleAssignments/write</code> on <code>Microsoft.DocumentDB/databaseAccounts</code>.</li>
+</ul>
+<p>See <a href="https://learn.microsoft.com/azure/role-based-access-control/built-in-roles/databases">Azure built-in roles for databases</a>, <a href="https://learn.microsoft.com/azure/role-based-access-control/role-assignments-portal-subscription-admin#step-5-add-a-condition">role assignment conditions</a>, <a href="../deployment-prerequisites/#azure-permissions">Azure permissions</a> and <a href="../deployment-prerequisites/#microsoft-entra-id">Microsoft Entra ID</a>.</p>
 </details>
 <p><span id="resource-and-identity-prerequisites"></span>
-The matrix below is the shared reference for the Azure team. The first
-table lists what to create. The second lists each grant: which identity gets
-which role, on which scope and when. It covers
-<code>ORCHESTRATION_HOST=container_apps</code> and matches the Bicep and Terraform
-deployments of the reference application.</p>
+The next list is the shared reference for your Azure team: what to create, and which identity gets which role.
+It covers <code>ORCHESTRATION_HOST=container_apps</code> and matches the Bicep and Terraform deployments of the reference application.</p>
 <details>
 <summary>Resource and identity prerequisites for your Azure team</summary>
 <p><strong>Resources to create</strong></p>
@@ -6246,11 +6305,10 @@ deployments of the reference application.</p>
 </tr>
 </tbody>
 </table>
-<p><strong>Role grants</strong></p>
+<p><strong>Roles for every app</strong></p>
 <table>
 <thead>
 <tr>
-<th>Identity</th>
 <th>Role</th>
 <th>Scope</th>
 <th>When</th>
@@ -6258,164 +6316,202 @@ deployments of the reference application.</p>
 </thead>
 <tbody>
 <tr>
-<td>Orchestrator</td>
-<td>Cognitive&nbsp;Services&nbsp;User</td>
-<td>Foundry account</td>
-<td>Always</td>
-</tr>
-<tr>
-<td>Orchestrator</td>
-<td>Cognitive&nbsp;Services&nbsp;OpenAI&nbsp;User</td>
-<td>Foundry account</td>
-<td>Always</td>
-</tr>
-<tr>
-<td>Ingestion</td>
-<td>Cognitive&nbsp;Services&nbsp;User</td>
-<td>Foundry account</td>
-<td>Always</td>
-</tr>
-<tr>
-<td>Ingestion</td>
-<td>Cognitive&nbsp;Services&nbsp;OpenAI&nbsp;User</td>
-<td>Foundry account</td>
-<td>Always</td>
-</tr>
-<tr>
-<td>MCP</td>
-<td>Cognitive&nbsp;Services&nbsp;OpenAI&nbsp;User</td>
-<td>Foundry account</td>
-<td>NL2SQL toolset</td>
-</tr>
-<tr>
-<td>Search service</td>
-<td>Cognitive&nbsp;Services&nbsp;User</td>
-<td>Foundry account</td>
-<td>Always, for the vectorizer</td>
-</tr>
-<tr>
-<td>Frontend</td>
-<td>Foundry&nbsp;Agent&nbsp;Consumer</td>
-<td>Foundry project</td>
-<td>Always</td>
-</tr>
-<tr>
-<td>Foundry project</td>
-<td>Search&nbsp;Index&nbsp;Data&nbsp;Reader</td>
-<td>Search service</td>
-<td>Always</td>
-</tr>
-<tr>
-<td>Foundry project</td>
-<td>Storage&nbsp;Blob&nbsp;Data&nbsp;Reader</td>
-<td>Storage account</td>
-<td>Always</td>
-</tr>
-<tr>
-<td>Orchestrator</td>
-<td>Search&nbsp;Index&nbsp;Data&nbsp;Reader</td>
-<td>Search service</td>
-<td>Always</td>
-</tr>
-<tr>
-<td>Frontend</td>
-<td>Search&nbsp;Index&nbsp;Data&nbsp;Reader</td>
-<td>Search service</td>
-<td>Always</td>
-</tr>
-<tr>
-<td>Ingestion</td>
-<td>Search&nbsp;Index&nbsp;Data&nbsp;Contributor</td>
-<td>Search service</td>
-<td>Always</td>
-</tr>
-<tr>
-<td>Orchestrator</td>
-<td>Storage&nbsp;Blob&nbsp;Data&nbsp;Reader</td>
-<td>Storage account</td>
-<td>Always</td>
-</tr>
-<tr>
-<td>Frontend</td>
-<td>Storage&nbsp;Blob&nbsp;Data&nbsp;Reader</td>
-<td>Storage account</td>
-<td>Always</td>
-</tr>
-<tr>
-<td>Frontend</td>
-<td>Storage&nbsp;Blob&nbsp;Delegator</td>
-<td>Storage account</td>
-<td>Always</td>
-</tr>
-<tr>
-<td>Ingestion</td>
-<td>Storage&nbsp;Blob&nbsp;Data&nbsp;Contributor</td>
-<td>Storage account</td>
-<td>Always</td>
-</tr>
-<tr>
-<td>Search service</td>
-<td>Storage&nbsp;Blob&nbsp;Data&nbsp;Reader</td>
-<td>Storage account</td>
-<td>Always</td>
-</tr>
-<tr>
-<td>Frontend</td>
-<td>Cosmos&nbsp;DB&nbsp;Built-in&nbsp;Data&nbsp;Contributor</td>
-<td><code>native-ui-metadata</code> container</td>
-<td>Workflow mode, history, feedback or private attachments</td>
-</tr>
-<tr>
-<td>MCP</td>
-<td>Cosmos&nbsp;DB&nbsp;Built-in&nbsp;Data&nbsp;Reader</td>
-<td><code>mcp-sources</code> and <code>mcp-nl2sql-metadata</code> containers</td>
-<td>NL2SQL toolset</td>
-</tr>
-<tr>
-<td>Each app</td>
 <td>App&nbsp;Configuration&nbsp;Data&nbsp;Reader</td>
 <td>App Configuration store</td>
 <td>Always</td>
 </tr>
 <tr>
-<td>Frontend</td>
-<td>Key&nbsp;Vault&nbsp;Secrets&nbsp;User</td>
-<td>Each sign-in secret</td>
-<td>When the secret exists</td>
-</tr>
-<tr>
-<td>Orchestrator</td>
-<td>Key&nbsp;Vault&nbsp;Secrets&nbsp;User</td>
-<td><code>AUDIT_HMAC_KEY</code>, <code>MCP_API_KEY</code> and each tool secret</td>
-<td>When the secret exists</td>
-</tr>
-<tr>
-<td>MCP</td>
-<td>Key&nbsp;Vault&nbsp;Secrets&nbsp;User</td>
-<td>Each SQL secret</td>
-<td>When the secret exists</td>
-</tr>
-<tr>
-<td>Each app</td>
 <td>AcrPull</td>
 <td>Container registry</td>
 <td>Always</td>
 </tr>
+</tbody>
+</table>
+<p><strong>Orchestrator</strong></p>
+<table>
+<thead>
 <tr>
-<td>Frontend</td>
+<th>Role</th>
+<th>Scope</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cognitive&nbsp;Services&nbsp;User</td>
+<td>Foundry account</td>
+<td>Always</td>
+</tr>
+<tr>
+<td>Cognitive&nbsp;Services&nbsp;OpenAI&nbsp;User</td>
+<td>Foundry account</td>
+<td>Always</td>
+</tr>
+<tr>
+<td>Search&nbsp;Index&nbsp;Data&nbsp;Reader</td>
+<td>Search service</td>
+<td>Always</td>
+</tr>
+<tr>
+<td>Storage&nbsp;Blob&nbsp;Data&nbsp;Reader</td>
+<td>Storage account</td>
+<td>Always</td>
+</tr>
+<tr>
 <td>Durable&nbsp;Task&nbsp;Data&nbsp;Contributor</td>
 <td>Task hub</td>
 <td>Always</td>
 </tr>
 <tr>
-<td>Orchestrator</td>
+<td>Key&nbsp;Vault&nbsp;Secrets&nbsp;User</td>
+<td><code>AUDIT_HMAC_KEY</code>, <code>MCP_API_KEY</code> and each tool secret</td>
+<td>When the secret exists</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Frontend</strong></p>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Scope</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Foundry&nbsp;Agent&nbsp;Consumer</td>
+<td>Foundry project</td>
+<td>Always</td>
+</tr>
+<tr>
+<td>Search&nbsp;Index&nbsp;Data&nbsp;Reader</td>
+<td>Search service</td>
+<td>Always</td>
+</tr>
+<tr>
+<td>Storage&nbsp;Blob&nbsp;Data&nbsp;Reader</td>
+<td>Storage account</td>
+<td>Always</td>
+</tr>
+<tr>
+<td>Storage&nbsp;Blob&nbsp;Delegator</td>
+<td>Storage account</td>
+<td>Always</td>
+</tr>
+<tr>
 <td>Durable&nbsp;Task&nbsp;Data&nbsp;Contributor</td>
 <td>Task hub</td>
+<td>Always</td>
+</tr>
+<tr>
+<td>Cosmos&nbsp;DB&nbsp;Built-in&nbsp;Data&nbsp;Contributor</td>
+<td><code>native-ui-metadata</code> container</td>
+<td>Workflow mode, history, feedback or private attachments</td>
+</tr>
+<tr>
+<td>Key&nbsp;Vault&nbsp;Secrets&nbsp;User</td>
+<td>Each sign-in secret</td>
+<td>When the secret exists</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ingestion</strong></p>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Scope</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cognitive&nbsp;Services&nbsp;User</td>
+<td>Foundry account</td>
+<td>Always</td>
+</tr>
+<tr>
+<td>Cognitive&nbsp;Services&nbsp;OpenAI&nbsp;User</td>
+<td>Foundry account</td>
+<td>Always</td>
+</tr>
+<tr>
+<td>Search&nbsp;Index&nbsp;Data&nbsp;Contributor</td>
+<td>Search service</td>
+<td>Always</td>
+</tr>
+<tr>
+<td>Storage&nbsp;Blob&nbsp;Data&nbsp;Contributor</td>
+<td>Storage account</td>
 <td>Always</td>
 </tr>
 </tbody>
 </table>
-<p>Use these commands to check the delivery:</p>
+<p><strong>MCP</strong></p>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Scope</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cognitive&nbsp;Services&nbsp;OpenAI&nbsp;User</td>
+<td>Foundry account</td>
+<td>NL2SQL toolset</td>
+</tr>
+<tr>
+<td>Cosmos&nbsp;DB&nbsp;Built-in&nbsp;Data&nbsp;Reader</td>
+<td><code>mcp-sources</code> and <code>mcp-nl2sql-metadata</code> containers</td>
+<td>NL2SQL toolset</td>
+</tr>
+<tr>
+<td>Key&nbsp;Vault&nbsp;Secrets&nbsp;User</td>
+<td>Each SQL secret</td>
+<td>When the secret exists</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Search service and Foundry project identities</strong></p>
+<table>
+<thead>
+<tr>
+<th>Identity</th>
+<th>Role</th>
+<th>Scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Search service</td>
+<td>Cognitive&nbsp;Services&nbsp;User</td>
+<td>Foundry account, for the vectorizer</td>
+</tr>
+<tr>
+<td>Search service</td>
+<td>Storage&nbsp;Blob&nbsp;Data&nbsp;Reader</td>
+<td>Storage account</td>
+</tr>
+<tr>
+<td>Foundry project</td>
+<td>Search&nbsp;Index&nbsp;Data&nbsp;Reader</td>
+<td>Search service</td>
+</tr>
+<tr>
+<td>Foundry project</td>
+<td>Storage&nbsp;Blob&nbsp;Data&nbsp;Reader</td>
+<td>Storage account</td>
+</tr>
+</tbody>
+</table>
+<p>These grants always apply.</p>
+<p>Bicep and Terraform grant account-wide Cosmos DB and Key Vault roles only to custom components.
+For the reference application, deployment narrows them to the container and secret scopes above.
+Hosted orchestration and the Foundry Agent Service capability host add grants that are not covered here.</p>
+<p><strong>Check the delivery</strong></p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Azure role grants for one identity on one resource</span>
 az<span class="w"> </span>role<span class="w"> </span>assignment<span class="w"> </span>list<span class="w"> </span>--assignee<span class="w"> </span>&lt;principal-id&gt;<span class="w"> </span>--scope<span class="w"> </span>&lt;resource-id&gt;<span class="w"> </span>-o<span class="w"> </span>table
 <span class="c1"># Foundry model deployments</span>
@@ -6427,52 +6523,42 @@ az<span class="w"> </span>appconfig<span class="w"> </span>kv<span class="w"> </
 <span class="c1"># Managed identity of each Container App</span>
 az<span class="w"> </span>containerapp<span class="w"> </span>show<span class="w"> </span>-g<span class="w"> </span>&lt;rg&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;app&gt;<span class="w"> </span>--query<span class="w"> </span>identity
 </code></pre></div>
-<p>Bicep and Terraform grant account-wide Cosmos DB and Key Vault roles only
-to custom components. For the reference application, deployment narrows
-them to the container and secret scopes above. Hosted orchestration and the
-Foundry Agent Service capability host add grants that are not covered here.</p>
 </details>
 <h3 id="step-1-confirm-the-resources">Step 1: Confirm the resources</h3>
-<p>Ask the Azure team for the resource ID of each resource in the
-<a href="#resource-and-identity-prerequisites">resource and identity prerequisites</a>.
-The default names are the code defaults. You can keep other names if you
-set them in App Configuration in Step 4.</p>
-<p>The applications build Search, Cosmos DB and Blob URLs from the resource name
-and the public cloud suffix, such as <code>search.windows.net</code>. Private endpoints
-must resolve those standard names through private DNS.</p>
+<ol>
+<li>Ask your Azure team for the resource ID of each resource in the <a href="#resource-and-identity-prerequisites">resource and identity prerequisites</a>.</li>
+<li>Check the names. The default names are the code defaults. You can keep other names if you set them in App Configuration in Step 4.</li>
+<li>Check private DNS. The applications build Search, Cosmos DB and Blob URLs from the resource name and the public cloud suffix, such as <code>search.windows.net</code>. Private endpoints must resolve those standard names through private DNS.</li>
+</ol>
 <h3 id="step-2-configure-each-container-app">Step 2: Configure each Container App</h3>
 <p>Configure each app before the first image deployment:</p>
 <ol>
-<li>Add a managed identity. A system-assigned identity works with the deploy
-   scripts. A user-assigned identity must be named
-   <code>uai-ca-&lt;RESOURCE_TOKEN&gt;-&lt;suffix&gt;</code> in the app resource group, where
-   <code>&lt;suffix&gt;</code> is <code>orchestrator</code>, <code>dataingest</code> or <code>frontend</code>. The MCP script
-   accepts any identity name.</li>
-<li>Set the environment variables <code>APP_CONFIG_ENDPOINT</code>, <code>AZURE_TENANT_ID</code>
-   and, with a user-assigned identity, <code>AZURE_CLIENT_ID</code>.</li>
-<li>Set the orchestrator's <code>DURABLE_TASK_SCHEDULER_CONNECTION_STRING</code> when it
-   uses the <code>container_apps</code> host.</li>
+<li>Add a managed identity.<ul>
+<li><strong>System-assigned:</strong> works with the deploy scripts.</li>
+<li><strong>User-assigned:</strong> name it <code>uai-ca-&lt;RESOURCE_TOKEN&gt;-&lt;suffix&gt;</code> in the app resource group, where <code>&lt;suffix&gt;</code> is <code>orchestrator</code>, <code>dataingest</code> or <code>frontend</code>. The MCP script accepts any identity name.</li>
+</ul>
+</li>
+<li>Set the environment variables <code>APP_CONFIG_ENDPOINT</code> and <code>AZURE_TENANT_ID</code>. With a user-assigned identity, also set <code>AZURE_CLIENT_ID</code>.</li>
+<li>For the orchestrator on the <code>container_apps</code> host, set <code>DURABLE_TASK_SCHEDULER_CONNECTION_STRING</code>.</li>
 <li>Enable ingress with target port 8080.</li>
-<li>For the MCP app, configure the registry with the app identity yourself,
-   because the MCP deploy script does not do it.</li>
-<li>To use <code>--assign-roles</code>, add the tag <code>azd-service-name</code> with the
-   component's service name from <code>app-definition.json</code>.</li>
+<li>For the MCP app, configure the registry with the app identity yourself. The MCP deploy script does not do it.</li>
+<li>To use <code>--assign-roles</code>, add the tag <code>azd-service-name</code> with the component's service name from <code>app-definition.json</code>.</li>
 </ol>
-<p>The Bicep template sets these values in the Container Apps module of
-<a href="https://github.com/Azure/agent-landing-zone/blob/main/infra/bicep/main.bicep"><code>infra/bicep/main.bicep</code></a>,
-which you can use as a reference.</p>
+<p>For reference, see the Container Apps module in <a href="https://github.com/Azure/agent-landing-zone/blob/main/infra/bicep/main.bicep"><code>infra/bicep/main.bicep</code></a>.</p>
 <h3 id="step-3-assign-roles">Step 3: Assign roles</h3>
-<p>Assign the roles in the
-<a href="#resource-and-identity-prerequisites">resource and identity prerequisites</a>
-to each identity. Cosmos DB data roles are SQL role assignments, not Azure
-RBAC. Use <code>az cosmosdb sql role assignment create</code> with the container
-scope from the matrix.</p>
-<p>The role script below follows the
-<a href="https://github.com/Azure/agent-landing-zone/blob/main/config/appdefinition/profiles.py">capability profiles</a>.
-They grant fewer roles than the matrix and skip Cosmos DB for the reference
-application. Compare the result with the matrix and add the missing roles.
-To use it, set the resource IDs in an azd environment of the Agent Landing
-Zone repository and run it there:</p>
+<p>Assign the roles in the <a href="#resource-and-identity-prerequisites">resource and identity prerequisites</a> to each identity.</p>
+<ul>
+<li><strong>Azure roles:</strong> assign them on the scope in the list.</li>
+<li><strong>Cosmos DB data roles:</strong> these are SQL role assignments, not Azure RBAC. Use <code>az cosmosdb sql role assignment create</code> with the container scope from the list.</li>
+</ul>
+<h4 id="optional-assign-roles-with-the-script">Optional: assign roles with the script</h4>
+<p>The role script follows the <a href="https://github.com/Azure/agent-landing-zone/blob/main/config/appdefinition/profiles.py">capability profiles</a>.
+It grants fewer roles than the list and skips Cosmos DB for the reference application.
+After you run it, compare the result with the list and add the missing roles.</p>
+<ol>
+<li>In an azd environment of the Agent Landing Zone repository, set the resource IDs.</li>
+<li>Bind the resource groups and run the script.</li>
+</ol>
 <div class="highlight"><pre><span></span><code>azd<span class="w"> </span>env<span class="w"> </span><span class="nb">set</span><span class="w"> </span>AZURE_RESOURCE_GROUP<span class="w"> </span>&lt;foundry-resource-group&gt;
 azd<span class="w"> </span>env<span class="w"> </span><span class="nb">set</span><span class="w"> </span>AZURE_APP_RESOURCE_GROUP<span class="w"> </span>&lt;application-resource-group&gt;
 azd<span class="w"> </span>env<span class="w"> </span><span class="nb">set</span><span class="w"> </span>AZURE_NETWORK_RESOURCE_GROUP<span class="w"> </span>&lt;network-resource-group&gt;
@@ -6486,10 +6572,10 @@ azd<span class="w"> </span>env<span class="w"> </span><span class="nb">set</span
 python<span class="w"> </span>-m<span class="w"> </span>config.deployment.resource_groups<span class="w"> </span>--azure-dir<span class="w"> </span>.azure<span class="w"> </span>--bind-only
 python<span class="w"> </span>-m<span class="w"> </span>config.appdefinition<span class="w"> </span>--assign-roles
 </code></pre></div>
-<p>The script accepts only resources in those three resource groups and in the
-same subscription. Assign roles by hand for anything outside them.</p>
+<p>The script accepts only resources in those three resource groups and in the same subscription.
+Assign roles by hand for anything outside them.</p>
 <h3 id="step-4-seed-app-configuration">Step 4: Seed App Configuration</h3>
-<p>Write the settings with the label <code>agent-lz</code>:</p>
+<p>Write each setting with the label <code>agent-lz</code>. For example:</p>
 <div class="highlight"><pre><span></span><code>az<span class="w"> </span>appconfig<span class="w"> </span>kv<span class="w"> </span><span class="nb">set</span><span class="w"> </span>--endpoint<span class="w"> </span>&lt;app-config-endpoint&gt;<span class="w"> </span>--auth-mode<span class="w"> </span>login<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--label<span class="w"> </span>agent-lz<span class="w"> </span>--key<span class="w"> </span>AI_FOUNDRY_PROJECT_ENDPOINT<span class="w"> </span>--value<span class="w"> </span>&lt;project-endpoint&gt;<span class="w"> </span>--yes
 </code></pre></div>
@@ -6531,49 +6617,44 @@ same subscription. Assign roles by hand for anything outside them.</p>
 </tr>
 </tbody>
 </table>
-<p>The complete list that the Bicep template writes is in the App Configuration module
-of <code>infra/bicep/main.bicep</code>. Feature pages, such as <a href="../nl2sql/">NL2SQL</a> and
-<a href="../foundry-iq/">Foundry IQ</a>, list the extra settings for that feature.</p>
+<ul>
+<li><strong>Complete list:</strong> see the App Configuration module in <code>infra/bicep/main.bicep</code>.</li>
+<li><strong>Feature settings:</strong> feature pages, such as <a href="../nl2sql/">NL2SQL</a> and <a href="../foundry-iq/">Foundry IQ</a>, list the extra settings for that feature.</li>
+</ul>
 <h3 id="step-5-create-the-search-index">Step 5: Create the Search index</h3>
-<p>Render the RAG index from
-<a href="https://github.com/Azure/agent-landing-zone/blob/main/config/search/search.j2"><code>config/search/search.j2</code></a>
-with your embedding endpoint, deployment name and dimensions. Create it with
-the Search REST API or the portal. Use the same name as
-<code>SEARCH_RAG_INDEX_NAME</code>.</p>
-<p>The Search service identity needs Cognitive Services User on the Foundry
-account for the vectorizer, and Storage Blob Data Reader on Storage for
-indexers.</p>
+<ol>
+<li>Render the RAG index from <a href="https://github.com/Azure/agent-landing-zone/blob/main/config/search/search.j2"><code>config/search/search.j2</code></a> with your embedding endpoint, deployment name and dimensions.</li>
+<li>Create the index with the Search REST API or the portal. Use the same name as <code>SEARCH_RAG_INDEX_NAME</code>.</li>
+<li>Confirm the Search service identity roles. It needs Cognitive Services User on the Foundry account for the vectorizer, and Storage Blob Data Reader on Storage for indexers.</li>
+</ol>
 <h3 id="step-6-deploy-the-images">Step 6: Deploy the images</h3>
-<p>Clone each application repository and run its deploy script. The script
-reads the registry and app name from App Configuration:</p>
+<p>Repeat these steps for <code>agent-app-orchestrator</code>, <code>agent-app-ingestion</code>, <code>agent-app-ui</code> and <code>agent-app-mcp</code>:</p>
+<ol>
+<li>Clone the application repository.</li>
+<li>Run its deploy script. The script reads the registry and app name from App Configuration.</li>
+</ol>
 <div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">APP_CONFIG_ENDPOINT</span><span class="o">=</span>https://&lt;app-config-name&gt;.azconfig.io
 az<span class="w"> </span>login
 ./scripts/deploy.sh
 </code></pre></div>
-<p>Repeat for <code>agent-app-orchestrator</code>, <code>agent-app-ingestion</code>, <code>agent-app-ui</code>
-and <code>agent-app-mcp</code>. Do not run <code>azd provision</code> or <code>azd up</code> in these
-repositories. Their pre-provision hook blocks it.</p>
-<p>The person who runs the script needs App Configuration Data Reader, push
-rights on the registry and write access to the Container Apps.</p>
-<p>With a private registry, set <code>BUILD_MODE=acr-task</code> and <code>ACR_TASK_AGENT_POOL</code>,
-or build from a host inside the network.</p>
+<ul>
+<li><strong>Do not provision:</strong> do not run <code>azd provision</code> or <code>azd up</code> in these repositories. Their pre-provision hook blocks it.</li>
+<li><strong>Permissions:</strong> the person who runs the script needs App Configuration Data Reader, push rights on the registry and write access to the Container Apps.</li>
+<li><strong>Private registry:</strong> set <code>BUILD_MODE=acr-task</code> and <code>ACR_TASK_AGENT_POOL</code>, or build from a host inside the network.</li>
+</ul>
 <h2 id="validate-the-deployment">Validate the deployment</h2>
 <ol>
 <li>Each Container App runs the new image and its revision is healthy.</li>
 <li>Container logs show no App Configuration or authorization errors.</li>
 <li>The frontend loads and sign-in works.</li>
-<li>A chat question returns an answer with citations after you ingest a
-   document.</li>
-<li>Traces appear in Application Insights. See
-   <a href="../application-monitoring/">Monitoring &amp; audit</a>.</li>
+<li>A chat question returns an answer with citations after you ingest a document.</li>
+<li>Traces appear in Application Insights. See <a href="../application-monitoring/">Monitoring &amp; audit</a>.</li>
 </ol>
 <p>For common errors, see <a href="../troubleshooting/">Troubleshooting</a>.</p>
 <h2 id="limitations">Limitations</h2>
 <ul>
-<li>Resources provisioned by your Azure team are not covered by validated releases or by
-  <a href="../deployment-operations/">Updates &amp; recovery</a>.</li>
-<li>New Agent Landing Zone releases can add App Configuration keys or roles. Compare each
-  new release with your settings before you deploy it.</li>
+<li>Resources provisioned by your Azure team are not covered by validated releases or by <a href="../deployment-operations/">Updates &amp; recovery</a>.</li>
+<li>New Agent Landing Zone releases can add App Configuration keys or roles. Compare each new release with your settings before you deploy it.</li>
 <li><code>azd down</code> does not remove resources that your Azure team provisioned.</li>
 </ul>
 <h2 id="related">Related</h2>
