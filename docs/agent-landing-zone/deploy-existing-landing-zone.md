@@ -11,7 +11,7 @@ Use this guide when your Azure team owns the subscription, network, DNS and the 
 | Your situation | What to do |
 | --- | --- |
 | The infrastructure was provisioned with the Bicep or Terraform infrastructure-only flow. | Run `azd deploy`. See [Infrastructure already deployed with Bicep or Terraform](#infrastructure-already-deployed-with-bicep-or-terraform). |
-| Your Azure team created the application resources without the templates. `azd provision` will not run. | Configure and deploy manually. See [Resources provisioned by your Azure team](#resources-provisioned-by-your-azure-team). |
+| Your Azure team created the application resources without the Agent Landing Zone templates. `azd provision` will not run. | Configure and deploy manually. See [Resources provisioned by your Azure team](#resources-provisioned-by-your-azure-team). |
 | You start from an empty subscription. | Use [Get started](get-started.md), or a full deployment with [Bicep](deploy-full-stack.md) or&nbsp;[Terraform](deploy-terraform-full-stack.md). |
 
 `azd deploy` needs a prior `azd provision` from the same environment.
@@ -31,10 +31,10 @@ For details, see [deploy to an infrastructure-only environment](deploy-full-stac
 
 Use this path only when your Azure team has already created the application resources and will not let the Bicep or Terraform deployment create them.
 
-The templates always create the application's own resources: the Foundry account, AI Search, Cosmos DB, Storage, App Configuration, Key Vault, Container Registry and Container Apps environment.
-You cannot point them to instances that your Azure team already created.
+Infrastructure provisioning (`azd provision` with the Agent Landing Zone Bicep or Terraform templates) always creates the application's own resources: the Foundry account, AI Search, Cosmos DB, Storage, App Configuration, Key Vault, Container Registry and Container Apps environment.
+It cannot use instances that your Azure team already created. The application repositories have no infrastructure templates. They only deploy images.
 
-The templates can reuse:
+Provisioning can reuse:
 
 - Shared platform resources, such as the VNet, private DNS zones and monitoring. See [existing resources](configuration.md#existing-resources).
 - A dedicated backing set for Foundry Agent Service. See [Foundry backing resources](configuration.md#foundry-backing-resources).
