@@ -67,8 +67,9 @@ Latest. Nobody promotes a release by hand. If either provider fails, the
 release stays a pre-release, and the fix ships in a new patch release that
 goes through the same process.
 
-Validation does not stop at promotion. The Latest release is deployed again
-every day at 09:00 UTC, which catches problems introduced by changes on the
+Validation does not stop at promotion. Every day at 09:00 UTC, the workflow
+validates the newest pre-release if it is newer than Latest; otherwise, it
+revalidates Latest. This helps catch problems introduced by changes on the
 Azure side. If a daily run fails, the workflow opens an issue.
 
 ## The scenario we validate
