@@ -138,7 +138,9 @@ Do not publish an umbrella release directly as Latest. On the next sync, Publica
 
 Run the workflow with `release_tag=vX.Y.Z`, `providers=both` and `promote=true`. Its daily 09:00 UTC schedule can also select the highest pre-release newer than Latest. If there is no newer pre-release, the scheduled run revalidates Latest without promoting anything.
 
-The workflow deploys and tests both Bicep and Terraform, attaches the evidence and promotes the release to **Latest** only if both pass. If validation fails, use the report to identify the provider and command that failed.
+The workflow deploys and tests both Bicep and Terraform, attaches the evidence and promotes the release to **Latest** only if both pass. It also synchronizes the `latest` deployment branch after promotion and after a successful scheduled revalidation of both providers. If validation fails, use the report to identify the provider and command that failed.
+
+An eligible capacity failure can trigger another region within the same workflow run. Separately, when a pre-release fails for an unclear reason, the workflow may start a new run to compare Latest using the affected providers and region. That comparison appears as a manual run by `github-actions[bot]` and cannot promote a release. If the comparison also fails, the cause remains inconclusive. Both runs deploy resources in Azure.
 
 | Failure | Action |
 | --- | --- |
