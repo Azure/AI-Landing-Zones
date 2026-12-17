@@ -140,7 +140,7 @@ Run the workflow with `release_tag=vX.Y.Z`, `providers=both` and `promote=true`.
 
 The workflow deploys and tests both Bicep and Terraform, attaches the evidence and promotes the release to **Latest** only if both pass. It also synchronizes the `latest` deployment branch after promotion and after a successful scheduled revalidation of both providers. If validation fails, use the report to identify the provider and command that failed.
 
-An eligible capacity failure can trigger another region within the same workflow run. Separately, when a pre-release fails for an unclear reason, the workflow may start a new run to compare Latest using the affected providers and region. That comparison appears as a manual run by `github-actions[bot]` and cannot promote a release. If the comparison also fails, the cause remains inconclusive. Both runs deploy resources in Azure.
+An eligible capacity failure can trigger another region within the same workflow run. If a pre-release fails for an unclear reason, the workflow reports the failure without automatically starting another run. A maintainer can choose to compare Latest manually; that comparison deploys resources in Azure and cannot promote a release. If it also fails, the cause remains inconclusive.
 
 | Failure | Action |
 | --- | --- |
