@@ -110,11 +110,11 @@ The issue remains in **In Review** after the PR merges or closes. Publication re
 
 **Who:** Maintainer and Copilot.
 
-Choose the changes that are ready to ship. You do not have to include every issue in a Milestone. Create `release/x.y.z` from `develop`, then update the version, `CHANGELOG.md` and release notes. Release changed components first and update the umbrella `manifest.json` with their compatible published versions.
+Choose the changes that are ready to ship. You do not have to include every issue in a Milestone. Release changed components first and update the umbrella `manifest.json` with their compatible published versions.
 
-Build the `## Issues included` list from merged implementation PRs, not from the Milestone alone, and add a `## Component versions` table from the manifest. These lists describe the release. They do not authorize issue closure.
+Run `Prepare release` from `main` in GitHub Actions with the version `x.y.z`. The workflow checks the release metadata and prepares `release/x.y.z` from `develop`. Review the branch and the proposed issue references, then run the command in the workflow summary to open the PR to `main`.
 
-Review and merge any preparation PR into the release branch, then open the release PR to `main`. Add `Refs #N` for every included issue, but do not use closing keywords or link these issues in the PR's Development section.
+Build the release scope from merged implementation PRs, not from the Milestone alone. Keep verified `Refs #N` lines for included issues; do not use closing keywords or link these issues in the PR's Development section. If preparation reports a conflict or incomplete evidence, investigate before retrying.
 
 ### 9. Review and merge the release PR {: #9-review-and-merge-the-release-pr data-toc-label="9. Review the release PR" }
 
@@ -124,13 +124,11 @@ Review the selected commits, component versions, changelog, release notes and re
 
 ### 10. Cut the release
 
-**Who:** Maintainer, or an agent with explicit publication approval.
+**Who:** `publish-release.yml`.
 
-Publish the exact release commit as a **pre-release**, with the tag as the title:
+After a maintainer merges a qualified release PR, the merged commit's Quality gate runs. When it passes, the publication workflow verifies the release metadata and creates the tag and **pre-release**, using the tag as its title. The PR merge authorizes this automatic pre-release.
 
-```text
-gh release create vX.Y.Z --prerelease --title vX.Y.Z --target <release commit> --notes-file notes.md
-```
+Review the published notes and component versions. If publication fails, inspect the workflow run and existing tag and release before any separately approved recovery.
 
 Do not publish an umbrella release directly as Latest. On the next sync, Publication changes to `Pre-release` for issues whose implementation PRs are all included. Those issues stay open in **In Review** until completion.
 

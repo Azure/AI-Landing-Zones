@@ -4,7 +4,7 @@ Before we recommend a release for new deployments, we deploy it for real in
 Azure, end to end, with both Bicep and Terraform. Only a release that passes
 that run becomes **Latest** on
 [GitHub Releases](https://github.com/Azure/agent-landing-zone/releases/latest).
-The `latest` branch always points to the release marked **Latest**.
+The `latest` branch points to the release marked **Latest**.
 The deployment guides use this branch to initialize new projects.
 
 <div class="runbook-diagram" markdown="1">
@@ -70,7 +70,8 @@ goes through the same process.
 Validation does not stop at promotion. Every day at 09:00 UTC, the workflow
 validates the newest pre-release if it is newer than Latest; otherwise, it
 revalidates Latest. This helps catch problems introduced by changes on the
-Azure side. If a daily run fails, the workflow opens an issue.
+Azure side. The workflow investigates failures and opens an issue for a
+confirmed regression.
 
 ## The scenario we validate
 
