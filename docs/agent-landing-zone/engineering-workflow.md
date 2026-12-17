@@ -20,9 +20,9 @@ Gray marks human work, including review. Purple marks agentic engineering, where
 
 </div>
 
-[![Twelve-step engineering workflow showing responsible roles, human work, agentic engineering steps and automations, compact decision diamonds and color-coded states.](../media/runbooks/engineering-workflow.svg?v=board-review-lifecycle)](../media/runbooks/engineering-workflow.svg?v=board-review-lifecycle){: .runbook-diagram__image aria-label="Open full-size engineering workflow diagram"}
+[![Twelve-step engineering workflow showing responsible roles, human work, agentic engineering steps and automations, compact decision diamonds and color-coded states.](../media/runbooks/engineering-workflow.svg?v=automatic-pre-release)](../media/runbooks/engineering-workflow.svg?v=automatic-pre-release){: .runbook-diagram__image aria-label="Open full-size engineering workflow diagram"}
 
-[Open full-size diagram](../media/runbooks/engineering-workflow.svg?v=board-review-lifecycle){: .runbook-diagram__open}
+[Open full-size diagram](../media/runbooks/engineering-workflow.svg?v=automatic-pre-release){: .runbook-diagram__open}
 
 </div>
 
