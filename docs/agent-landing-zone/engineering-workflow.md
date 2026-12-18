@@ -86,11 +86,17 @@ Assign the issue to a person or Copilot, using `develop` as Copilot's base branc
 
 **Who:** Assignee, a person or Copilot. **Publication:** Unpublished once an implementation PR is tracked.
 
-Create a `feature/<name>` branch from `develop` in each affected repository. Implement only the approved scope, add tests and update user-facing documentation in [AI Landing Zones](https://github.com/Azure/AI-Landing-Zones). Keep Bicep and Terraform aligned for infrastructure changes.
+Create a `feature/<name>` branch from `develop` in each affected repository. Implement the approved scope, add tests and update user-facing documentation in [AI Landing Zones](https://github.com/Azure/AI-Landing-Zones).
 
-Each product repository has its own PR, checks and review. Target these PRs to `develop`, include `Refs` and link to the central spec when one exists. The central documentation site publishes independently from `main`. Map each acceptance criterion to a test or manual evidence, note anything you could not verify and use the central issue to coordinate the work.
+Open one PR per affected repository to `develop`. Include `Refs #<issue>` and link the central spec, if any. Keep Bicep and Terraform aligned for infrastructure changes. In each PR, map acceptance criteria to tests or manual evidence and note gaps. The central documentation site publishes independently from `main`.
 
-For bugs, use `speckit-bug-assess`, `speckit-bug-fix` and `speckit-bug-test` with the same slug. Review the assessment before changing code, keep the reports in `.specify/bugs/<slug>/` and summarize the evidence in the PR.
+To open a PR manually, replace the placeholders and run this from the affected repository. It does not approve or merge the PR:
+
+```powershell
+gh pr create --repo "<owner>/<repo>" --base develop --head "feature/<name>" --title "<title>" --body "Refs #<issue>"
+```
+
+For bugs, use `speckit-bug-assess` first to record the symptom, evidence and likely cause. Review it before changing code; then use `speckit-bug-fix` and `speckit-bug-test`. Use one short bug name throughout, such as `fix-timeout-retry`; the reports go in `.specify/bugs/<bug-name>/`. Summarize the cause, fix, test results and any remaining uncertainty in the PR.
 
 Opening an implementation PR to `develop`, including a draft, moves the issue to **In Review**. When the PR is ready, mark it **Ready for review** and approve workflow execution if GitHub asks. If the status does not change immediately, Board sync reconciles it on its next successful run.
 
@@ -110,11 +116,11 @@ The issue remains in **In Review** after the PR merges or closes. Publication re
 
 **Who:** Maintainer and Copilot.
 
-Choose the changes that are ready to ship. You do not have to include every issue in a Milestone. Release changed components first and update the umbrella `manifest.json` with their compatible published versions.
+Choose the changes ready to ship; a release need not include every issue in a Milestone. Release changed components first, then update the umbrella `manifest.json` with their compatible published versions.
 
-Run `Prepare release` from `main` in GitHub Actions with the version `x.y.z`. The workflow checks the release metadata and prepares `release/x.y.z` from `develop`. Review the branch and the proposed issue references, then run the command in the workflow summary to open the PR to `main`.
+Run `Prepare release` from `main` in GitHub Actions with version `x.y.z`. It checks the metadata, prepares `release/x.y.z` from `develop` and prints the exact command to open the PR to `main`. Review the branch and issue references before running that command.
 
-Build the release scope from merged implementation PRs, not from the Milestone alone. Keep verified `Refs #N` lines for included issues; do not use closing keywords or link these issues in the PR's Development section. If preparation reports a conflict or incomplete evidence, investigate before retrying.
+Include only changes from merged implementation PRs. Keep verified `Refs #N` lines; do not use closing keywords or add the issues to the PR's Development section. Investigate conflicts or missing evidence before retrying.
 
 ### 9. Review and merge the release PR {: #9-review-and-merge-the-release-pr data-toc-label="9. Review the release PR" }
 
@@ -136,11 +142,13 @@ Do not publish an umbrella release directly as Latest. On the next sync, Publica
 
 **Who:** `release-validation.yml`.
 
-Run the workflow with `release_tag=vX.Y.Z`, `providers=both` and `promote=true`. Its daily 09:00 UTC schedule can also select the highest pre-release newer than Latest. If there is no newer pre-release, the scheduled run revalidates Latest without promoting anything.
+The daily 09:00 UTC run selects the highest pre-release newer than Latest, or revalidates Latest if none exists. For a manual run, use this command only when Azure validation is authorized; it creates temporary test resources and does not promote:
 
-The workflow deploys and tests both Bicep and Terraform, attaches the evidence and promotes the release to **Latest** only if both pass. It also synchronizes the `latest` deployment branch after promotion and after a successful scheduled revalidation of both providers. If validation fails, use the report to identify the provider and command that failed.
+```powershell
+gh workflow run release-validation.yml --repo Azure/agent-landing-zone --ref main -f release_tag=vX.Y.Z -f providers=both -f promote=false
+```
 
-An eligible capacity failure can trigger another region within the same workflow run. If a pre-release fails for an unclear reason, the workflow reports the failure without automatically starting another run. A maintainer can choose to compare Latest manually; that comparison deploys resources in Azure and cannot promote a release. If it also fails, the cause remains inconclusive.
+Replace `vX.Y.Z` with the tag to validate. Set `promote=true` only when promotion is authorized. The workflow tests Bicep and Terraform; it promotes to **Latest** only when both pass and syncs the `latest` deployment branch after promotion or successful scheduled revalidation. Eligible capacity failures can retry in another region during the same run. Other unclear failures are reported without an automatic retry. A maintainer may compare a failed pre-release with Latest; this deploys Azure resources but cannot promote. If both fail, the cause remains inconclusive.
 
 | Failure | Action |
 | --- | --- |
