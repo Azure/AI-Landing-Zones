@@ -6351,13 +6351,13 @@
 <p>Assign the issue to a person or Copilot, using <code>develop</code> as Copilot's base branch. Assigning an agent updates Status automatically. When a person starts work, move the card to <strong>In progress</strong> only if implementation review has not started.</p>
 <h3 id="6-implement-and-open-the-pr">6. Implement and open the PR</h3>
 <p><strong>Who:</strong> Assignee or Copilot. <strong>Publication:</strong> Unpublished until release.</p>
-<p>Create <code>feature/&lt;name&gt;</code> from <code>develop</code>; implement approved scope, test and document it.</p>
-<p>Open one PR per repo to <code>develop</code> with <code>Refs #&lt;issue&gt;</code>, any spec link and acceptance evidence. Keep Bicep/Terraform aligned.</p>
-<p>Replace placeholders, then run in the affected repo; this only opens a PR.</p>
+<p>Create <code>feature/&lt;name&gt;</code> from <code>develop</code>. Implement scope, add tests and update the documentation.</p>
+<p>Open one PR per repository to <code>develop</code>. Include <code>Refs #&lt;issue&gt;</code>, spec link and acceptance evidence.</p>
+<p>To open a PR manually, replace the placeholders and run this command. It only opens the PR.</p>
 <div class="highlight"><pre><span></span><code><span class="n">gh</span> <span class="n">pr</span> <span class="n">create</span> <span class="p">-</span><span class="n">-repo</span> <span class="s2">"&lt;owner&gt;/&lt;repo&gt;"</span> <span class="p">-</span><span class="n">-base</span> <span class="n">develop</span> <span class="p">-</span><span class="n">-head</span> <span class="s2">"feature/&lt;name&gt;"</span> <span class="p">-</span><span class="n">-title</span> <span class="s2">"&lt;title&gt;"</span> <span class="p">-</span><span class="n">-body</span> <span class="s2">"Refs #&lt;issue&gt;"</span>
 </code></pre></div>
-<p>For bugs, record reproduction, actual vs. expected behavior and logs; fix the cause, add a regression test, and note the fix, test results and uncertainty in the PR.</p>
-<p>Implementation PRs (drafts included) move issues to <strong>In Review</strong>; mark ready ones <strong>Ready for review</strong>. Approve workflow if asked; Board sync reconciles delays.</p>
+<p>For bugs, document reproduction, expected and actual behavior and logs. Fix the cause, add a regression test and summarize the result.</p>
+<p>Opening an implementation PR moves the issue to <strong>In Review</strong>, even as a draft. Mark a ready PR <strong>Ready for review</strong> and approve workflow if GitHub asks. Board sync reconciles any delayed status.</p>
 <h3 id="7-review-and-merge-the-feature-pr">7. Review and merge the feature PR</h3>
 <p><strong>Who:</strong> Maintainer and reviewers. <strong>Approval required.</strong></p>
 <ol>
