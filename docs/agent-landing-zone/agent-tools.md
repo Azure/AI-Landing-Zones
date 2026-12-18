@@ -187,6 +187,9 @@ A Foundry IQ `mcpServer` source is retrieval configuration, not automatically
 a model-callable MCP tool. Its
 [knowledge-source settings](foundry-iq.md#generic-mcp-knowledge-sources)
 control source planning, output parsing and query credentials.
+Work IQ has both a `workIQ` knowledge source and a separate callable Work IQ MCP
+tool. They are not interchangeable; choose the path and its application
+contract using the [Work IQ integration table](work-iq.md#choose-an-integration).
 
 ### Optional Agent App MCP Server
 

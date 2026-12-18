@@ -10,23 +10,44 @@ application does not load the Work IQ connector settings or forward its
 source-specific assertion.** This guide separates that shipped provisioning
 support from the application integration you must implement and validate.
 
+<span id="choose-an-integration"></span>
+## Choose the Work IQ integration
+
+Work IQ is available through two different Foundry integration paths. Select
+the path before configuring identity or an agent.
+
+| Integration | How the agent receives Microsoft 365 context | Support documented here |
+| --- | --- | --- |
+| `workIQ` knowledge source | A Foundry IQ knowledge base queries the registered remote source and returns grounding to its knowledge-base tool. | The platform source-registration path and its delegated assertion contract. |
+| Work IQ MCP tool | A Foundry agent calls the standard MCP tool through a project connection. | A separate integration that the native reference application does not register or provision. See [Callable Work IQ MCP tools are a different integration](#direct-work-iq-mcp-is-different). |
+
+The paths have different connection, authentication and runtime contracts.
+A Work IQ MCP project connection does not register a `workIQ` knowledge source,
+and a registered knowledge source does not attach Work IQ MCP tools to an
+agent. This page's provisioning and application requirements describe the
+knowledge-source path unless a section explicitly says otherwise.
+
 <div class="runbook-diagram" markdown="1">
 
 <div class="runbook-diagram__summary" markdown="1">
 
-**Which identity authorizes a Work IQ answer?**
+**Which Work IQ path does the application need?**
 
-1. The source template registers Work IQ, but does not grant Microsoft 365 access.
-2. A custom integration must carry a user assertion for the Work IQ app,
-   separately from the workload credential that authenticates Search transport.
-3. Search exchanges the assertion for delegated Work IQ access. The user's
-   permissions apply; a shared managed identity must not replace the user.
+1. Use a `workIQ` knowledge source when the agent needs grounding through a
+   Foundry IQ knowledge base. The platform can register the source, but the
+   application must still carry the user assertion that authorizes retrieval.
+2. Use a Work IQ MCP tool when the agent needs a callable Foundry tool through a
+   project connection. The reference application does not register this tool
+   automatically.
+3. Both paths use delegated user context and require tenant enablement, billing,
+   consent and compatible Microsoft 365 permissions. Neither project connection
+   nor source registration creates the other integration.
 
 </div>
 
-[![An agent or workflow calls a Search knowledge base through its knowledge-base tool. The registered Work IQ source retrieves Microsoft 365 context under the signed-in user's permissions without indexing the corpus. People and dashed lines show agent connection, source registration and tenant setup. Source registration alone does not establish user access.](../media/runbooks/work-iq.svg?v=d4663bcb0d81)](../media/runbooks/work-iq.svg?v=d4663bcb0d81){: .runbook-diagram__image aria-label="Open full-size Work IQ retrieval and setup diagram"}
+[![Two Work IQ integration paths. Option 1 uses a Foundry IQ knowledge base and registered workIQ source in Azure AI Search. Option 2 calls Work IQ as a standard MCP tool through a Microsoft Foundry project connection. Both use delegated user access and require tenant setup, billing, consent and user permissions. The paths are separate integrations.](../media/runbooks/work-iq.svg?v=2f4f62b8c8a5)](../media/runbooks/work-iq.svg?v=2f4f62b8c8a5){: .runbook-diagram__image aria-label="Open full-size Work IQ integration paths diagram"}
 
-[Open full-size diagram](../media/runbooks/work-iq.svg?v=d4663bcb0d81){: .runbook-diagram__open}
+[Open full-size diagram](../media/runbooks/work-iq.svg?v=2f4f62b8c8a5){: .runbook-diagram__open}
 
 </div>
 
@@ -37,10 +58,12 @@ support from the application integration you must implement and validate.
 ## Before you start
 
 Microsoft's [Work IQ knowledge-source guide](https://learn.microsoft.com/azure/search/agentic-knowledge-source-how-to-work-iq)
-defines this preview. The [tenant enablement guide](https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/enable-work-iq)
+defines the knowledge-source preview documented on this page. The
+[tenant enablement guide](https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/enable-work-iq)
 requires usage-based billing, an Azure subscription/resource group and
-assignment of querying users. Microsoft 365 Copilot licensing does not replace
-that billing setup.
+assignment of querying users. It also provisions the Work IQ service principal
+needed for the delegated permission to become available. Microsoft 365 Copilot
+licensing does not replace that billing setup.
 
 You need a tenant/billing administrator, an Entra administrator authorized to
 grant consent and create federation, a Search source administrator, and an
@@ -129,11 +152,14 @@ user assignment or consent.
 
 ### 4. Implement the application credential and retrieval path
 
-Choose a reviewed native Foundry MCP connection or explicitly integrate the
-direct connector. [Foundry IQ](foundry-iq.md#native-tools-and-the-accelerator-boundary)
-explains why the generated `CognitiveSearch` connection is not the native
-`RemoteTool` MCP connection. Merely enabling `FOUNDRY_IQ_ENABLED` does not
-implement Work IQ user delegation.
+For this knowledge-source path, use the knowledge-base Toolbox integration or
+explicitly integrate the direct connector.
+[Foundry IQ](foundry-iq.md#native-tools-and-the-accelerator-boundary) explains
+why the generated `CognitiveSearch` connection is not the native `RemoteTool`
+MCP connection. The native reference application consumes the knowledge base;
+it does not automatically consume a separate Work IQ MCP project connection.
+Merely enabling `FOUNDRY_IQ_ENABLED` does not implement Work IQ user
+delegation.
 
 For the direct-connector recipe, the application must obtain and validate the
 original user assertion for the Work IQ app, including `access_as_user`.
@@ -190,7 +216,29 @@ requires the relevant administrator's separate approval.
 ## Callable Work IQ MCP tools are a different integration
 
 The [Work IQ MCP product](https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/overview)
-exposes callable tools, not this `workIQ` knowledge source. It needs its own
-reviewed tool registration and authentication. It does not remove source
-consent requirements, and deploying Agent App MCP Server does not install it.
-See [Tools & MCP](agent-tools.md).
+exposes callable tools, not this `workIQ` knowledge source. The
+[Foundry connection quickstart](https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/quickstart/foundry)
+uses the Work IQ MCP endpoint in a Foundry project connection, delegated OAuth,
+the `WorkIQAgent.Ask` permission and an OAuth redirect URI.
+
+The connection is then added to a portal-managed Foundry agent or toolbox.
+Review the live
+connection schema, available tools and approval behavior in the official guide;
+do not copy those portal choices into application settings.
+
+That connection is not created by Agent App MCP Server and does not
+automatically attach its tools to this reference application's code-defined
+Agent or Workflow. A portal-managed Prompt Agent does not replace the
+application's registered tool list.
+
+To adopt Work IQ MCP here, follow
+[How to add another Foundry tool](agent-tools.md#how-to-add-another-foundry-tool):
+verify the selected host and SDK, provision the project connection and
+authorization, then change and publish the orchestrator's tool composition.
+Validate delegated consent, real tool calls, source permissions, timeouts and
+tool approval behavior before enabling it.
+
+Use the [Foundry Work IQ tool guidance](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/work-iq)
+to distinguish the standard MCP path from the separate built-in A2A preview
+tool. Neither path replaces the tenant billing, consent or user-permission
+requirements documented for Work IQ.
