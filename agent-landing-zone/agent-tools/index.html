@@ -6181,7 +6181,10 @@ until its selected host, identity and source-access behavior are verified.</p>
 <p>A Foundry IQ <code>mcpServer</code> source is retrieval configuration, not automatically
 a model-callable MCP tool. Its
 <a href="../foundry-iq/#generic-mcp-knowledge-sources">knowledge-source settings</a>
-control source planning, output parsing and query credentials.</p>
+control source planning, output parsing and query credentials.
+Work IQ has both a <code>workIQ</code> knowledge source and a separate callable Work IQ MCP
+tool. They are not interchangeable; choose the path and its application
+contract using the <a href="../work-iq/#choose-an-integration">Work IQ integration table</a>.</p>
 <h3 id="optional-agent-app-mcp-server">Optional Agent App MCP Server</h3>
 <p>Agent App MCP Server exposes explicitly selected toolsets for Agents and
 Workflows. Its available NL2SQL toolset provides <code>nl2sql.list_sources()</code> and

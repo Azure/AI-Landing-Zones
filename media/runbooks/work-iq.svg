@@ -1,59 +1,103 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="970" viewBox="0 0 1600 970" role="img" aria-labelledby="title description">
-<title id="title">Work IQ: agent access through a knowledge base</title>
-<desc id="description">Logical retrieval flow, not a credential-transport diagram. The agent calls a knowledge-base tool and the Search knowledge base retrieves Microsoft 365 context through its registered Work IQ source. Native Foundry connections and custom direct connectors have separate authorization contracts, described in the Work IQ guide, section 4. Source registration alone does not implement user authorization in the reference app. The application team connects the tool. User-authorization implementation and acceptance checks remain in the guide, not in this architecture diagram. Search and tenant administrators configure their own objects.</desc>
-<defs><style>text { font-family: "Segoe UI", Arial, sans-serif; fill: #1e3646; }</style></defs>
-<rect width="1600" height="970" fill="white"/>
-<text x="40" y="61" font-size="30" font-weight="700" text-anchor="start">Work IQ: agent access through a knowledge base</text>
-<text x="40" y="108" font-size="19" font-weight="400" text-anchor="start">Source registration alone does not enable user access.</text>
-<rect x="40" y="230" width="310" height="230" fill="white" stroke="#9bb2c4" stroke-width="1.5"/>
-<image href="data:image/svg+xml;base64,PG5zMDpzdmcgeG1sbnM6bnMwPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDE4IDE4IiB3aWR0aD0iNTQiIGhlaWdodD0iNTQiPjxuczA6c3ZnIGlkPSJ1dWlkLWY5ZGJiNzRjLWJiNjUtNDRmNS1hMGYyLTE4NTU0MWM4ZjJlMyIgd2lkdGg9IjE4IiBoZWlnaHQ9IjE4IiB2aWV3Qm94PSIwIDAgMTggMTgiPjxuczA6ZGVmcz48bnMwOmxpbmVhckdyYWRpZW50IGlkPSJ1dWlkLWM0MWExYjVkLWMzZWUtNDQxMy1iZWYyLWY1YTA3MmJhOTM2ZSIgeDE9IjcuMjgiIHkxPSIyNzIuODQiIHgyPSIuMzkiIHkyPSIyNjcuODciIGdyYWRpZW50VHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCAyODApIHNjYWxlKDEgLTEpIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PG5zMDpzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzRmNDJmZCIgLz48bnMwOnN0b3Agb2Zmc2V0PSIuOCIgc3RvcC1jb2xvcj0iIzcyNzRmZiIgLz48L25zMDpsaW5lYXJHcmFkaWVudD48bnMwOmxpbmVhckdyYWRpZW50IGlkPSJ1dWlkLTdhODM5N2JiLWY4MmUtNGI0ZS04ZmIxLWM0OWRjMjBlYWU1MiIgeDE9IjEwLjE5IiB5MT0iMjY4LjQxIiB4Mj0iNC4zOCIgeTI9IjI2NS4xNiIgZ3JhZGllbnRUcmFuc2Zvcm09InRyYW5zbGF0ZSgwIDI4MCkgc2NhbGUoMSAtMSkiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48bnMwOnN0b3Agb2Zmc2V0PSIuMjUiIHN0b3AtY29sb3I9IiM0ZjQyZmQiIC8+PG5zMDpzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzJjMDhhYyIgLz48L25zMDpsaW5lYXJHcmFkaWVudD48bnMwOmxpbmVhckdyYWRpZW50IGlkPSJ1dWlkLTM2NGNiMzhiLTI1ZTYtNGQ0NS1hNWYzLTdmNzU2N2NmMTk0NyIgeDE9IjE3LjQzIiB5MT0iMjY3LjAyIiB4Mj0iNS4wOCIgeTI9IjI2NC45OCIgZ3JhZGllbnRUcmFuc2Zvcm09InRyYW5zbGF0ZSgwIDI4MCkgc2NhbGUoMSAtMSkiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48bnMwOnN0b3Agb2Zmc2V0PSIuMiIgc3RvcC1jb2xvcj0iIzcyNzRmZiIgLz48bnMwOnN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNGY0MmZkIiAvPjwvbnMwOmxpbmVhckdyYWRpZW50PjxuczA6bGluZWFyR3JhZGllbnQgaWQ9InV1aWQtZmIzMmUzMzQtODY3ZC00ZWRlLWJlZDEtNTZhZWNhZTc2MmNiIiB4MT0iMTAuMTUiIHkxPSIyNzMuNDEiIHgyPSIxNi44NyIgeTI9IjI2OS43MSIgZ3JhZGllbnRUcmFuc2Zvcm09InRyYW5zbGF0ZSgwIDI4MCkgc2NhbGUoMSAtMSkiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48bnMwOnN0b3Agb2Zmc2V0PSIuMjUiIHN0b3AtY29sb3I9IiM0ZjQyZmQiIC8+PG5zMDpzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzJjMDhhYyIgLz48L25zMDpsaW5lYXJHcmFkaWVudD48bnMwOmxpbmVhckdyYWRpZW50IGlkPSJ1dWlkLTI1N2JlZGViLWNiNGUtNDhlYy05NzhkLTY2N2Q5NDNkNDg4NyIgeDE9IjE3LjY4IiB5MT0iMjcwLjU3IiB4Mj0iOC42OCIgeTI9IjI3OS40MyIgZ3JhZGllbnRUcmFuc2Zvcm09InRyYW5zbGF0ZSgwIDI4MCkgc2NhbGUoMSAtMSkiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48bnMwOnN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0MmZkIiAvPjxuczA6c3RvcCBvZmZzZXQ9Ii44IiBzdG9wLWNvbG9yPSIjNzI3NGZmIiAvPjwvbnMwOmxpbmVhckdyYWRpZW50PjxuczA6bGluZWFyR3JhZGllbnQgaWQ9InV1aWQtZDI0YjNmMmItNTViZC00NzMxLThkODItMmNjYjNhOTQ5ZGE3IiB4MT0iNi42NCIgeTE9IjI3MS4wMiIgeDI9IjYuNjQiIHkyPSIyNzguMTIiIGdyYWRpZW50VHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCAyODApIHNjYWxlKDEgLTEpIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PG5zMDpzdG9wIG9mZnNldD0iLjI1IiBzdG9wLWNvbG9yPSIjNGY0MmZkIiAvPjxuczA6c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyYzA4YWMiIC8+PC9uczA6bGluZWFyR3JhZGllbnQ+PC9uczA6ZGVmcz48bnMwOnBhdGggZD0iTTUuMDIsMTUuMzFsLTIuODItMS42M2MtLjY2LS4zOC0xLjA2LTEuMDgtMS4wNi0xLjgzdi01LjY5YzAtLjc2LjQtMS40NiwxLjA2LTEuODNsMS41My0uODhjLjEtLjA2LjI0LjAxLjI0LjE0djkuOTFjMCwuMzcuMS43My4yOCwxLjA0LjE4LjMyLjQ1LjU5Ljc4Ljc4aDBaIiBmaWxsPSJ1cmwoI3V1aWQtYzQxYTFiNWQtYzNlZS00NDEzLWJlZjItZjVhMDcyYmE5MzZlKSIgLz48bnMwOnBhdGggZD0iTTEwLjE0LDEwLjU5djEuNzZjMCwuNzYtLjQsMS40Ni0xLjA2LDEuODNsLTEuOTQsMS4xMmMtLjY1LjM4LTEuNDYuMzgtMi4xMiwwLS4zMy0uMTktLjU5LS40Ni0uNzgtLjc4LS4xOC0uMzEtLjI4LS42Ny0uMjgtMS4wNHYtLjQyYzAsLjM2LjM5LjU5LjcxLjRsNS4yMy0zLjAyYy4xLS4wNi4yNC4wMS4yNC4xNFoiIGZpbGw9InVybCgjdXVpZC03YTgzOTdiYi1mODJlLTRiNGUtOGZiMS1jNDlkYzIwZWFlNTIpIiAvPjxuczA6cGF0aCBkPSJNMTYuODYsOS41M3YzLjI2YzAsLjc2LS40LDEuNDYtMS4wNiwxLjgzbC00LjkzLDIuODRjLS42NS4zOC0xLjQ2LjM4LTIuMTIsMGwtMS41My0uODhjLS4xLS4wNi0uMS0uMjEsMC0uMjdsOC41OS00Ljk2Yy4zMi0uMTkuNTgtLjQ1Ljc2LS43Ny4xOC0uMzIuMjgtLjY4LjI4LTEuMDZaIiBmaWxsPSJ1cmwoI3V1aWQtMzY0Y2IzOGItMjVlNi00ZDQ1LWE1ZjMtN2Y3NTY3Y2YxOTQ3KSIgLz48bnMwOnBhdGggZD0iTTEwLjIyLDcuNDZsMS41My0uODhjLjY1LS4zOCwxLjQ2LS4zOCwyLjEyLDBsMS45NCwxLjEyYy42NS4zOCwxLjA2LDEuMDgsMS4wNiwxLjgzLDAsLjM4LS4xLjc0LS4yOCwxLjA2LS4xOC4zMS0uNDQuNTgtLjc2Ljc3bC0uMzYuMjFjLjMxLS4xOC4zMS0uNjMsMC0uODFsLTUuMjMtMy4wMmMtLjEtLjA2LS4xLS4yMSwwLS4yN1oiIGZpbGw9InVybCgjdXVpZC1mYjMyZTMzNC04NjdkLTRlZGUtYmVkMS01NmFlY2FlNzYyY2IpIiAvPjxuczA6cGF0aCBkPSJNNS45NCwyLjE2bDIuODItMS42M2MuNjYtLjM4LDEuNDYtLjM4LDIuMTIsMGw0LjkzLDIuODRjLjY1LjM4LDEuMDYsMS4wOCwxLjA2LDEuODN2MS43NmMwLC4xMi0uMTMuMi0uMjQuMTRMOC4wNCwyLjE2Yy0uMzItLjE4LS42OC0uMjgtMS4wNS0uMjgtLjM3LDAtLjczLjA5LTEuMDYuMjhoMFoiIGZpbGw9InVybCgjdXVpZC0yNTdiZWRlYi1jYjRlLTQ4ZWMtOTc4ZC02NjdkOTQzZDQ4ODcpIiAvPjxuczA6cGF0aCBkPSJNNy40Nyw4Ljk1bC0xLjUzLS44OGMtLjY2LS4zOC0xLjA2LTEuMDgtMS4wNi0xLjgzdi0yLjI0YzAtLjc2LjQtMS40NiwxLjA2LTEuODMuMzMtLjE5LjY5LS4yOCwxLjA2LS4yOHMuNzIuMDksMS4wNC4yOGwuMzYuMjFjLS4zMS0uMTgtLjcuMDUtLjcuNDF2Ni4wNGMwLC4xMi0uMTMuMi0uMjQuMTRoMFoiIGZpbGw9InVybCgjdXVpZC1kMjRiM2YyYi01NWJkLTQ3MzEtOGQ4Mi0yY2NiM2E5NDlkYTcpIiAvPjwvbnMwOnN2Zz4KICAgIDwvbnMwOnN2Zz4=" x="171.0" y="248" width="48" height="48" preserveAspectRatio="xMidYMid meet"/>
-<text x="195.0" y="332" font-size="23" font-weight="700" text-anchor="middle">Agent / workflow</text>
-<text x="195.0" y="363" font-size="18" font-weight="400" text-anchor="middle">User question</text>
-<rect x="600" y="150" width="400" height="350" fill="#f3f8fc" stroke="#9bb2c4" stroke-width="1.5"/>
-<rect x="600" y="150" width="400" height="46" fill="#e1edf4" stroke="#9bb2c4" stroke-width="1.5"/>
-<text x="618" y="181" font-size="22" font-weight="700" text-anchor="start">Azure AI Search</text>
-<rect x="620" y="230" width="360" height="230" fill="white" stroke="#9bb2c4" stroke-width="1.5"/>
-<image href="data:image/svg+xml;base64,PG5zMDpzdmcgeG1sbnM6bnMwPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDE4IDE4IiB3aWR0aD0iNTQiIGhlaWdodD0iNTQiPjxuczA6ZGVmcz48bnMwOmxpbmVhckdyYWRpZW50IGlkPSJiMTk4ZjlhZC0yMjRlLTRmMzctOTliYi1mMWM1YTIwZDM5MTYiIHgxPSI5IiB5MT0iMC4zNiIgeDI9IjkiIHkyPSIxOC4zMSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxuczA6c3RvcCBvZmZzZXQ9IjAuMTgiIHN0b3AtY29sb3I9IiM1ZWEwZWYiIC8+PG5zMDpzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAwNzhkNCIgLz48L25zMDpsaW5lYXJHcmFkaWVudD48L25zMDpkZWZzPjxuczA6cGF0aCBkPSJNMTgsMTEuMzJhNC4xMiw0LjEyLDAsMCwwLTMuNTEtNCw1LjE1LDUuMTUsMCwwLDAtNS4yNS01LDUuMjUsNS4yNSwwLDAsMC01LDMuNDlBNC44Niw0Ljg2LDAsMCwwLDAsMTAuNTlhNSw1LDAsMCwwLDUuMDcsNC44MmwuNDQsMGg4LjIxYS43OC43OCwwLDAsMCwuMjIsMEE0LjEzLDQuMTMsMCwwLDAsMTgsMTEuMzJaIiBmaWxsPSJ1cmwoI2IxOThmOWFkLTIyNGUtNGYzNy05OWJiLWYxYzVhMjBkMzkxNikiIC8+PG5zMDpwYXRoIGQ9Ik0xMi4zMyw2LjU5YTMuMDcsMy4wNywwLDAsMC01LjYxLjg1LDMuMTYsMy4xNiwwLDAsMCwuMzMsMi4yN0w0LjcxLDEyLjA4YS43OS43OSwwLDAsMCwwLDEuMTIuNzguNzgsMCwwLDAsLjU2LjIzLjc2Ljc2LDAsMCwwLC41Ni0uMjNsMi4zMy0yLjM2YTMuMTQsMy4xNCwwLDAsMCwuODEuMzMsMy4wOCwzLjA4LDAsMCwwLDMuMzYtNC41OFptLS41NCwyLjFBMi4xNiwyLjE2LDAsMCwxLDkuNywxMC4zNGExLjc5LDEuNzksMCwwLDEtLjUxLS4wNywxLjg3LDEuODcsMCwwLDEtLjctLjMyLDIuMTMsMi4xMywwLDAsMS0uNTYtLjU2LDIuMTcsMi4xNywwLDAsMS0uMzEtMS43M0EyLjE0LDIuMTQsMCwwLDEsOS43LDZhMi4zMSwyLjMxLDAsMCwxLC41Mi4wNiwyLjE4LDIuMTgsMCwwLDEsMS4zMiwxQTIuMTMsMi4xMywwLDAsMSwxMS43OSw4LjY5WiIgZmlsbD0iI2YyZjJmMiIgLz48bnMwOmVsbGlwc2UgY3g9IjkuNjkiIGN5PSI4LjE4IiByeD0iMi4xNSIgcnk9IjIuMTYiIGZpbGw9IiM4M2I5ZjkiIC8+CiAgICA8L25zMDpzdmc+" x="776.0" y="248" width="48" height="48" preserveAspectRatio="xMidYMid meet"/>
-<text x="800.0" y="332" font-size="23" font-weight="700" text-anchor="middle">Knowledge base</text>
-<text x="800.0" y="363" font-size="18" font-weight="400" text-anchor="middle">Registered Work IQ source</text>
-<rect x="1230" y="150" width="330" height="350" fill="#f3f8fc" stroke="#9bb2c4" stroke-width="1.5"/>
-<rect x="1230" y="150" width="330" height="46" fill="#e1edf4" stroke="#9bb2c4" stroke-width="1.5"/>
-<text x="1248" y="181" font-size="22" font-weight="700" text-anchor="start">Microsoft 365</text>
-<rect x="1250" y="230" width="290" height="230" fill="white" stroke="#9bb2c4" stroke-width="1.5"/>
-<text x="1395.0" y="266" font-size="24" font-weight="700" text-anchor="middle">Work IQ</text>
-<text x="1395.0" y="297" font-size="18" font-weight="400" text-anchor="middle">Signed-in user&#x27;s permissions</text>
-<text x="1395.0" y="324" font-size="18" font-weight="400" text-anchor="middle">No corpus indexing</text>
-<polyline points="350,340 620,340" fill="none" stroke="#32698e" stroke-width="2"/>
-<polygon points="620.00,340.00 609.00,335.00 609.00,345.00" fill="#32698e"/>
-<text x="485" y="322" font-size="18" font-weight="400" text-anchor="middle">Knowledge-base tool</text>
-<polyline points="980,340 1250,340" fill="none" stroke="#32698e" stroke-width="2"/>
-<polygon points="1250.00,340.00 1239.00,335.00 1239.00,345.00" fill="#32698e"/>
-<text x="1115" y="322" font-size="18" font-weight="400" text-anchor="middle">Retrieve context</text>
-<rect x="40" y="650" width="420" height="190" fill="white" stroke="#9bb2c4" stroke-width="1.5"/>
-<image href="data:image/svg+xml;base64,PG5zMDpzdmcgeG1sbnM6bnMwPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDE4IDE4IiB3aWR0aD0iNTQiIGhlaWdodD0iNTQiPjxuczA6c3ZnIGlkPSJlMjQ2NzFmNi1mNTAxLTQ5NTItYTJkYi04YjBiMWQzMjljMTciIHdpZHRoPSIxOCIgaGVpZ2h0PSIxOCIgdmlld0JveD0iMCAwIDE4IDE4Ij48bnMwOmRlZnM+PG5zMDpsaW5lYXJHcmFkaWVudCBpZD0iYmU5MjkwMWItZWMzMy00YzY1LWFkZjEtOWIwZWVkMDZkNjc3IiB4MT0iOSIgeTE9IjYuODgiIHgyPSI5IiB5Mj0iMjAuNDUiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48bnMwOnN0b3Agb2Zmc2V0PSIwLjIyIiBzdG9wLWNvbG9yPSIjMzJkNGY1IiAvPjxuczA6c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxOThhYjMiIC8+PC9uczA6bGluZWFyR3JhZGllbnQ+PG5zMDpsaW5lYXJHcmFkaWVudCBpZD0iYjQ2ZmMyNDYtMjVkOC00Mzk4LTg3NzktMTA0MmU4Y2FjYWU3IiB4MT0iOC42MSIgeTE9Ii0wLjQiIHgyPSI5LjYiIHkyPSIxMS45MiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxuczA6c3RvcCBvZmZzZXQ9IjAuMjIiIHN0b3AtY29sb3I9IiMzMmQ0ZjUiIC8+PG5zMDpzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzE5OGFiMyIgLz48L25zMDpsaW5lYXJHcmFkaWVudD48L25zMDpkZWZzPjxuczA6dGl0bGU+SWNvbi1pZGVudGl0eS0yMzA8L25zMDp0aXRsZT48bnMwOnBhdGggZD0iTTE1LjcyLDE4YTEuNDUsMS40NSwwLDAsMCwxLjQ1LTEuNDUuNDcuNDcsMCwwLDAsMC0uMTdDMTYuNTksMTEuODEsMTQsOC4wOSw5LDguMDlTMS4zNCwxMS4yNC44MywxNi4zOUExLjQ2LDEuNDYsMCwwLDAsMi4xNCwxOEgxNS43MloiIGZpbGw9InVybCgjYmU5MjkwMWItZWMzMy00YzY1LWFkZjEtOWIwZWVkMDZkNjc3KSIgLz48bnMwOnBhdGggZD0iTTksOS4xN2E0LjU5LDQuNTksMCwwLDEtMi40OC0uNzNMOSwxNC44NmwyLjQ0LTYuMzhBNC41Myw0LjUzLDAsMCwxLDksOS4xN1oiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuOCIgLz48bnMwOmNpcmNsZSBjeD0iOS4wMSIgY3k9IjQuNTgiIHI9IjQuNTgiIGZpbGw9InVybCgjYjQ2ZmMyNDYtMjVkOC00Mzk4LTg3NzktMTA0MmU4Y2FjYWU3KSIgLz48L25zMDpzdmc+CiAgICA8L25zMDpzdmc+" x="226.0" y="668" width="48" height="48" preserveAspectRatio="xMidYMid meet"/>
-<text x="250.0" y="752" font-size="22" font-weight="700" text-anchor="middle">Application team</text>
-<text x="250.0" y="783" font-size="18" font-weight="400" text-anchor="middle">Connect agent to knowledge-base tool</text>
-<rect x="590" y="650" width="420" height="190" fill="white" stroke="#9bb2c4" stroke-width="1.5"/>
-<image href="data:image/svg+xml;base64,PG5zMDpzdmcgeG1sbnM6bnMwPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDE4IDE4IiB3aWR0aD0iNTQiIGhlaWdodD0iNTQiPjxuczA6c3ZnIGlkPSJlMjQ2NzFmNi1mNTAxLTQ5NTItYTJkYi04YjBiMWQzMjljMTciIHdpZHRoPSIxOCIgaGVpZ2h0PSIxOCIgdmlld0JveD0iMCAwIDE4IDE4Ij48bnMwOmRlZnM+PG5zMDpsaW5lYXJHcmFkaWVudCBpZD0iYmU5MjkwMWItZWMzMy00YzY1LWFkZjEtOWIwZWVkMDZkNjc3IiB4MT0iOSIgeTE9IjYuODgiIHgyPSI5IiB5Mj0iMjAuNDUiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48bnMwOnN0b3Agb2Zmc2V0PSIwLjIyIiBzdG9wLWNvbG9yPSIjMzJkNGY1IiAvPjxuczA6c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxOThhYjMiIC8+PC9uczA6bGluZWFyR3JhZGllbnQ+PG5zMDpsaW5lYXJHcmFkaWVudCBpZD0iYjQ2ZmMyNDYtMjVkOC00Mzk4LTg3NzktMTA0MmU4Y2FjYWU3IiB4MT0iOC42MSIgeTE9Ii0wLjQiIHgyPSI5LjYiIHkyPSIxMS45MiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxuczA6c3RvcCBvZmZzZXQ9IjAuMjIiIHN0b3AtY29sb3I9IiMzMmQ0ZjUiIC8+PG5zMDpzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzE5OGFiMyIgLz48L25zMDpsaW5lYXJHcmFkaWVudD48L25zMDpkZWZzPjxuczA6dGl0bGU+SWNvbi1pZGVudGl0eS0yMzA8L25zMDp0aXRsZT48bnMwOnBhdGggZD0iTTE1LjcyLDE4YTEuNDUsMS40NSwwLDAsMCwxLjQ1LTEuNDUuNDcuNDcsMCwwLDAsMC0uMTdDMTYuNTksMTEuODEsMTQsOC4wOSw5LDguMDlTMS4zNCwxMS4yNC44MywxNi4zOUExLjQ2LDEuNDYsMCwwLDAsMi4xNCwxOEgxNS43MloiIGZpbGw9InVybCgjYmU5MjkwMWItZWMzMy00YzY1LWFkZjEtOWIwZWVkMDZkNjc3KSIgLz48bnMwOnBhdGggZD0iTTksOS4xN2E0LjU5LDQuNTksMCwwLDEtMi40OC0uNzNMOSwxNC44NmwyLjQ0LTYuMzhBNC41Myw0LjUzLDAsMCwxLDksOS4xN1oiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuOCIgLz48bnMwOmNpcmNsZSBjeD0iOS4wMSIgY3k9IjQuNTgiIHI9IjQuNTgiIGZpbGw9InVybCgjYjQ2ZmMyNDYtMjVkOC00Mzk4LTg3NzktMTA0MmU4Y2FjYWU3KSIgLz48L25zMDpzdmc+CiAgICA8L25zMDpzdmc+" x="776.0" y="668" width="48" height="48" preserveAspectRatio="xMidYMid meet"/>
-<text x="800.0" y="752" font-size="22" font-weight="700" text-anchor="middle">Search administrator</text>
-<text x="800.0" y="783" font-size="18" font-weight="400" text-anchor="middle">Register Work IQ source</text>
-<text x="800.0" y="810" font-size="18" font-weight="400" text-anchor="middle">Bind source to knowledge base</text>
-<rect x="1140" y="650" width="420" height="190" fill="white" stroke="#9bb2c4" stroke-width="1.5"/>
-<image href="data:image/svg+xml;base64,PG5zMDpzdmcgeG1sbnM6bnMwPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDE4IDE4IiB3aWR0aD0iNTQiIGhlaWdodD0iNTQiPjxuczA6c3ZnIGlkPSJlMjQ2NzFmNi1mNTAxLTQ5NTItYTJkYi04YjBiMWQzMjljMTciIHdpZHRoPSIxOCIgaGVpZ2h0PSIxOCIgdmlld0JveD0iMCAwIDE4IDE4Ij48bnMwOmRlZnM+PG5zMDpsaW5lYXJHcmFkaWVudCBpZD0iYmU5MjkwMWItZWMzMy00YzY1LWFkZjEtOWIwZWVkMDZkNjc3IiB4MT0iOSIgeTE9IjYuODgiIHgyPSI5IiB5Mj0iMjAuNDUiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48bnMwOnN0b3Agb2Zmc2V0PSIwLjIyIiBzdG9wLWNvbG9yPSIjMzJkNGY1IiAvPjxuczA6c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxOThhYjMiIC8+PC9uczA6bGluZWFyR3JhZGllbnQ+PG5zMDpsaW5lYXJHcmFkaWVudCBpZD0iYjQ2ZmMyNDYtMjVkOC00Mzk4LTg3NzktMTA0MmU4Y2FjYWU3IiB4MT0iOC42MSIgeTE9Ii0wLjQiIHgyPSI5LjYiIHkyPSIxMS45MiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxuczA6c3RvcCBvZmZzZXQ9IjAuMjIiIHN0b3AtY29sb3I9IiMzMmQ0ZjUiIC8+PG5zMDpzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzE5OGFiMyIgLz48L25zMDpsaW5lYXJHcmFkaWVudD48L25zMDpkZWZzPjxuczA6dGl0bGU+SWNvbi1pZGVudGl0eS0yMzA8L25zMDp0aXRsZT48bnMwOnBhdGggZD0iTTE1LjcyLDE4YTEuNDUsMS40NSwwLDAsMCwxLjQ1LTEuNDUuNDcuNDcsMCwwLDAsMC0uMTdDMTYuNTksMTEuODEsMTQsOC4wOSw5LDguMDlTMS4zNCwxMS4yNC44MywxNi4zOUExLjQ2LDEuNDYsMCwwLDAsMi4xNCwxOEgxNS43MloiIGZpbGw9InVybCgjYmU5MjkwMWItZWMzMy00YzY1LWFkZjEtOWIwZWVkMDZkNjc3KSIgLz48bnMwOnBhdGggZD0iTTksOS4xN2E0LjU5LDQuNTksMCwwLDEtMi40OC0uNzNMOSwxNC44NmwyLjQ0LTYuMzhBNC41Myw0LjUzLDAsMCwxLDksOS4xN1oiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuOCIgLz48bnMwOmNpcmNsZSBjeD0iOS4wMSIgY3k9IjQuNTgiIHI9IjQuNTgiIGZpbGw9InVybCgjYjQ2ZmMyNDYtMjVkOC00Mzk4LTg3NzktMTA0MmU4Y2FjYWU3KSIgLz48L25zMDpzdmc+CiAgICA8L25zMDpzdmc+" x="1326.0" y="668" width="48" height="48" preserveAspectRatio="xMidYMid meet"/>
-<text x="1350.0" y="752" font-size="22" font-weight="700" text-anchor="middle">Tenant administrator</text>
-<text x="1350.0" y="783" font-size="18" font-weight="400" text-anchor="middle">Billing + user assignment</text>
-<text x="1350.0" y="810" font-size="18" font-weight="400" text-anchor="middle">Consent + federation</text>
-<polyline points="250,650 250,550 485,550 485,340" fill="none" stroke="#766398" stroke-width="2" stroke-dasharray="7 5"/>
-<polygon points="485.00,340.00 480.00,351.00 490.00,351.00" fill="#766398"/>
-<polyline points="800,650 800,460" fill="none" stroke="#766398" stroke-width="2" stroke-dasharray="7 5"/>
-<polygon points="800.00,460.00 795.00,471.00 805.00,471.00" fill="#766398"/>
-<polyline points="1350,650 1350,460" fill="none" stroke="#766398" stroke-width="2" stroke-dasharray="7 5"/>
-<polygon points="1350.00,460.00 1345.00,471.00 1355.00,471.00" fill="#766398"/>
-<text x="40" y="890" font-size="19" font-weight="700" text-anchor="start">Preview can invoke actions, not only retrieve information</text>
-<polyline points="40,934 100,934" fill="none" stroke="#32698e" stroke-width="2"/>
-<polygon points="100.00,934.00 89.00,929.00 89.00,939.00" fill="#32698e"/>
-<text x="115" y="940" font-size="17" font-weight="400" text-anchor="start">Tool / source request</text>
-<polyline points="600,934 660,934" fill="none" stroke="#766398" stroke-width="2" stroke-dasharray="7 5"/>
-<polygon points="660.00,934.00 649.00,929.00 649.00,939.00" fill="#766398"/>
-<text x="675" y="940" font-size="17" font-weight="400" text-anchor="start">Setup / configuration</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1050" viewBox="0 0 1600 1050" role="img" aria-labelledby="title description">
+<title id="title">Work IQ: two supported integration paths</title>
+<desc id="description">Two separate ways to use Work IQ. The upper path grounds an agent through a Foundry IQ knowledge base and a registered workIQ knowledge source in Azure AI Search. The lower path calls Work IQ as a standard MCP tool through a Foundry project connection. Both paths access Microsoft 365 as the signed-in user and require tenant billing, consent and compatible application setup. A Work IQ MCP project connection does not register a knowledge source, and source registration does not attach MCP tools to the application.</desc>
+<defs>
+  <style>
+    text { font-family: "Segoe UI", Arial, sans-serif; fill: #1e3646; }
+    .box { fill: white; stroke: #9bb2c4; stroke-width: 1.5; }
+    .panel { fill: #f3f8fc; stroke: #9bb2c4; stroke-width: 1.5; }
+    .header { fill: #e1edf4; stroke: #9bb2c4; stroke-width: 1.5; }
+    .request { fill: none; stroke: #32698e; stroke-width: 2; }
+    .setup { fill: none; stroke: #766398; stroke-width: 2; stroke-dasharray: 7 5; }
+  </style>
+  <linearGradient id="workiq-gradient" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#5ea0ef"/>
+    <stop offset="1" stop-color="#2c08ac"/>
+  </linearGradient>
+</defs>
+<rect width="1600" height="1050" fill="white"/>
+
+<text x="40" y="61" font-size="30" font-weight="700">Work IQ: two integration paths</text>
+<text x="40" y="108" font-size="19">Choose one path before configuring identity or an agent. The paths are not interchangeable.</text>
+
+<rect x="40" y="150" width="1520" height="360" rx="0" class="panel"/>
+<rect x="40" y="150" width="1520" height="46" rx="0" class="header"/>
+<text x="58" y="181" font-size="22" font-weight="700">Option 1 — Foundry IQ knowledge source</text>
+
+<rect x="80" y="240" width="300" height="190" class="box"/>
+<circle cx="230" cy="292" r="22" fill="#f3f8fc" stroke="#4f42fd" stroke-width="5"/>
+<path d="M220 292l8 8 16-18" fill="none" stroke="#2c08ac" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="230" y="350" font-size="23" font-weight="700" text-anchor="middle">Agent / workflow</text>
+<text x="230" y="383" font-size="18" text-anchor="middle">Knowledge-base tool</text>
+
+<rect x="560" y="220" width="400" height="230" class="box"/>
+<rect x="560" y="220" width="400" height="44" class="header"/>
+<text x="578" y="250" font-size="21" font-weight="700">Azure AI Search</text>
+<circle cx="760" cy="306" r="23" fill="#0078d4"/>
+<path d="M741 316c0-25 9-39 28-39 14 0 23 10 23 24 0 13-9 23-22 23-8 0-13-3-17-8" fill="none" stroke="white" stroke-width="5" stroke-linecap="round"/>
+<path d="M785 319l20 19" stroke="white" stroke-width="7" stroke-linecap="round"/>
+<text x="760" y="378" font-size="23" font-weight="700" text-anchor="middle">Knowledge base</text>
+<text x="760" y="409" font-size="18" text-anchor="middle">Registered workIQ source</text>
+
+<rect x="1210" y="240" width="300" height="190" class="box"/>
+<circle cx="1360" cy="292" r="24" fill="url(#workiq-gradient)"/>
+<path d="M1347 280l13 13 14-14M1347 304l13-12 14 13" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1360" y="350" font-size="23" font-weight="700" text-anchor="middle">Work IQ</text>
+<text x="1360" y="383" font-size="18" text-anchor="middle">Microsoft 365 context</text>
+
+<polyline class="request" points="380,335 560,335"/>
+<polygon points="560,335 549,330 549,340" fill="#32698e"/>
+<text x="470" y="317" font-size="18" text-anchor="middle">Knowledge-base call</text>
+<polyline class="request" points="960,335 1210,335"/>
+<polygon points="1210,335 1199,330 1199,340" fill="#32698e"/>
+<text x="1085" y="317" font-size="18" text-anchor="middle">Retrieve context</text>
+<text x="80" y="480" font-size="18" font-weight="700">The platform registers the source. Application wiring must still carry the user's Work IQ assertion.</text>
+
+<rect x="40" y="555" width="1520" height="360" rx="0" class="panel"/>
+<rect x="40" y="555" width="1520" height="46" rx="0" class="header"/>
+<text x="58" y="586" font-size="22" font-weight="700">Option 2 — Work IQ MCP tool</text>
+
+<rect x="80" y="645" width="300" height="190" class="box"/>
+<circle cx="230" cy="697" r="22" fill="#f3f8fc" stroke="#4f42fd" stroke-width="5"/>
+<path d="M220 697l8 8 16-18" fill="none" stroke="#2c08ac" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="230" y="755" font-size="23" font-weight="700" text-anchor="middle">Foundry agent</text>
+<text x="230" y="788" font-size="18" text-anchor="middle">Prompt Agent / toolbox</text>
+
+<rect x="560" y="625" width="400" height="230" class="box"/>
+<rect x="560" y="625" width="400" height="44" class="header"/>
+<text x="578" y="655" font-size="21" font-weight="700">Microsoft Foundry project</text>
+<circle cx="760" cy="711" r="23" fill="#f3f8fc" stroke="#4f42fd" stroke-width="4"/>
+<path d="M748 711h24M760 699v24" stroke="#2c08ac" stroke-width="4" stroke-linecap="round"/>
+<text x="760" y="783" font-size="23" font-weight="700" text-anchor="middle">Work IQ MCP connection</text>
+<text x="760" y="814" font-size="18" text-anchor="middle">Delegated OAuth connection</text>
+
+<rect x="1210" y="645" width="300" height="190" class="box"/>
+<circle cx="1360" cy="697" r="24" fill="url(#workiq-gradient)"/>
+<path d="M1347 685l13 13 14-14M1347 709l13-12 14 13" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1360" y="755" font-size="23" font-weight="700" text-anchor="middle">Work IQ MCP</text>
+<text x="1360" y="788" font-size="18" text-anchor="middle">Callable tools</text>
+
+<polyline class="request" points="380,740 560,740"/>
+<polygon points="560,740 549,735 549,745" fill="#32698e"/>
+<text x="470" y="722" font-size="18" text-anchor="middle">MCP tool call</text>
+<polyline class="request" points="960,740 1210,740"/>
+<polygon points="1210,740 1199,735 1199,745" fill="#32698e"/>
+<text x="1085" y="722" font-size="18" text-anchor="middle">Delegated OAuth</text>
+<text x="80" y="885" font-size="18" font-weight="700">This path requires a reviewed connection and explicit tool registration in the reference application.</text>
+
+<rect x="40" y="950" width="620" height="62" class="box"/>
+<text x="65" y="976" font-size="18" font-weight="700">Shared tenant requirements</text>
+<text x="65" y="1000" font-size="16">Usage-based billing • user assignment • admin consent • user permissions</text>
+<polyline class="setup" points="660,981 690,981 690,855"/>
+<polygon points="690,855 685,866 695,866" fill="#766398"/>
+<polyline class="setup" points="690,625 690,450"/>
+<polygon points="690,450 685,461 695,461" fill="#766398"/>
+<text x="710" y="990" font-size="16" font-weight="700">Both paths require tenant-level setup</text>
+
+<polyline class="request" points="1100,981 1160,981"/>
+<polygon points="1160,981 1149,976 1149,986" fill="#32698e"/>
+<text x="1175" y="987" font-size="16">Tool / source request</text>
+<polyline class="setup" points="1100,1020 1160,1020"/>
+<polygon points="1160,1020 1149,1015 1149,1025" fill="#766398"/>
+<text x="1175" y="1026" font-size="16">Setup / configuration</text>
 </svg>
