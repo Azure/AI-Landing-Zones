@@ -6280,8 +6280,8 @@
 <p>Merging a feature does not ship it: the issue stays in <strong>In Review</strong> until it is closed. Publish the release as a pre-release first. The workflow promotes it to <strong>Latest</strong> only after Azure validation passes for both Bicep and Terraform. <a href="#board-sync">Board sync</a> checks delivery before closing the issue.</p>
 <p>Gray marks human work, including review. Purple marks agentic engineering, where you work with Copilot on specs, implementation or releases.</p>
 </div>
-<p><a aria-label="Open full-size engineering workflow diagram" class="runbook-diagram__image" href="../../media/runbooks/engineering-workflow.svg?v=board-review-lifecycle"><img alt="Twelve-step engineering workflow showing responsible roles, human work, agentic engineering steps and automations, compact decision diamonds and color-coded states." src="../../media/runbooks/engineering-workflow.svg?v=board-review-lifecycle" /></a></p>
-<p><a class="runbook-diagram__open" href="../../media/runbooks/engineering-workflow.svg?v=board-review-lifecycle">Open full-size diagram</a></p>
+<p><a aria-label="Open full-size engineering workflow diagram" class="runbook-diagram__image" href="../../media/runbooks/engineering-workflow.svg?v=automatic-pre-release"><img alt="Twelve-step engineering workflow showing responsible roles, human work, agentic engineering steps and automations, compact decision diamonds and color-coded states." src="../../media/runbooks/engineering-workflow.svg?v=automatic-pre-release" /></a></p>
+<p><a class="runbook-diagram__open" href="../../media/runbooks/engineering-workflow.svg?v=automatic-pre-release">Open full-size diagram</a></p>
 </div>
 <p>This flow covers accepted work that needs a release. Duplicate and not-planned issues end during triage. <a href="#work-without-a-release">Work without a release</a> and <a href="#hotfixes">hotfixes</a> follow separate completion rules. Milestones organize planned work but do not gate releases, so maintainers can release a ready subset. <a href="#concepts-behind-the-steps">Concepts behind the steps</a> explains the board, hotfixes and Copilot automations behind these steps.</p>
 <h2 id="steps">Steps</h2>
@@ -6367,22 +6367,22 @@
 <p>The issue remains in <strong>In Review</strong> after the PR merges or closes. Publication remains <code>Unpublished</code> until the changes appear in a qualifying pre-release. Do not move release work to <strong>Done</strong> just because its PR merged.</p>
 <h3 id="8-prepare-the-release-pr">8. Prepare the release PR</h3>
 <p><strong>Who:</strong> Maintainer and Copilot.</p>
-<p>Choose the changes that are ready to ship. You do not have to include every issue in a Milestone. Create <code>release/x.y.z</code> from <code>develop</code>, then update the version, <code>CHANGELOG.md</code> and release notes. Release changed components first and update the umbrella <code>manifest.json</code> with their compatible published versions.</p>
-<p>Build the <code>## Issues included</code> list from merged implementation PRs, not from the Milestone alone, and add a <code>## Component versions</code> table from the manifest. These lists describe the release. They do not authorize issue closure.</p>
-<p>Review and merge any preparation PR into the release branch, then open the release PR to <code>main</code>. Add <code>Refs #N</code> for every included issue, but do not use closing keywords or link these issues in the PR's Development section.</p>
+<p>Choose the changes that are ready to ship. You do not have to include every issue in a Milestone. Release changed components first and update the umbrella <code>manifest.json</code> with their compatible published versions.</p>
+<p>Run <code>Prepare release</code> from <code>main</code> in GitHub Actions with the version <code>x.y.z</code>. The workflow checks the release metadata and prepares <code>release/x.y.z</code> from <code>develop</code>. Review the branch and the proposed issue references, then run the command in the workflow summary to open the PR to <code>main</code>.</p>
+<p>Build the release scope from merged implementation PRs, not from the Milestone alone. Keep verified <code>Refs #N</code> lines for included issues; do not use closing keywords or link these issues in the PR's Development section. If preparation reports a conflict or incomplete evidence, investigate before retrying.</p>
 <h3 id="9-review-and-merge-the-release-pr">9. Review and merge the release PR</h3>
 <p><strong>Who:</strong> Maintainer. <strong>Approval required.</strong></p>
 <p>Review the selected commits, component versions, changelog, release notes and required CI. After approval, merge the PR to <code>main</code>. The issues remain open and Publication stays <code>Unpublished</code>.</p>
 <h3 id="10-cut-the-release">10. Cut the release</h3>
-<p><strong>Who:</strong> Maintainer, or an agent with explicit publication approval.</p>
-<p>Publish the exact release commit as a <strong>pre-release</strong>, with the tag as the title:</p>
-<div class="highlight"><pre><span></span><code>gh release create vX.Y.Z --prerelease --title vX.Y.Z --target &lt;release commit&gt; --notes-file notes.md
-</code></pre></div>
+<p><strong>Who:</strong> <code>publish-release.yml</code>.</p>
+<p>After a maintainer merges a qualified release PR, the merged commit's Quality gate runs. When it passes, the publication workflow verifies the release metadata and creates the tag and <strong>pre-release</strong>, using the tag as its title. The PR merge authorizes this automatic pre-release.</p>
+<p>Review the published notes and component versions. If publication fails, inspect the workflow run and existing tag and release before any separately approved recovery.</p>
 <p>Do not publish an umbrella release directly as Latest. On the next sync, Publication changes to <code>Pre-release</code> for issues whose implementation PRs are all included. Those issues stay open in <strong>In Review</strong> until completion.</p>
 <h3 id="11-validate-in-azure">11. Validate in Azure</h3>
 <p><strong>Who:</strong> <code>release-validation.yml</code>.</p>
 <p>Run the workflow with <code>release_tag=vX.Y.Z</code>, <code>providers=both</code> and <code>promote=true</code>. Its daily 09:00 UTC schedule can also select the highest pre-release newer than Latest. If there is no newer pre-release, the scheduled run revalidates Latest without promoting anything.</p>
-<p>The workflow deploys and tests both Bicep and Terraform, attaches the evidence and promotes the release to <strong>Latest</strong> only if both pass. If validation fails, use the report to identify the provider and command that failed.</p>
+<p>The workflow deploys and tests both Bicep and Terraform, attaches the evidence and promotes the release to <strong>Latest</strong> only if both pass. It also synchronizes the <code>latest</code> deployment branch after promotion and after a successful scheduled revalidation of both providers. If validation fails, use the report to identify the provider and command that failed.</p>
+<p>An eligible capacity failure can trigger another region within the same workflow run. If a pre-release fails for an unclear reason, the workflow reports the failure without automatically starting another run. A maintainer can choose to compare Latest manually; that comparison deploys resources in Azure and cannot promote a release. If it also fails, the cause remains inconclusive.</p>
 <table>
 <thead>
 <tr>

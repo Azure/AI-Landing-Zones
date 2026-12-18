@@ -5776,7 +5776,7 @@
 Azure, end to end, with both Bicep and Terraform. Only a release that passes
 that run becomes <strong>Latest</strong> on
 <a href="https://github.com/Azure/agent-landing-zone/releases/latest">GitHub Releases</a>.
-The <code>latest</code> branch always points to the release marked <strong>Latest</strong>.
+The <code>latest</code> branch points to the release marked <strong>Latest</strong>.
 The deployment guides use this branch to initialize new projects.</p>
 <div class="runbook-diagram">
 <div class="runbook-diagram__summary">
@@ -5809,11 +5809,12 @@ tests for the deployment and lifecycle hooks.</p>
 <p>Next, the release validation workflow deploys it live, first with Bicep and
 then with Terraform. The two runs go one after the other because both connect
 to the same shared hub network.</p>
-<p>Validation starts in <code>westus3</code> by default. If complete evidence shows the
-Azure error <code>ManagedEnvironmentCapacityHeavyUsageError</code>, the workflow retries
-both providers together in <code>swedencentral</code>. If that region reports the same
-capacity error, it tries <code>eastus</code>. Both providers must pass in the same region.
-Other failures do not trigger regional fallback.
+<p>Validation starts in <code>westus3</code> by default. If complete evidence confirms
+<code>ManagedEnvironmentCapacityHeavyUsageError</code> or <code>ResourcesForSkuUnavailable</code>
+for at least one provider, the workflow retries both providers together in
+<code>swedencentral</code>, even if the other provider recorded a different failure.
+If capacity remains unavailable, it tries <code>eastus</code>. Both providers must pass
+in the same region. Other failures alone do not trigger regional fallback.
 Maintainers can change the order with the <code>RELEASE_VALIDATION_REGION_ORDER</code>
 repository variable, which must list all three regions exactly once.
 Single-provider runs, baseline comparisons, and runs with a manually selected
@@ -5825,7 +5826,10 @@ goes through the same process.</p>
 <p>Validation does not stop at promotion. Every day at 09:00 UTC, the workflow
 validates the newest pre-release if it is newer than Latest; otherwise, it
 revalidates Latest. This helps catch problems introduced by changes on the
-Azure side. If a daily run fails, the workflow opens an issue.</p>
+Azure side. The workflow investigates failures and opens an issue for a
+confirmed regression.
+An unclear failure stays in the run summary for investigation; it does not
+automatically start a comparison run against Latest.</p>
 <h2 id="the-scenario-we-validate">The scenario we validate</h2>
 <p>Every release is validated with the same settings, so results can be compared
 from one release to the next.</p>
