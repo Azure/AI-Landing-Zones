@@ -231,7 +231,7 @@ An unavailable required store is a readiness failure, not an offline mode.
 | Set up login, consent and document access | [Sign-in & access](application-auth.md) |
 | Configure saved history and understand private-input limits | [Conversations & files](conversations.md) |
 | Enable owner-scoped feedback | [User feedback](user-feedback.md) |
-| Connect a knowledge source | [Foundry IQ](foundry-iq.md), [SharePoint](sharepoint.md) |
+| Connect a knowledge source | [Foundry IQ](foundry-iq.md), [Work IQ](work-iq.md), [SharePoint](sharepoint.md) |
 | Schedule custom ingestion | [Jobs & schedules](ingestion-jobs.md) |
 | Configure trace export and inspect agent execution | [Native tracing](application-monitoring.md#native-tracing) |
 | Configure administration and audit | [Administration](operations.md), [Monitoring & audit](application-monitoring.md) |
