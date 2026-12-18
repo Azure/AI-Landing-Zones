@@ -219,15 +219,19 @@ The [Work IQ MCP product](https://learn.microsoft.com/microsoft-365/copilot/exte
 exposes callable tools, not this `workIQ` knowledge source. The
 [Foundry connection quickstart](https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/quickstart/foundry)
 uses the Work IQ MCP endpoint in a Foundry project connection, delegated OAuth,
-the `WorkIQAgent.Ask` permission and an OAuth redirect URI. The connection is
-then added to a portal-managed Foundry agent or toolbox. Review the live
+the `WorkIQAgent.Ask` permission and an OAuth redirect URI.
+
+The connection is then added to a portal-managed Foundry agent or toolbox.
+Review the live
 connection schema, available tools and approval behavior in the official guide;
 do not copy those portal choices into application settings.
 
 That connection is not created by Agent App MCP Server and does not
 automatically attach its tools to this reference application's code-defined
 Agent or Workflow. A portal-managed Prompt Agent does not replace the
-application's registered tool list. To adopt Work IQ MCP here, follow
+application's registered tool list.
+
+To adopt Work IQ MCP here, follow
 [How to add another Foundry tool](agent-tools.md#how-to-add-another-foundry-tool):
 verify the selected host and SDK, provision the project connection and
 authorization, then change and publish the orchestrator's tool composition.
