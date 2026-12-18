@@ -86,19 +86,19 @@ Assign the issue to a person or Copilot, using `develop` as Copilot's base branc
 
 **Who:** Assignee or Copilot. **Publication:** Unpublished until release.
 
-Create `feature/<name>` from `develop`; implement approved scope, test and document it.
+Create `feature/<name>` from `develop`. Implement scope, add tests and update the documentation.
 
-Open one PR per repo to `develop` with `Refs #<issue>`, any spec link and acceptance evidence. Keep Bicep/Terraform aligned.
+Open one PR per repository to `develop`. Include `Refs #<issue>`, spec link and acceptance evidence.
 
-Replace placeholders, then run in the affected repo; this only opens a PR.
+To open a PR manually, replace the placeholders and run this command. It only opens the PR.
 
 ```powershell
 gh pr create --repo "<owner>/<repo>" --base develop --head "feature/<name>" --title "<title>" --body "Refs #<issue>"
 ```
 
-For bugs, record reproduction, actual vs. expected behavior and logs; fix the cause, add a regression test, and note the fix, test results and uncertainty in the PR.
+For bugs, document reproduction, expected and actual behavior and logs. Fix the cause, add a regression test and summarize the result.
 
-Implementation PRs (drafts included) move issues to **In Review**; mark ready ones **Ready for review**. Approve workflow if asked; Board sync reconciles delays.
+Opening an implementation PR moves the issue to **In Review**, even as a draft. Mark a ready PR **Ready for review** and approve workflow if GitHub asks. Board sync reconciles any delayed status.
 
 ### 7. Review and merge the feature PR {: #7-review-and-merge-the-feature-pr data-toc-label="7. Review the feature PR" }
 
