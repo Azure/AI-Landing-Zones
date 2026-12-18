@@ -4,7 +4,7 @@ Before we recommend a release for new deployments, we deploy it for real in
 Azure, end to end, with both Bicep and Terraform. Only a release that passes
 that run becomes **Latest** on
 [GitHub Releases](https://github.com/Azure/agent-landing-zone/releases/latest).
-The `latest` branch always points to the release marked **Latest**.
+The `latest` branch points to the release marked **Latest**.
 The deployment guides use this branch to initialize new projects.
 
 <div class="runbook-diagram" markdown="1">
@@ -52,11 +52,12 @@ Next, the release validation workflow deploys it live, first with Bicep and
 then with Terraform. The two runs go one after the other because both connect
 to the same shared hub network.
 
-Validation starts in `westus3` by default. If complete evidence shows the
-Azure error `ManagedEnvironmentCapacityHeavyUsageError`, the workflow retries
-both providers together in `swedencentral`. If that region reports the same
-capacity error, it tries `eastus`. Both providers must pass in the same region.
-Other failures do not trigger regional fallback.
+Validation starts in `westus3` by default. If complete evidence confirms
+`ManagedEnvironmentCapacityHeavyUsageError` or `ResourcesForSkuUnavailable`
+for at least one provider, the workflow retries both providers together in
+`swedencentral`, even if the other provider recorded a different failure.
+If capacity remains unavailable, it tries `eastus`. Both providers must pass
+in the same region. Other failures alone do not trigger regional fallback.
 Maintainers can change the order with the `RELEASE_VALIDATION_REGION_ORDER`
 repository variable, which must list all three regions exactly once.
 Single-provider runs, baseline comparisons, and runs with a manually selected
@@ -70,7 +71,10 @@ goes through the same process.
 Validation does not stop at promotion. Every day at 09:00 UTC, the workflow
 validates the newest pre-release if it is newer than Latest; otherwise, it
 revalidates Latest. This helps catch problems introduced by changes on the
-Azure side. If a daily run fails, the workflow opens an issue.
+Azure side. The workflow investigates failures and opens an issue for a
+confirmed regression.
+An unclear failure stays in the run summary for investigation; it does not
+automatically start a comparison run against Latest.
 
 ## The scenario we validate
 

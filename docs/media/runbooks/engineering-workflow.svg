@@ -60,15 +60,15 @@
 <rect x="210.0" y="1164" width="380" height="82" rx="10" class="agentic"/>
 <text x="400.0" y="1187" class="title" text-anchor="middle">8. Prepare the release PR</text>
 <text x="400.0" y="1213" class="actor" text-anchor="middle">Who: Maintainer and Copilot</text>
-<text x="400.0" y="1237" class="detail" text-anchor="middle">release/x.y.z → main · Refs #N</text>
+<text x="400.0" y="1237" class="detail" text-anchor="middle">Prepare release · Open PR separately</text>
 <rect x="210.0" y="1264" width="380" height="82" rx="10" class="step"/>
 <text x="400.0" y="1287" class="title" text-anchor="middle">9. Review and merge the release PR</text>
 <text x="400.0" y="1313" class="actor" text-anchor="middle">Who: Maintainer</text>
 <text x="400.0" y="1337" class="detail" text-anchor="middle">Publication: Unpublished</text>
-<rect x="210.0" y="1364" width="380" height="82" rx="10" class="agentic"/>
+<rect x="210.0" y="1364" width="380" height="82" rx="10" class="auto"/>
 <text x="400.0" y="1387" class="title" text-anchor="middle">10. Cut the pre-release</text>
-<text x="400.0" y="1413" class="actor" text-anchor="middle">Who: Maintainer or agent with approval</text>
-<text x="400.0" y="1437" class="detail" text-anchor="middle">Publication: Pre-release</text>
+<text x="400.0" y="1413" class="actor" text-anchor="middle">Who: publish-release.yml</text>
+<text x="400.0" y="1437" class="detail" text-anchor="middle">Quality gate passes · Pre-release</text>
 <text x="358.0" y="1486" class="q" text-anchor="end">11. Bicep + Terraform pass?</text>
 <path d="M400 1498L428.0 1526.0L400 1554L372.0 1526.0Z" class="gate"/>
 <rect x="210.0" y="1602" width="380" height="82" rx="10" class="auto"/>
