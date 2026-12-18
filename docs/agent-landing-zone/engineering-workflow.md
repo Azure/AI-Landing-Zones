@@ -84,21 +84,21 @@ Assign the issue to a person or Copilot, using `develop` as Copilot's base branc
 
 ### 6. Implement and open the PR
 
-**Who:** Assignee, a person or Copilot. **Publication:** Unpublished once an implementation PR is tracked.
+**Who:** Assignee or Copilot. **Publication:** Unpublished until release.
 
-Create a `feature/<name>` branch from `develop` in each affected repository. Implement the approved scope, add tests and update user-facing documentation in [AI Landing Zones](https://github.com/Azure/AI-Landing-Zones).
+Create `feature/<name>` from `develop`; implement approved scope, test and document it.
 
-Open one PR per affected repository to `develop`. Include `Refs #<issue>` and link the central spec, if any. Keep Bicep and Terraform aligned for infrastructure changes. In each PR, map acceptance criteria to tests or manual evidence and note gaps. The central documentation site publishes independently from `main`.
+Open one PR per repo to `develop` with `Refs #<issue>`, any spec link and acceptance evidence. Keep Bicep/Terraform aligned.
 
-To open a PR manually, replace the placeholders and run this from the affected repository. It does not approve or merge the PR:
+Replace placeholders, then run in the affected repo; this only opens a PR.
 
 ```powershell
 gh pr create --repo "<owner>/<repo>" --base develop --head "feature/<name>" --title "<title>" --body "Refs #<issue>"
 ```
 
-For bugs, use `speckit-bug-assess` first to record the symptom, evidence and likely cause. Review it before changing code; then use `speckit-bug-fix` and `speckit-bug-test`. Use one short bug name throughout, such as `fix-timeout-retry`; the reports go in `.specify/bugs/<bug-name>/`. Summarize the cause, fix, test results and any remaining uncertainty in the PR.
+For bugs, record reproduction, actual vs. expected behavior and logs; fix the cause, add a regression test, and note the fix, test results and uncertainty in the PR.
 
-Opening an implementation PR to `develop`, including a draft, moves the issue to **In Review**. When the PR is ready, mark it **Ready for review** and approve workflow execution if GitHub asks. If the status does not change immediately, Board sync reconciles it on its next successful run.
+Implementation PRs (drafts included) move issues to **In Review**; mark ready ones **Ready for review**. Approve workflow if asked; Board sync reconciles delays.
 
 ### 7. Review and merge the feature PR {: #7-review-and-merge-the-feature-pr data-toc-label="7. Review the feature PR" }
 
