@@ -86,11 +86,17 @@ Assign the issue to a person or Copilot, using `develop` as Copilot's base branc
 
 **Who:** Assignee, a person or Copilot. **Publication:** Unpublished once an implementation PR is tracked.
 
-Create a `feature/<name>` branch from `develop` in each affected repository. Implement only the approved scope, add tests and update user-facing documentation in [AI Landing Zones](https://github.com/Azure/AI-Landing-Zones). Keep Bicep and Terraform aligned for infrastructure changes.
+Create a `feature/<name>` branch from `develop` in each affected repository. Implement only the approved scope, add tests and update user-facing documentation in [AI Landing Zones](https://github.com/Azure/AI-Landing-Zones).
 
-Each product repository has its own PR, checks and review. Target these PRs to `develop`, include `Refs` and link to the central spec when one exists. The central documentation site publishes independently from `main`. Map each acceptance criterion to a test or manual evidence, note anything you could not verify and use the central issue to coordinate the work.
+Open one PR per affected repository against `develop`. Include `Refs #<issue>` and link to the central spec when one exists. Keep Bicep and Terraform aligned for infrastructure changes. In the PR, map acceptance criteria to tests or manual evidence and note anything you could not verify. The central documentation site publishes independently from `main`.
 
-For bugs, use `speckit-bug-assess`, `speckit-bug-fix` and `speckit-bug-test` with the same slug. Review the assessment before changing code, keep the reports in `.specify/bugs/<slug>/` and summarize the evidence in the PR.
+If opening the PR manually, run this from the affected repository after replacing the placeholders. It opens the PR but does not approve or merge it:
+
+```powershell
+gh pr create --repo "<owner>/<repo>" --base develop --head "feature/<name>" --title "<title>" --body "Refs #<issue>"
+```
+
+For bugs, start with `speckit-bug-assess` to document the symptom, evidence and likely cause; review it before changing code. Then use `speckit-bug-fix` for the fix and `speckit-bug-test` to verify it. Use the same short bug name throughout (for example, `fix-timeout-retry`); keep the reports in `.specify/bugs/fix-timeout-retry/` and replace the example with your bug name. Summarize the cause, fix, test results and any remaining uncertainty in the PR.
 
 Opening an implementation PR to `develop`, including a draft, moves the issue to **In Review**. When the PR is ready, mark it **Ready for review** and approve workflow execution if GitHub asks. If the status does not change immediately, Board sync reconciles it on its next successful run.
 
