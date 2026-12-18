@@ -6350,14 +6350,14 @@
 <p><strong>Who:</strong> Maintainer. <strong>Status:</strong> In progress.</p>
 <p>Assign the issue to a person or Copilot, using <code>develop</code> as Copilot's base branch. Assigning an agent updates Status automatically. When a person starts work, move the card to <strong>In progress</strong> only if implementation review has not started.</p>
 <h3 id="6-implement-and-open-the-pr">6. Implement and open the PR</h3>
-<p><strong>Who:</strong> Assignee, a person or Copilot. <strong>Publication:</strong> Unpublished once an implementation PR is tracked.</p>
-<p>Create a <code>feature/&lt;name&gt;</code> branch from <code>develop</code> in each affected repository. Implement the approved scope, add tests and update user-facing documentation in <a href="https://github.com/Azure/AI-Landing-Zones">AI Landing Zones</a>.</p>
-<p>Open one PR per affected repository to <code>develop</code>. Include <code>Refs #&lt;issue&gt;</code> and link the central spec, if any. Keep Bicep and Terraform aligned for infrastructure changes. In each PR, map acceptance criteria to tests or manual evidence and note gaps. The central documentation site publishes independently from <code>main</code>.</p>
-<p>To open a PR manually, replace the placeholders and run this from the affected repository. It does not approve or merge the PR:</p>
+<p><strong>Who:</strong> Assignee or Copilot. <strong>Publication:</strong> Unpublished until release.</p>
+<p>Create <code>feature/&lt;name&gt;</code> from <code>develop</code>; implement approved scope, test and document it.</p>
+<p>Open one PR per repo to <code>develop</code> with <code>Refs #&lt;issue&gt;</code>, any spec link and acceptance evidence. Keep Bicep/Terraform aligned.</p>
+<p>Replace placeholders, then run in the affected repo; this only opens a PR.</p>
 <div class="highlight"><pre><span></span><code><span class="n">gh</span> <span class="n">pr</span> <span class="n">create</span> <span class="p">-</span><span class="n">-repo</span> <span class="s2">"&lt;owner&gt;/&lt;repo&gt;"</span> <span class="p">-</span><span class="n">-base</span> <span class="n">develop</span> <span class="p">-</span><span class="n">-head</span> <span class="s2">"feature/&lt;name&gt;"</span> <span class="p">-</span><span class="n">-title</span> <span class="s2">"&lt;title&gt;"</span> <span class="p">-</span><span class="n">-body</span> <span class="s2">"Refs #&lt;issue&gt;"</span>
 </code></pre></div>
-<p>For bugs, use <code>speckit-bug-assess</code> first to record the symptom, evidence and likely cause. Review it before changing code; then use <code>speckit-bug-fix</code> and <code>speckit-bug-test</code>. Use one short bug name throughout, such as <code>fix-timeout-retry</code>; the reports go in <code>.specify/bugs/&lt;bug-name&gt;/</code>. Summarize the cause, fix, test results and any remaining uncertainty in the PR.</p>
-<p>Opening an implementation PR to <code>develop</code>, including a draft, moves the issue to <strong>In Review</strong>. When the PR is ready, mark it <strong>Ready for review</strong> and approve workflow execution if GitHub asks. If the status does not change immediately, Board sync reconciles it on its next successful run.</p>
+<p>For bugs, record reproduction, actual vs. expected behavior and logs; fix the cause, add a regression test, and note the fix, test results and uncertainty in the PR.</p>
+<p>Implementation PRs (drafts included) move issues to <strong>In Review</strong>; mark ready ones <strong>Ready for review</strong>. Approve workflow if asked; Board sync reconciles delays.</p>
 <h3 id="7-review-and-merge-the-feature-pr">7. Review and merge the feature PR</h3>
 <p><strong>Who:</strong> Maintainer and reviewers. <strong>Approval required.</strong></p>
 <ol>
