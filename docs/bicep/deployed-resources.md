@@ -55,7 +55,7 @@ can also differ from native Bicep defaults.
 | **AI Foundry & agent data plane** | Foundry account/project, model deployments, Foundry-owned Search/Storage/Cosmos when Agent Service is on | Yes by default; the agent data plane appears only when `deployAAfAgentSvc=true` |
 | **Workload data path** | Workload-owned AI Search, Storage, Cosmos, Key Vault | Service-specific selection; application Cosmos is conditional |
 | **Common platform** | App Configuration, Container Registry, Container Apps Environment, managed identity / RBAC, Log Analytics, App Insights | Yes by default, each individually toggleable |
-| **Zero Trust networking** | VNet/subnets, NSGs, private endpoints, private DNS, Azure Firewall, Jumpbox VM, VM Key Vault, Bastion, NAT Gateway | Opt-in via `networkIsolation=true` |
+| **Network isolation** | VNet/subnets, NSGs, private endpoints, private DNS, Azure Firewall, Jumpbox VM, VM Key Vault, Bastion, NAT Gateway | Opt-in via `networkIsolation=true` |
 | **Scenario add-ons** | Application Gateway WAF v2, Azure Speech, Bing grounding, ACR build-agent pool | Explicit selections in the platform's root parameters and application composition |
 
 ### Legend used below
@@ -65,7 +65,7 @@ can also differ from native Bicep defaults.
 | ✅ **Default-on** | Provisioned automatically; turn off with the corresponding `deploy*=false` flag |
 | 🔧 **BYO-capable** | Default-on, but can be replaced with an existing resource via an `existing*ResourceId` parameter (cross-subscription accepted) |
 | 🟧 **Opt-in** | Off by default; set the flag to `true` to provision |
-| 🔒 **ZT-only** | Only provisioned when `networkIsolation=true` |
+| 🔒 **Network-isolation-only** | Only provisioned when `networkIsolation=true` |
 | 🚪 **Public-ingress-only** | Only provisioned when `publicIngress.enabled=true` |
 
 ---
@@ -133,7 +133,9 @@ See [Agent App MCP Server](../agent-landing-zone/agent-app-mcp.md).
 | Application Insights | ✅ 🔧 | `deployAppInsights` / `existingApplicationInsightsResourceId` | Workspace-based |
 | ACR build-agent pool | 🟧 🔒 | `deployAcrTaskAgentPool` | Upstream root defaults off; requires the private registry/network gates. Agent platform selects it separately for isolated builds |
 
-### Zero Trust networking (only when `networkIsolation=true`)
+<span id="zero-trust-networking-only-when-networkisolationtrue"></span>
+
+### Private networking (only when `networkIsolation=true`)
 
 | Resource | Marker | Flag / parameter | Default config |
 |---|---|---|---|
@@ -141,7 +143,7 @@ See [Agent App MCP Server](../agent-landing-zone/agent-app-mcp.md).
 | NSGs | 🔒 | `deployNsgs` | Service-specific attachments and locked-down rules; no NSG on `GatewaySubnet`; AI Gateway integration requires an NSG |
 | Private endpoints | 🔒 | (auto, per service) | **~13–15 PEs** — one per PE-capable resource (2× Search, 2× Storage, 2× Cosmos, KV, AppConfig, ACR, Foundry, etc.) |
 | Private DNS zones (×15) | 🔒 🔧 | `existingPrivateDnsZone*ResourceId` (one parameter per zone) | All 15 zones BYO-capable individually |
-| Azure Firewall | 🔒 🟧 | `deployAzureFirewall` (default `true` when ZT) | **Standard SKU**; can be turned off when reusing a hub firewall |
+| Azure Firewall | 🔒 🟧 | `deployAzureFirewall` (default `true` with network isolation) | **Standard SKU**; can be turned off when reusing a hub firewall |
 | Public IP (firewall) | 🔒 | (auto) | Standard, Static |
 | Jumpbox VM | 🔒 🔧 | `deployJumpbox` (defaults to `networkIsolation`) / `existingJumpboxResourceId` | `Standard_D2s_v3`, Windows Server 2022 Datacenter Azure Edition, 128 GB P10 disk |
 | VM Key Vault | 🔒 | `deployVmKeyVault` | Standard tier, for jumpbox secrets |
@@ -211,7 +213,9 @@ deployGroundingWithBing = true    (explicit scenario choice; native foundation d
 | Application Insights | $0 | (Bundled into Log Analytics billing) |
 | **Subtotal — Basic** | **~$892 / month** | + token / data / request usage |
 
-### Scenario 2 — Zero Trust (private, internal users only)
+<span id="scenario-2-zero-trust-private-internal-users-only"></span>
+
+### Scenario 2 — Private networking (internal users only)
 
 ```text
 networkIsolation        = true
@@ -238,13 +242,15 @@ Adds, **on top of Scenario 1**:
 | VM Key Vault (Standard) | $0 | ~$0.03 / 10K operations |
 | NAT Gateway | **~$32** | + ~$0.045 / GB processed |
 | Public IP (NAT) | ~$4 | — |
-| **Zero Trust additions subtotal** | **~$1,292 / month** | + per-GB processing |
-| **Subtotal — ZTA (Basic + ZT)** | **~$2,184 / month** | + token / data / request usage |
+| **Private networking additions subtotal** | **~$1,292 / month** | + per-GB processing |
+| **Subtotal — Private networking (Basic + network isolation)** | **~$2,184 / month** | + token / data / request usage |
 
-!!! note "Where Zero Trust cost actually goes"
-    Roughly **70 % of the ZT-only surcharge is Azure Firewall (~$912)**. If your platform team already operates a hub Firewall, set `deployAzureFirewall=false` and configure `hubIntegrationEgressNextHopIp=<hub-firewall-private-IP>`. The spoke then reuses the hub's firewall and the ZT delta drops to **~$380/month**. See [Hub-and-Spoke Topology](hub-and-spoke.md).
+!!! note "Where private networking cost actually goes"
+    Roughly **70 % of the network isolation surcharge is Azure Firewall (~$912)**. If your platform team already operates a hub Firewall, set `deployAzureFirewall=false` and configure `hubIntegrationEgressNextHopIp=<hub-firewall-private-IP>`. The spoke then reuses the hub's firewall and the network isolation delta drops to **~$380/month**. See [Hub-and-Spoke Topology](hub-and-spoke.md).
 
-### Scenario 3 — Zero Trust + Application Gateway (external users)
+<span id="scenario-3-zero-trust-application-gateway-external-users"></span>
+
+### Scenario 3 — Private networking with optional Application Gateway (external users)
 
 ```text
 (everything from Scenario 2, plus)
@@ -261,7 +267,7 @@ Adds, **on top of Scenario 2**:
 | Public IP (App Gateway) | ~$4 | — |
 | WAF policy | $0 | — |
 | **App Gateway additions subtotal** | **~$254 / month** | + capacity-unit consumption |
-| **Subtotal — ZTA + App Gateway (Basic + ZT + AppGW)** | **~$2,438 / month** | + token / data / request usage |
+| **Subtotal — Private networking + App Gateway (Basic + network isolation + AppGW)** | **~$2,438 / month** | + token / data / request usage |
 
 See [Public Ingress with Application Gateway](public-ingress.md) for the topology and parameters.
 
@@ -272,8 +278,8 @@ See [Public Ingress with Application Gateway](public-ingress.md) for the topolog
 | Scenario | Fixed monthly floor | Best for |
 |---|---:|---|
 | **1. Basic** | **~$892** | Sandbox, demo, dev/test, public evaluation |
-| **2. Zero Trust (internal)** | **~$2,184** | Production for internal users (VPN / ExpressRoute / Bastion) |
-| **3. Zero Trust + App Gateway** | **~$2,438** | Production for external users with WAF-protected public ingress |
+| **2. Private networking (internal)** | **~$2,184** | Production for internal users (VPN / ExpressRoute / Bastion) |
+| **3. Private networking + optional App Gateway** | **~$2,438** | Production for external users with WAF-protected public ingress |
 
 Variable model / data / processing cost applies to all three and depends entirely on traffic.
 
@@ -283,7 +289,7 @@ Variable model / data / processing cost applies to all three and depends entirel
     | `deployAAfAgentSvc=false` — turn off Standard Agent Setup if you don't use Foundry agents | **~$270/mo** (drops Foundry Search + Cosmos) | No Agent Service; you keep models, projects, and your own workload Search |
     | `aiSearchResourceId=<existing>` — reattach Foundry to a **dedicated Search service it already exclusively owns** (e.g. one provisioned out-of-band for this same Foundry instance) | **~$245/mo** | Only valid when the Search service is exclusively dedicated to this Foundry account; **do not share it with the workload or with other Foundry instances** |
     | Drop the `D4` workload profile (use Consumption-only) and remove `min_replicas=1` from orchestrator | **~$290/mo** | Cold-start latency on first request |
-    | `deployAzureFirewall=false` + `hubIntegrationEgressNextHopIp=…` (share hub FW) | **~$912/mo** (ZT scenarios only) | Requires a hub firewall already operated by the platform team |
+    | `deployAzureFirewall=false` + `hubIntegrationEgressNextHopIp=…` (share hub FW) | **~$912/mo** (private networking scenarios only) | Requires a hub firewall already operated by the platform team |
     | BYO Log Analytics / App Insights (`existingLogAnalyticsWorkspaceResourceId`, `existingApplicationInsightsResourceId`) | Avoids duplicate workspaces | Workspace governed centrally |
     | BYO Private DNS zones (any of the 15 `existingPrivateDnsZone*ResourceId` params) | $0.50/zone/mo + admin time | Zones owned by the platform team |
     | `deployGroundingWithBing=false` if you don't use Bing-grounded answers | $0 fixed; saves variable Bing query cost | No Bing grounding |
@@ -313,5 +319,5 @@ Variable model / data / processing cost applies to all three and depends entirel
 - [Overview](overview.md) — high-level architecture and topology
 - [Parameterization](parameterization.md) — full reference for every flag mentioned here
 - [Regional Considerations](regional-considerations.md) — capacity caveats per region (AI Search, Cosmos, ACA)
-- [Hub-and-Spoke Topology](hub-and-spoke.md) — how to share hub Firewall / Bastion / DNS to lower the ZT floor
+- [Hub-and-Spoke Topology](hub-and-spoke.md) — how to share hub Firewall / Bastion / DNS to lower the private networking floor
 - [Public Ingress (App Gateway)](public-ingress.md) — Scenario 3 details

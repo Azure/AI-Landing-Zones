@@ -20,7 +20,7 @@ Azure Bastion and a jumpbox for initial access.
 
 ## Architecture overview
 
-[![Standalone Agent Landing Zone reference architecture](../architecture/media/AI-Landing-Zone-without-platform.png?v=67f29bca8122)](../architecture/media/AI-Landing-Zone-without-platform.png?v=67f29bca8122)
+[![Standalone Agent Landing Zone reference architecture; Application Gateway is optional and not deployed by default](../architecture/media/AI-Landing-Zone-without-platform.png?v=9ab090b2dd0d)](../architecture/media/AI-Landing-Zone-without-platform.png?v=9ab090b2dd0d)
 
 <span id="foundation-and-application"></span>
 

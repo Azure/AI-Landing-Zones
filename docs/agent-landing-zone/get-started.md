@@ -200,7 +200,7 @@ The separate Agent App Ingestion service remains disabled.
     azd provision
     ```
 
-6. Confirm the hook's **Continue with Zero Trust provisioning?** prompt after approving the private profile.
+6. Confirm the hook's private-network provisioning prompt after approving the private profile.
 
 The secure `vmAdminPassword` input uses azd's `$(secretOrRandomPassword)` expression.
 There is no documented default password or guaranteed Key Vault copy.
