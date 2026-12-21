@@ -161,10 +161,11 @@ verify every affected chunk rather than relying only on summary counts.
 
 When Blob or SharePoint content is replaced, the indexer removes existing
 chunks for the parent before writing the replacement. This is not an atomic
-swap. Parent cleanup reads the first page repeatedly and checks deletion
-results; it fails if deletion does not make progress or a safety limit is
-reached. Inspect per-file errors and verify the index before retrying. This
-replacement behavior does not change the purge limitations described above.
+swap. In ingestion v3.1.6 and later, replacement cleanup processes matching
+pages and stops on unconfirmed deletes or stalled results. Inspect per-file
+errors and verify the index before retrying. Older images and incomplete
+earlier cleanup can leave old and new chunks together. This replacement
+behavior does not change the purge limitations described above.
 
 Long parent identifiers can have historical chunk IDs generated with SHA-1
 rather than the current SHA-256 suffix when the sanitized identifier exceeds
