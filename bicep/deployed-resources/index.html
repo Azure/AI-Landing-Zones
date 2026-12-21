@@ -5682,10 +5682,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#zero-trust-networking-only-when-networkisolationtrue" class="md-nav__link">
+  <a href="#private-networking-only-when-networkisolationtrue" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Zero Trust networking (only when networkIsolation=true)
+        Private networking (only when networkIsolation=true)
       
     </span>
   </a>
@@ -5732,10 +5732,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#scenario-2-zero-trust-private-internal-users-only" class="md-nav__link">
+  <a href="#scenario-2-private-networking-internal-users-only" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Scenario 2 — Zero Trust (private, internal users only)
+        Scenario 2 — Private networking (internal users only)
       
     </span>
   </a>
@@ -5743,10 +5743,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#scenario-3-zero-trust-application-gateway-external-users" class="md-nav__link">
+  <a href="#scenario-3-private-networking-with-optional-application-gateway-external-users" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Scenario 3 — Zero Trust + Application Gateway (external users)
+        Scenario 3 — Private networking with optional Application Gateway (external users)
       
     </span>
   </a>
@@ -5913,7 +5913,7 @@ can also differ from native Bicep defaults.</p>
 <td>Yes by default, each individually toggleable</td>
 </tr>
 <tr>
-<td><strong>Zero Trust networking</strong></td>
+<td><strong>Network isolation</strong></td>
 <td>VNet/subnets, NSGs, private endpoints, private DNS, Azure Firewall, Jumpbox VM, VM Key Vault, Bastion, NAT Gateway</td>
 <td>Opt-in via <code>networkIsolation=true</code></td>
 </tr>
@@ -5946,7 +5946,7 @@ can also differ from native Bicep defaults.</p>
 <td>Off by default; set the flag to <code>true</code> to provision</td>
 </tr>
 <tr>
-<td>🔒 <strong>ZT-only</strong></td>
+<td>🔒 <strong>Network-isolation-only</strong></td>
 <td>Only provisioned when <code>networkIsolation=true</code></td>
 </tr>
 <tr>
@@ -6159,7 +6159,8 @@ See <a href="../../agent-landing-zone/agent-app-mcp/">Agent App MCP Server</a>.<
 </tr>
 </tbody>
 </table>
-<h3 id="zero-trust-networking-only-when-networkisolationtrue">Zero Trust networking (only when <code>networkIsolation=true</code>)</h3>
+<p><span id="zero-trust-networking-only-when-networkisolationtrue"></span></p>
+<h3 id="private-networking-only-when-networkisolationtrue">Private networking (only when <code>networkIsolation=true</code>)</h3>
 <table>
 <thead>
 <tr>
@@ -6197,7 +6198,7 @@ See <a href="../../agent-landing-zone/agent-app-mcp/">Agent App MCP Server</a>.<
 <tr>
 <td>Azure Firewall</td>
 <td>🔒 🟧</td>
-<td><code>deployAzureFirewall</code> (default <code>true</code> when ZT)</td>
+<td><code>deployAzureFirewall</code> (default <code>true</code> with network isolation)</td>
 <td><strong>Standard SKU</strong>; can be turned off when reusing a hub firewall</td>
 </tr>
 <tr>
@@ -6406,7 +6407,8 @@ deployGroundingWithBing = true    (explicit scenario choice; native foundation d
 </tr>
 </tbody>
 </table>
-<h3 id="scenario-2-zero-trust-private-internal-users-only">Scenario 2 — Zero Trust (private, internal users only)</h3>
+<p><span id="scenario-2-zero-trust-private-internal-users-only"></span></p>
+<h3 id="scenario-2-private-networking-internal-users-only">Scenario 2 — Private networking (internal users only)</h3>
 <div class="highlight"><pre><span></span><code>networkIsolation        = true
 deployAzureFirewall     = true     (default when NI; share hub FW to skip)
 deployJumpbox           = true     (default = NI)
@@ -6472,22 +6474,23 @@ publicIngress.enabled   = false
 <td>—</td>
 </tr>
 <tr>
-<td><strong>Zero Trust additions subtotal</strong></td>
+<td><strong>Private networking additions subtotal</strong></td>
 <td style="text-align: right;"><strong>~$1,292 / month</strong></td>
 <td>+ per-GB processing</td>
 </tr>
 <tr>
-<td><strong>Subtotal — ZTA (Basic + ZT)</strong></td>
+<td><strong>Subtotal — Private networking (Basic + network isolation)</strong></td>
 <td style="text-align: right;"><strong>~$2,184 / month</strong></td>
 <td>+ token / data / request usage</td>
 </tr>
 </tbody>
 </table>
 <div class="admonition note">
-<p class="admonition-title">Where Zero Trust cost actually goes</p>
-<p>Roughly <strong>70 % of the ZT-only surcharge is Azure Firewall (~$912)</strong>. If your platform team already operates a hub Firewall, set <code>deployAzureFirewall=false</code> and configure <code>hubIntegrationEgressNextHopIp=&lt;hub-firewall-private-IP&gt;</code>. The spoke then reuses the hub's firewall and the ZT delta drops to <strong>~$380/month</strong>. See <a href="../hub-and-spoke/">Hub-and-Spoke Topology</a>.</p>
+<p class="admonition-title">Where private networking cost actually goes</p>
+<p>Roughly <strong>70 % of the network isolation surcharge is Azure Firewall (~$912)</strong>. If your platform team already operates a hub Firewall, set <code>deployAzureFirewall=false</code> and configure <code>hubIntegrationEgressNextHopIp=&lt;hub-firewall-private-IP&gt;</code>. The spoke then reuses the hub's firewall and the network isolation delta drops to <strong>~$380/month</strong>. See <a href="../hub-and-spoke/">Hub-and-Spoke Topology</a>.</p>
 </div>
-<h3 id="scenario-3-zero-trust-application-gateway-external-users">Scenario 3 — Zero Trust + Application Gateway (external users)</h3>
+<p><span id="scenario-3-zero-trust-application-gateway-external-users"></span></p>
+<h3 id="scenario-3-private-networking-with-optional-application-gateway-external-users">Scenario 3 — Private networking with optional Application Gateway (external users)</h3>
 <div class="highlight"><pre><span></span><code>(everything from Scenario 2, plus)
 publicIngress.enabled   = true   # exposes a private Container App via App Gateway WAF v2
 </code></pre></div>
@@ -6523,7 +6526,7 @@ publicIngress.enabled   = true   # exposes a private Container App via App Gatew
 <td>+ capacity-unit consumption</td>
 </tr>
 <tr>
-<td><strong>Subtotal — ZTA + App Gateway (Basic + ZT + AppGW)</strong></td>
+<td><strong>Subtotal — Private networking + App Gateway (Basic + network isolation + AppGW)</strong></td>
 <td style="text-align: right;"><strong>~$2,438 / month</strong></td>
 <td>+ token / data / request usage</td>
 </tr>
@@ -6547,12 +6550,12 @@ publicIngress.enabled   = true   # exposes a private Container App via App Gatew
 <td>Sandbox, demo, dev/test, public evaluation</td>
 </tr>
 <tr>
-<td><strong>2. Zero Trust (internal)</strong></td>
+<td><strong>2. Private networking (internal)</strong></td>
 <td style="text-align: right;"><strong>~$2,184</strong></td>
 <td>Production for internal users (VPN / ExpressRoute / Bastion)</td>
 </tr>
 <tr>
-<td><strong>3. Zero Trust + App Gateway</strong></td>
+<td><strong>3. Private networking + optional App Gateway</strong></td>
 <td style="text-align: right;"><strong>~$2,438</strong></td>
 <td>Production for external users with WAF-protected public ingress</td>
 </tr>
@@ -6587,7 +6590,7 @@ publicIngress.enabled   = true   # exposes a private Container App via App Gatew
 </tr>
 <tr>
 <td><code>deployAzureFirewall=false</code> + <code>hubIntegrationEgressNextHopIp=…</code> (share hub FW)</td>
-<td style="text-align: right;"><strong>~$912/mo</strong> (ZT scenarios only)</td>
+<td style="text-align: right;"><strong>~$912/mo</strong> (private networking scenarios only)</td>
 <td>Requires a hub firewall already operated by the platform team</td>
 </tr>
 <tr>
@@ -6635,7 +6638,7 @@ removing Agent Service. Shared resources still incur costs in their owning scope
 <li><a href="../overview/">Overview</a> — high-level architecture and topology</li>
 <li><a href="../parameterization/">Parameterization</a> — full reference for every flag mentioned here</li>
 <li><a href="../regional-considerations/">Regional Considerations</a> — capacity caveats per region (AI Search, Cosmos, ACA)</li>
-<li><a href="../hub-and-spoke/">Hub-and-Spoke Topology</a> — how to share hub Firewall / Bastion / DNS to lower the ZT floor</li>
+<li><a href="../hub-and-spoke/">Hub-and-Spoke Topology</a> — how to share hub Firewall / Bastion / DNS to lower the private networking floor</li>
 <li><a href="../public-ingress/">Public Ingress (App Gateway)</a> — Scenario 3 details</li>
 </ul>
 

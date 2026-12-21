@@ -6244,10 +6244,10 @@
 <h3 class="home-panel-title" id="platform-hub-panel-title">Agent Landing Zone</h3>
 <p>Agent Landing Zone connects to a platform that provides shared connectivity, DNS and egress services.</p>
 <figure class="architecture-figure">
-<p><img alt="Agent Landing Zone reference architecture" height="3823" loading="lazy" src="architecture/media/AI-Landing-Zone-with-platform.png?v=32bc79bf776a" width="6400" /></p>
+<p><img alt="Agent Landing Zone reference architecture; Application Gateway is optional and not deployed by default" height="3829" loading="lazy" src="architecture/media/AI-Landing-Zone-with-platform.png?v=b1f8cf11f239" width="6400" /></p>
 <figcaption>
-<p><a href="architecture/media/AI-Landing-Zone-with-platform.png?v=32bc79bf776a">Enlarge the Agent Landing Zone diagram</a></p>
-<p>Resource selection and reuse depend on your implementation and settings. This reference shows the default hosted application without application Cosmos DB or its private endpoint; Foundry Agent Service's separate backing resources are retained.</p>
+<p><a href="architecture/media/AI-Landing-Zone-with-platform.png?v=b1f8cf11f239">Enlarge the Agent Landing Zone diagram</a></p>
+<p>Resource selection and reuse depend on your implementation and settings. Application Gateway is optional and not deployed by default. This reference shows the default hosted application without application Cosmos DB or its private endpoint; Foundry Agent Service's separate backing resources are retained.</p>
 </figcaption>
 </figure>
 </div>
@@ -6255,10 +6255,10 @@
 <h3 class="home-panel-title" id="agent-landing-zone-with-ai-gateway">Agent Landing Zone with AI Gateway</h3>
 <p>Combine many Agent Landing Zones as spokes for agents to an AI Gateway Landing Zone as hub for models. The gateway has its own deployment and connectivity requirements; Agent Landing Zone does not provision it automatically.</p>
 <figure class="architecture-figure">
-<p><img alt="AI Gateway Landing Zone reference architecture" height="5874" loading="lazy" src="architecture/media/AI-Landing-Zones-APIM.png?v=70715646bdce" width="6400" /></p>
+<p><img alt="AI Gateway Landing Zone reference architecture; Application Gateway is optional and not deployed by default" height="5867" loading="lazy" src="architecture/media/AI-Landing-Zones-APIM.png?v=e54d21a5cdd6" width="6400" /></p>
 <figcaption>
-<p><a href="architecture/media/AI-Landing-Zones-APIM.png?v=70715646bdce">Enlarge the integrated gateway diagram</a></p>
-<p>Resource selection and reuse depend on your implementation and settings. The Agent Landing Zone portion shows the default hosted application without application Cosmos DB or its private endpoint; Foundry Agent Service's separate backing resources are retained.</p>
+<p><a href="architecture/media/AI-Landing-Zones-APIM.png?v=e54d21a5cdd6">Enlarge the integrated gateway diagram</a></p>
+<p>Resource selection and reuse depend on your implementation and settings. Application Gateway is optional and not deployed by default. The Agent Landing Zone portion shows the default hosted application without application Cosmos DB or its private endpoint; Foundry Agent Service's separate backing resources are retained.</p>
 </figcaption>
 </figure>
 </div>
@@ -6267,10 +6267,10 @@
 <h3 class="home-panel-title" id="standalone-panel-title">Standalone Agent Landing Zone</h3>
 <p>Deploy an independent environment where your team manages the network, without a shared platform hub.</p>
 <figure class="architecture-figure">
-<p><img alt="Standalone Agent Landing Zone reference architecture" height="3946" loading="lazy" src="architecture/media/AI-Landing-Zone-without-platform.png?v=67f29bca8122" width="6400" /></p>
+<p><img alt="Standalone Agent Landing Zone reference architecture; Application Gateway is optional and not deployed by default" height="3953" loading="lazy" src="architecture/media/AI-Landing-Zone-without-platform.png?v=9ab090b2dd0d" width="6400" /></p>
 <figcaption>
-<p><a href="architecture/media/AI-Landing-Zone-without-platform.png?v=67f29bca8122">Enlarge the standalone diagram</a></p>
-<p>Resource selection and reuse depend on your implementation and settings. This reference shows the default hosted application without application Cosmos DB or its private endpoint; Foundry Agent Service's separate backing resources are retained.</p>
+<p><a href="architecture/media/AI-Landing-Zone-without-platform.png?v=9ab090b2dd0d">Enlarge the standalone diagram</a></p>
+<p>Resource selection and reuse depend on your implementation and settings. Application Gateway is optional and not deployed by default. This reference shows the default hosted application without application Cosmos DB or its private endpoint; Foundry Agent Service's separate backing resources are retained.</p>
 </figcaption>
 </figure>
 </div>
