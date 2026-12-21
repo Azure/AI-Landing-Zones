@@ -15,7 +15,7 @@ routes. Keep application authentication and route authorization enabled.
 Approved users reach the web UI through Application Gateway and its WAF;
 the UI and Foundry retain their private backend paths.
 
-![Application flow from approved users through Application Gateway to the private UI and Foundry APIs. Dashed lines associate the gateway, Container Apps Environment, and private endpoint with their respective VNet subnets, and the public IP with the gateway frontend.](../media/runbooks/application-gateway.png)
+![Application flow from approved users through Application Gateway (optional; not deployed by default) to the private UI and Foundry APIs. Dashed lines associate the gateway, Container Apps Environment, and private endpoint with their respective VNet subnets, and the public IP with the gateway frontend.](../media/runbooks/application-gateway.png?v=e883bd7bcaa4)
 
 The UI makes the authenticated Foundry call server-side. This gateway does not
 publish Foundry project APIs, hosted-agent endpoints, or Foundry IQ knowledge

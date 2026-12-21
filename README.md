@@ -24,17 +24,17 @@ for deployment options and configuration.
 
 #### Standalone
 
-![Standalone Agent Landing Zone reference architecture](docs/architecture/media/AI-Landing-Zone-without-platform.png?v=67f29bca8122)
+![Standalone Agent Landing Zone reference architecture; Application Gateway is optional and not deployed by default](docs/architecture/media/AI-Landing-Zone-without-platform.png?v=9ab090b2dd0d)
 
 #### With Platform Hub
 
-![Agent Landing Zone with Platform Hub reference architecture](docs/architecture/media/AI-Landing-Zone-with-platform.png?v=32bc79bf776a)
+![Agent Landing Zone with Platform Hub reference architecture; Application Gateway is optional and not deployed by default](docs/architecture/media/AI-Landing-Zone-with-platform.png?v=b1f8cf11f239)
 
 ### AI Gateway Landing Zone
 
 The below diagram represents the reference architecture of the AI Gateway Landing Zone which leverages APIM as AI Gateway for centrally managing and serving Foundry models.
 
-![image](/media/AI-Landing-Zones-APIM.png)
+![Agent Landing Zone with AI Gateway reference architecture; Application Gateway is optional and not deployed by default](/media/AI-Landing-Zones-APIM.png?v=e54d21a5cdd6)
 
 ## Extensible Implementations
 
