@@ -2349,6 +2349,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Index, purge and cleanup effects">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parent-replacement-and-identifier-migration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parent replacement and identifier migration
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -5751,6 +5768,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Index, purge and cleanup effects">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parent-replacement-and-identifier-migration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parent replacement and identifier migration
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -6008,6 +6042,36 @@ target index against the selected container/prefix. Do not share that cleanup
 target with unrelated Blob corpora and assume the prefix limits both sides.
 Blob scans and parent deletions are bounded by time and paging limits, so
 verify every affected chunk rather than relying only on summary counts.</p>
+<h3 id="parent-replacement-and-identifier-migration">Parent replacement and identifier migration</h3>
+<p>When Blob or SharePoint content is replaced, the indexer removes existing
+chunks for the parent before writing the replacement. This is not an atomic
+swap.</p>
+<p>In ingestion v3.1.6 and later, replacement cleanup processes matching pages
+and stops on unconfirmed deletes or stalled results. Inspect per-file errors
+and verify the index before retrying. Older images and incomplete earlier
+cleanup can leave old and new chunks together. This replacement behavior does
+not change the purge limitations described above.</p>
+<p>Long parent identifiers can have historical chunk IDs generated with SHA-1
+rather than the current SHA-256 suffix when the sanitized identifier exceeds
+128 characters. Existing IDs do not change automatically.</p>
+<p>Blob content can
+retain old IDs until replacement; SharePoint's lookup by the current ID can
+cause an item to be indexed again. Earlier incomplete parent cleanup can leave
+old and new chunks together. Check the actual indexed chunks for affected
+parents rather than assuming a successful upgrade or job migrated them.</p>
+<p>Before reindexing or repairing affected content, retain a usable backup of the
+source and relevant configuration, identify the target index, source and
+parents, and arrange a controlled window without overlapping index or purge
+jobs.</p>
+<p>Review errors and blocked files, and assess existing chunks by parent
+before any reingestion or return to an earlier ID algorithm. Use an approved,
+parent-scoped recovery and reingestion process, preserving access controls.
+Verify all affected chunks, citations and access permissions before restoring
+service; retained citations to previous chunk IDs may need refreshing.</p>
+<p>Prefer an approved forward correction when possible. Rolling back the image
+does not remove duplicates or restore deleted chunks, and an older image can
+reintroduce incomplete parent cleanup or produce different chunk IDs.
+Do not assume a downgrade is a safe data recovery procedure.</p>
 <p>The image purger reads <code>AZURE_SEARCH_INDEX_NAME</code> (default <code>ragindex</code>) and
 <code>STORAGE_CONTAINER_IMAGES</code> (default <code>documents-images</code>). These are not aliases
 for the custom indexer's <code>SEARCH_RAG_INDEX_NAME</code> and
