@@ -375,10 +375,11 @@ Container Apps `profile_name` resolves dynamically against effective
 when overridden to Consumption-only, or the single custom dedicated profile
 when `"main"` and `"Consumption"` are omitted, preserving explicit per-app
 `profile_name` choices and failing fast on unknown or ambiguous multi-profile
-configurations. External AI Gateway deployments can also set
-`DEPLOY_MODEL_DEPLOYMENTS=false`. See
-[workload profiles](configuration.md#container-apps-workload-profiles) and
-[external AI Gateway mode](configuration.md#model-deployments-and-external-ai-gateway).
+configurations. See [workload profiles](configuration.md#container-apps-workload-profiles).
+
+Custom applications using [external AI Gateway mode](configuration.md#model-deployments-and-external-ai-gateway)
+can set `DEPLOY_MODEL_DEPLOYMENTS=false`.
+
 [Native Azure AI Gateway](configuration.md#native-azure-ai-gateway) routing
 (`AI_GATEWAY_ENABLED=true`) applies only to the bundled Orchestrator and MCP;
 custom application definitions fail validation when it is enabled.
