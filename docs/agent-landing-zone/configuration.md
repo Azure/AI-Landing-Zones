@@ -105,6 +105,7 @@ App Configuration is not the source for deployment discovery.
 | Agent App MCP Server | `DEPLOY_AGENT_APP_MCP`, `MCP_TOOLSETS` | `false`, `[]` | [MCP Server](#agent-app-mcp-server-selection) |
 | Agent App Ingestion | `DEPLOY_INGESTION_CONTAINER_APP` | `false` for new environments | [Ingestion](#ingestion-application-selection) |
 | Models and AI Gateway | `DEPLOY_MODEL_DEPLOYMENTS` | `true` | [Models](#model-deployments-and-external-ai-gateway) |
+| Native AI Gateway | `AI_GATEWAY_ENABLED`, `AI_GATEWAY_MODE` | `false`, `new` | [Native Gateway](#native-azure-ai-gateway) |
 | Search | `DEPLOY_SEARCH_SERVICE`, `AZURE_SEARCH_LOCATION` | `true`, `AZURE_LOCATION` | [Search](#search-region-and-quota) |
 | Network isolation | `NETWORK_ISOLATION` | `false` | [Network](#network-and-security) |
 | Firewall | `DEPLOY_AZURE_FIREWALL`, `AZURE_FIREWALL_SKU` | `true`, `Basic` | [Firewall](#firewall-sku-and-management-networking) |
@@ -568,6 +569,49 @@ Keep in mind:
 
 - Features that need a local Foundry planning or embedding deployment keep their validation guards. Examples are Foundry IQ MCP planning models, or NL2SQL vector embeddings unless externally satisfied.
 `config.aifoundry.setup` still configures account-level Responsible AI (RAI) blocklists and policies. It skips the RAI attachment for local model deployments.
+
+</details>
+
+### Native Azure AI Gateway
+
+Set `AI_GATEWAY_ENABLED=true` to route Orchestrator model calls and MCP NL2SQL model calls through a native Azure AI Gateway (`Microsoft.ApiManagement/aigateways`). It is off by default; without it, model calls go directly to Foundry. Azure API Management is not a mode here: APIM-based gateways belong to the [AI Gateway Landing Zone](../ai-gateway-landing-zone/index.md). `AI_GATEWAY_TYPE` is no longer accepted.
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `AI_GATEWAY_ENABLED` | `false` | Turns on Gateway routing. Requires `APP_RUNTIME_CONFIGURATION_MODE=appConfig` and the bundled Orchestrator and MCP. |
+| `AI_GATEWAY_MODE` | `new` | `new` creates a workload-owned Gateway. `existing` uses an administrator-owned Gateway without changing it. |
+| `AI_GATEWAY_NAME` | Empty | Name of the new Gateway, 3 to 24 lowercase characters. Required in `new` mode. |
+| `AI_GATEWAY_RESOURCE_ID`, `AI_GATEWAY_ENDPOINT` | Empty | Resource ID and HTTPS hostname URL of the existing Gateway. Required in `existing` mode. |
+| `AI_GATEWAY_BACKEND_SUBNET_ID` | Empty | Existing subnet, delegated to `Microsoft.App/environments` in the Gateway region, for private Gateway-to-Foundry traffic. `new` mode only; required with `NETWORK_ISOLATION=true`. Never created or changed. |
+| `AI_GATEWAY_REQUEST_LIMIT_COUNT`, `AI_GATEWAY_REQUEST_LIMIT_PERIOD` | `0`, `minute` | Optional request limit per caller identity on the workload model aliases. Period is `minute`, `hour` or `day`. `new` mode only. |
+| `AI_GATEWAY_TOKEN_LIMIT_COUNT`, `AI_GATEWAY_TOKEN_LIMIT_PERIOD` | `0`, `minute` | Optional token limit per caller identity, with the same periods. `new` mode only. |
+| `AI_GATEWAY_TELEMETRY_ENABLED` | `true` | Exports Gateway metrics, logs and traces to the workload Log Analytics workspace when one is deployed. `false` turns it off. `new` mode only. |
+| `EXISTING_PRIVATE_DNS_ZONE_AI_GATEWAY_RESOURCE_ID` | Empty | Existing hub `privatelink.<cluster>.ai.gateway.azure.com` zone for the Gateway private endpoint. `new` mode with `NETWORK_ISOLATION=true` only. |
+
+Keep in mind:
+
+- Every Gateway setting is an azd environment value (`azd env set`). Both Bicep and Terraform deployments read them.
+- `modelDeploymentList` must declare exactly one chat and one embedding deployment, even with `DEPLOY_MODEL_DEPLOYMENTS=false`. Their names are the model aliases the applications call.
+- Foundry IQ Search-to-model calls and MCP tool and Toolbox calls do not go through the Gateway.
+- Callers authenticate with their managed identity for the `https://ai.gateway.azure.com` audience. Chat Completions, Responses (including `previous_response_id`) and Embeddings are supported. Retrieving a stored response with `GET /responses/{id}` is not, so background polling and stream resumption are unavailable on the Gateway route.
+- With `AI_GATEWAY_ENABLED=true`, App Configuration publishes `AI_GATEWAY_ENABLED` and `AI_GATEWAY_ENDPOINT` with label `agent-lz`. There is no silent fallback to direct calls; an unreachable Gateway fails the model call.
+
+<details markdown="1"><summary>More about `new` mode</summary>
+
+- Agent LZ creates the Gateway with a system-assigned identity in the application resource group. It publishes the Foundry provider and the chat and embedding aliases.
+- The Gateway identity gets **Foundry User** on the Foundry account. The Orchestrator and MCP identities get **AI Gateway Models User** on the Gateway.
+- Bicep deployments manage the Gateway through a Gateway-only deployment stack named `agentlz-aigw-<environment>`; Terraform manages it in state.
+- With `NETWORK_ISOLATION=true` the Gateway is private. Public network access is disabled, and Agent LZ adds a private endpoint `pe-<gateway>` in the landing-zone private-endpoint subnet. It also creates the cluster private DNS zone, its VNet link and the endpoint zone group. With `POLICY_MANAGED_PRIVATE_DNS=true` it creates no zone or zone group, because Azure Policy owns them. With `EXISTING_PRIVATE_DNS_ZONE_AI_GATEWAY_RESOURCE_ID`, the zone group points to that zone, which must already be linked to the VNet and match the Gateway cluster. Agent LZ never creates, links or deletes that zone.
+- Private ingress needs the `Microsoft.Network/AllowPrivateEndpoints` subscription feature in the `Registered` state. It is a preview feature that can require Microsoft approval. Agent LZ never registers it, and provisioning fails before creating the Gateway if it is not registered.
+- Telemetry uses a Gateway-owned `<gateway>-insights` Application Insights component with OTLP ingestion on the workload workspace. Agent LZ grants the Gateway **Monitoring Metrics Publisher** on the component's managed data collection rule and creates an OpenTelemetry exporter. Prompts and completions are never captured. Records land in the `OTelLogs` and `OTelSpans` tables with the caller's Microsoft Entra `tid`, `oid`, `appid` and `azp` claims, the model and token usage.
+
+</details>
+
+<details markdown="1"><summary>More about `existing` mode</summary>
+
+- Agent LZ only reads and validates the Gateway: it never changes its models, policies, network, telemetry or role assignments.
+- The administrator publishes model aliases named like the chat and embedding deployments in `modelDeploymentList`. The administrator also grants **AI Gateway Models User** to the Orchestrator and MCP identities.
+- Private access to an existing Gateway stays the administrator's responsibility.
 
 </details>
 

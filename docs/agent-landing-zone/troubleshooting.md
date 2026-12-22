@@ -956,6 +956,19 @@ first `azd deploy` publication, including both publications when
 `APPLICATION_MODE=both`) is allowlisted at the AI Gateway rather than only the
 Foundry project identity.
 
+With the [native Azure AI Gateway](configuration.md#native-azure-ai-gateway), a `401` usually
+means the caller token is not for the `https://ai.gateway.azure.com` audience,
+and a `403` means the Orchestrator or MCP identity lacks **AI Gateway Models
+User** on the Gateway. A `404` naming the model alias means the alias is not
+published; in `existing` mode the administrator must publish aliases named like
+the `modelDeploymentList` chat and embedding deployments. A `429` with
+`Retry-After` comes from `AI_GATEWAY_REQUEST_LIMIT_*` or
+`AI_GATEWAY_TOKEN_LIMIT_*`. With `NETWORK_ISOLATION=true`, provisioning stops
+before creating the Gateway until the `Microsoft.Network/AllowPrivateEndpoints`
+subscription feature is `Registered`. If provisioning reports that the
+telemetry component has no OTLP endpoints, run `azd provision` again after a
+few minutes.
+
 **Verify:** The same intended identity can perform the required operation while
 unauthorized users/documents remain denied.
 

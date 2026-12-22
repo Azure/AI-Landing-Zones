@@ -379,6 +379,9 @@ configurations. External AI Gateway deployments can also set
 `DEPLOY_MODEL_DEPLOYMENTS=false`. See
 [workload profiles](configuration.md#container-apps-workload-profiles) and
 [external AI Gateway mode](configuration.md#model-deployments-and-external-ai-gateway).
+[Native Azure AI Gateway](configuration.md#native-azure-ai-gateway) routing
+(`AI_GATEWAY_ENABLED=true`) applies only to the bundled Orchestrator and MCP;
+custom application definitions fail validation when it is enabled.
 
 ### Source pinning
 
