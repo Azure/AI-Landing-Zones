@@ -1,0 +1,44 @@
+name: Release gate
+
+# Holds a documentation PR until every release named on a
+# "Release: <owner>/<repository>@vX.Y.Z" line of its description is Latest.
+# PRs without such a line pass. pull_request_target runs the trusted script
+# from main, never code from the PR, and the token is read-only.
+
+on:
+  pull_request_target:
+    types: [opened, edited, reopened, synchronize, ready_for_review]
+    branches:
+      - main
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: release-gate-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  release-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout trusted main
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: 3.11
+
+      - name: Test the gate
+        run: python -m unittest discover -s tests/release_gate -p "test_*.py"
+
+      - name: Check declared releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: python scripts/release_gate/release_gate.py
