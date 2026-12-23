@@ -1588,6 +1588,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#release-gate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Release gate
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -6111,6 +6122,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#release-gate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Release gate
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -6357,6 +6379,7 @@
 <div class="highlight"><pre><span></span><code><span class="n">gh</span> <span class="n">pr</span> <span class="n">create</span> <span class="p">-</span><span class="n">-repo</span> <span class="s2">"&lt;owner&gt;/&lt;repo&gt;"</span> <span class="p">-</span><span class="n">-base</span> <span class="n">develop</span> <span class="p">-</span><span class="n">-head</span> <span class="s2">"feature/&lt;name&gt;"</span> <span class="p">-</span><span class="n">-title</span> <span class="s2">"&lt;title&gt;"</span> <span class="p">-</span><span class="n">-body</span> <span class="s2">"Refs #&lt;issue&gt;"</span>
 </code></pre></div>
 <p>For bugs, document reproduction, expected and actual behavior and logs. Fix the cause, add a regression test and summarize the result.</p>
+<p>Open the documentation PR in this site's repository at the same time, so it is reviewed with the code. If it describes behavior that is not yet in <strong>Latest</strong>, add one line per release it depends on to its description, for example <code>Release: Azure/agent-landing-zone@v7.7.0</code>. The <strong>Release gate</strong> check blocks the merge until each named repository's <strong>Latest</strong> release is that version or later. Documentation PRs without the line are not affected. See <a href="#release-gate">Release gate</a>.</p>
 <p>Opening an implementation PR moves the issue to <strong>In Review</strong>, even as a draft. Mark a ready PR <strong>Ready for review</strong> and approve workflow if GitHub asks. Board sync reconciles any delayed status.</p>
 <h3 id="7-review-and-merge-the-feature-pr">7. Review and merge the feature PR</h3>
 <p><strong>Who:</strong> Maintainer and reviewers. <strong>Approval required.</strong></p>
@@ -6410,6 +6433,7 @@
 </tbody>
 </table>
 <p>A failed candidate remains a pre-release until validation succeeds.</p>
+<p>After promotion, re-run the <strong>Release gate</strong> check on the documentation PRs waiting for this release, then merge them. If a page names a release that never became <strong>Latest</strong>, for example in What's new, change it to the promoted version first.</p>
 <h3 id="12-close-the-issues">12. Close the issues</h3>
 <p><strong>Who:</strong> Board sync, after the release and delivery checks.</p>
 <p>The sync sets Publication to <code>Release</code> when all implementation PRs are in validated Latest. After rechecking the issue, PR links and release, it records delivery and closes the issue as completed. GitHub's status sync then moves the card to <strong>Done</strong>.</p>
@@ -6417,6 +6441,41 @@
 <h3 id="work-without-a-release">Work without a release</h3>
 <p>Repository settings, board maintenance and independently published documentation may not need a product release. Validate the result and record the evidence in the issue, then close it as completed or move it to <strong>Done</strong>.</p>
 <p>Do not attach an unrelated release to these tasks. Publication can remain empty or be cleared after closure. The sync does not change Publication on closed issues.</p>
+<h3 id="release-gate">Release gate</h3>
+<p>Merging to <code>main</code> in this site's repository publishes the documentation. The <strong>Release gate</strong> check keeps pages about unreleased behavior from going live early. It reads the PR description for lines in this format:</p>
+<div class="highlight"><pre><span></span><code>Release: &lt;owner&gt;/&lt;repository&gt;@vX.Y.Z
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Description</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No <code>Release:</code> line</td>
+<td>Passes. Use this for improvements to documentation of behavior already in <strong>Latest</strong>.</td>
+</tr>
+<tr>
+<td>Each named repository's <strong>Latest</strong> release is the version or later</td>
+<td>Passes.</td>
+</tr>
+<tr>
+<td>A named release is not <strong>Latest</strong> yet</td>
+<td>Blocks the merge. Re-run the check after promotion.</td>
+</tr>
+<tr>
+<td>A line does not match the format, or names a repository that does not exist</td>
+<td>Passes with a warning. Fix the line if the PR must wait.</td>
+</tr>
+<tr>
+<td>GitHub cannot be queried</td>
+<td>Blocks the merge. Re-run the check.</td>
+</tr>
+</tbody>
+</table>
+<p>A later version also passes. If <code>v7.7.0</code> fails validation and <code>v7.7.1</code> becomes <strong>Latest</strong>, the PR waiting for <code>v7.7.0</code> can merge. Editing the description runs the check again.</p>
 <h2 id="concepts-behind-the-steps">Concepts behind the steps</h2>
 <p>The steps show the order of the work. This section explains the ideas behind them: how to read the board, how issues and pull requests are connected, how urgent fixes reach users and what the Copilot automations do. You do not need to learn it all before contributing, but it helps when a card moves unexpectedly or an issue stays open longer than you expected.</p>
 <p><a id="roadmap-board"></a>
