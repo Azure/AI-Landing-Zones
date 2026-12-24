@@ -74,6 +74,22 @@ When model calls traverse an AI Gateway, allowlist each hosted agent's
 dedicated runtime identity (created on first `azd deploy` publication) at the
 gateway rather than only the Foundry project identity.
 
+A [native Azure AI Gateway](configuration.md#native-azure-ai-gateway) in `new` mode exports
+OpenTelemetry records to the workload Log Analytics workspace. Query
+`OTelLogs` and `OTelSpans` for status, model, token usage and the caller's
+Microsoft Entra `oid` and `appid`; prompts and completions are not captured.
+
+Disabling the Gateway (`AI_GATEWAY_ENABLED=false`) restores direct model calls
+first, then removes the Agent LZ-owned Gateway and its owned telemetry and
+private ingress resources. It leaves any shared private DNS zone intact and
+never changes or deletes an `existing` Gateway.
+
+Azure removes Gateway-scoped role assignments with the Gateway. Agent LZ does
+not explicitly delete role assignments. To remove the Gateway identity's stale
+**Foundry User** assignment, identify it with
+`az role assignment list --scope <foundry-account-id>` and remove that
+assignment with `az role assignment delete --ids <assignment-id>`.
+
 ## Conversations, workflows and feedback
 
 Use the selected host's official client and service operations to inspect

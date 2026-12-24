@@ -119,9 +119,12 @@ See [Agent Application](application.md) and
 ## Consider optional gateway integration
 
 AI Gateway governs model access and can accompany either standalone or
-hub-integrated networking. It is not a third network topology and is not
-deployed or connected automatically. Its endpoint, policies, authentication
-and network requirements need separate integration.
+hub-integrated networking. It is not a third network topology. Agent LZ can
+create or reuse a [native Azure AI Gateway](configuration.md#native-azure-ai-gateway) for
+Orchestrator and MCP model calls when `AI_GATEWAY_ENABLED=true`; it is off by
+default. APIM-based gateways are not deployed or connected automatically; their
+endpoint, policies, authentication and network requirements need separate
+integration.
 
 [AI Gateway Landing Zone](../ai-gateway-landing-zone/index.md) explains that
 option. It does not replace workload networking or user/document authorization.
