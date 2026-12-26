@@ -567,7 +567,7 @@ Keep in mind:
 <details markdown="1"><summary>More about responsible AI settings</summary>
 
 - Features that need a local Foundry planning or embedding deployment keep their validation guards. Examples are Foundry IQ MCP planning models, or NL2SQL vector embeddings unless externally satisfied.
-`config.aifoundry.setup` still configures account-level Responsible AI (RAI) blocklists and policies. It skips the RAI attachment for local model deployments.
+- With `DEPLOY_MODEL_DEPLOYMENTS=false`, `config.aifoundry.setup` still configures the account-level Responsible AI (RAI) policy and [custom blocklist](#custom-rai-blocklist), but skips association with a local model.
 
 </details>
 
@@ -1328,6 +1328,7 @@ These settings control hook execution and application selection. The selected ap
 | `BUILD_MODE` | Unset, chosen automatically | `local` uses Docker on the deployment host. `acr-task` uses Azure Container Registry. |
 | `RUN_FROM_JUMPBOX` | Unset | `false`, `0`, `no` or `skip` defers isolated post-provision. A truthy value requests private connectivity checks. |
 | `AZURE_SKIP_NETWORK_ISOLATION_WARNING` | Unset | `true` defers isolated post-provision configuration, unless `RUN_FROM_JUMPBOX` explicitly requests a connectivity check. |
+| `RAI_BLOCKLIST_ON_FAILURE` | `auto` | Controls whether post-provision can continue after a transient failure of the [custom RAI blocklist](#custom-rai-blocklist). |
 | `PREFLIGHT_SKIP` | Unset | `true` skips regional and infrastructure preflight checks, not application-definition or topology validation. |
 | `AGENTLZ_REGIONAL_PREFLIGHT_SKIP` | Unset | `true` skips only the regional quota and availability check. |
 | `AGENTLZ_APP_DEFINITION` | Unset | Path to a custom application definition. See [Custom applications](build-your-own-app.md). |
@@ -1346,6 +1347,18 @@ Keep in mind:
 4. Otherwise, usable Docker selects local, and unavailable Docker selects ACR Tasks.
 
 </details>
+
+### Custom RAI blocklist
+
+Bicep and Terraform use the same Foundry post-provision hook. It tries to apply the custom blocklist up to three times for transient errors such as throttling, timeouts or HTTP 500. Set `RAI_BLOCKLIST_ON_FAILURE` in the selected `azd` environment before provisioning or rerunning the hook.
+
+| Value | When retries are exhausted |
+| --- | --- |
+| `auto` (default) | Continue with a warning only if `config/aifoundry/raiblocklist.json` has no nonblank patterns, as shipped. Stop if you defined terms. |
+| `warn` | Allow a warning even with custom terms. Use only if you accept that those terms might not be enforced on prompts and responses. |
+| `fail` | Stop even if the list is empty. Use `azd env set RAI_BLOCKLIST_ON_FAILURE fail` if your controls require the list. |
+
+When continuing, the hook keeps the existing list in the policy or omits its references only if Foundry confirms it is absent. The content filters still apply. Unknown list state, invalid settings, permission errors and failures applying the policy or associating it with a selected model still stop setup. See [Recover from a blocklist warning](troubleshooting.md#custom-rai-blocklist-warning-or-failure).
 
 ### Private image builds
 
