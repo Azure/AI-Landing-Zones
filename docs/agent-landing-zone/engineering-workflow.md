@@ -98,6 +98,8 @@ gh pr create --repo "<owner>/<repo>" --base develop --head "feature/<name>" --ti
 
 For bugs, document reproduction, expected and actual behavior and logs. Fix the cause, add a regression test and summarize the result.
 
+Open the documentation PR in this site's repository at the same time, so it is reviewed with the code. If it describes behavior that is not yet in **Latest**, add one line per release it depends on to its description, for example `Release: Azure/agent-landing-zone@v7.7.0`. The **Release gate** check blocks the merge until each named repository's **Latest** release is that version or later. Documentation PRs without the line are not affected. See [Release gate](#release-gate).
+
 Opening an implementation PR moves the issue to **In Review**, even as a draft. Mark a ready PR **Ready for review** and approve workflow if GitHub asks. Board sync reconciles any delayed status.
 
 ### 7. Review and merge the feature PR {: #7-review-and-merge-the-feature-pr data-toc-label="7. Review the feature PR" }
@@ -158,6 +160,8 @@ Replace `vX.Y.Z` with the tag to validate. Set `promote=true` only when promotio
 
 A failed candidate remains a pre-release until validation succeeds.
 
+After promotion, re-run the **Release gate** check on the documentation PRs waiting for this release, then merge them. If a page names a release that never became **Latest**, for example in What's new, change it to the promoted version first.
+
 ### 12. Close the issues
 
 **Who:** Board sync, after the release and delivery checks.
@@ -171,6 +175,24 @@ If delivery evidence is missing or changed, the issue stays open and the report 
 Repository settings, board maintenance and independently published documentation may not need a product release. Validate the result and record the evidence in the issue, then close it as completed or move it to **Done**.
 
 Do not attach an unrelated release to these tasks. Publication can remain empty or be cleared after closure. The sync does not change Publication on closed issues.
+
+### Release gate
+
+Merging to `main` in this site's repository publishes the documentation. The **Release gate** check keeps pages about unreleased behavior from going live early. It reads the PR description for lines in this format:
+
+```text
+Release: <owner>/<repository>@vX.Y.Z
+```
+
+| Description | Result |
+| --- | --- |
+| No `Release:` line | Passes. Use this for improvements to documentation of behavior already in **Latest**. |
+| Each named repository's **Latest** release is the version or later | Passes. |
+| A named release is not **Latest** yet | Blocks the merge. Re-run the check after promotion. |
+| A line does not match the format, or names a repository that does not exist | Passes with a warning. Fix the line if the PR must wait. |
+| GitHub cannot be queried | Blocks the merge. Re-run the check. |
+
+A later version also passes. If `v7.7.0` fails validation and `v7.7.1` becomes **Latest**, the PR waiting for `v7.7.0` can merge. Editing the description runs the check again.
 
 ## Concepts behind the steps
 
