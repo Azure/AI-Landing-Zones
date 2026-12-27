@@ -1019,6 +1019,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../native-ai-gateway/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Native AI Gateway
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../private-access/" class="md-nav__link">
         
   
@@ -1571,6 +1599,17 @@
     <span class="md-ellipsis">
       
         Model deployments and external AI Gateway
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#native-azure-ai-gateway" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Native Azure AI Gateway
       
     </span>
   </a>
@@ -6547,6 +6586,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#native-azure-ai-gateway" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Native Azure AI Gateway
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#search-region-and-quota" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7189,6 +7239,12 @@ Use it to choose and set values before you provision, and to check what changes 
 <td><code>DEPLOY_MODEL_DEPLOYMENTS</code></td>
 <td><code>true</code></td>
 <td><a href="#model-deployments-and-external-ai-gateway">Models</a></td>
+</tr>
+<tr>
+<td>Native AI Gateway</td>
+<td><code>AI_GATEWAY_ENABLED</code>, <code>AI_GATEWAY_MODE</code></td>
+<td><code>false</code>, <code>new</code></td>
+<td><a href="#native-azure-ai-gateway">Native Gateway</a></td>
 </tr>
 <tr>
 <td>Search</td>
@@ -7933,6 +7989,72 @@ It is independent of the native host, application mode and product metadata.</p>
 <code>config.aifoundry.setup</code> still configures account-level Responsible AI (RAI) blocklists and policies. It skips the RAI attachment for local model deployments.</li>
 </ul>
 </details>
+<h3 id="native-azure-ai-gateway">Native Azure AI Gateway</h3>
+<p>Set <code>AI_GATEWAY_ENABLED=true</code> to route Orchestrator model calls and MCP NL2SQL model calls through a native Azure AI Gateway (<code>Microsoft.ApiManagement/aigateways</code>). It is off by default; without it, model calls go directly to Foundry. Azure API Management is not a mode here: APIM-based gateways belong to the <a href="../../ai-gateway-landing-zone/">AI Gateway Landing Zone</a>. <code>AI_GATEWAY_TYPE</code> is no longer accepted.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AI_GATEWAY_ENABLED</code></td>
+<td><code>false</code></td>
+<td>Turns on Gateway routing. Requires <code>APP_RUNTIME_CONFIGURATION_MODE=appConfig</code> and the bundled Orchestrator and MCP.</td>
+</tr>
+<tr>
+<td><code>AI_GATEWAY_MODE</code></td>
+<td><code>new</code></td>
+<td><code>new</code> creates a workload-owned Gateway. <code>existing</code> uses an administrator-owned Gateway without changing it.</td>
+</tr>
+<tr>
+<td><code>AI_GATEWAY_NAME</code></td>
+<td>Empty</td>
+<td>Name of the new Gateway, 3 to 24 lowercase characters. Required in <code>new</code> mode.</td>
+</tr>
+<tr>
+<td><code>AI_GATEWAY_RESOURCE_ID</code>, <code>AI_GATEWAY_ENDPOINT</code></td>
+<td>Empty</td>
+<td>Resource ID and HTTPS hostname URL of the existing Gateway. Required in <code>existing</code> mode.</td>
+</tr>
+<tr>
+<td><code>AI_GATEWAY_BACKEND_SUBNET_ID</code></td>
+<td>Empty</td>
+<td>Existing subnet, delegated to <code>Microsoft.App/environments</code> in the Gateway region, for private Gateway-to-Foundry traffic. <code>new</code> mode only; required with <code>NETWORK_ISOLATION=true</code>. Never created or changed.</td>
+</tr>
+<tr>
+<td><code>AI_GATEWAY_REQUEST_LIMIT_COUNT</code>, <code>AI_GATEWAY_REQUEST_LIMIT_PERIOD</code></td>
+<td><code>0</code>, <code>minute</code></td>
+<td>Optional request limit per caller identity on the workload model aliases. Period is <code>minute</code>, <code>hour</code> or <code>day</code>. <code>new</code> mode only.</td>
+</tr>
+<tr>
+<td><code>AI_GATEWAY_TOKEN_LIMIT_COUNT</code>, <code>AI_GATEWAY_TOKEN_LIMIT_PERIOD</code></td>
+<td><code>0</code>, <code>minute</code></td>
+<td>Optional token limit per caller identity, with the same periods. <code>new</code> mode only.</td>
+</tr>
+<tr>
+<td><code>AI_GATEWAY_TELEMETRY_ENABLED</code></td>
+<td><code>true</code></td>
+<td>Exports Gateway metrics, logs and traces to the workload Log Analytics workspace when one is deployed. <code>false</code> turns it off. <code>new</code> mode only.</td>
+</tr>
+<tr>
+<td><code>EXISTING_PRIVATE_DNS_ZONE_AI_GATEWAY_RESOURCE_ID</code></td>
+<td>Empty</td>
+<td>Existing hub <code>privatelink.&lt;cluster&gt;.ai.gateway.azure.com</code> zone for the Gateway private endpoint. <code>new</code> mode with <code>NETWORK_ISOLATION=true</code> only.</td>
+</tr>
+</tbody>
+</table>
+<p>Keep in mind:</p>
+<ul>
+<li>Every Gateway setting is an azd environment value (<code>azd env set</code>). Both Bicep and Terraform deployments read them.</li>
+<li><code>modelDeploymentList</code> must declare exactly one chat and one embedding deployment, even with <code>DEPLOY_MODEL_DEPLOYMENTS=false</code>. Their names are the model aliases the applications call.</li>
+<li>Foundry IQ Search-to-model calls and MCP tool and Toolbox calls do not go through the Gateway. There is no silent fallback to direct calls.</li>
+<li>The Gateway uses a private endpoint in <code>pe-subnet</code> and the backend subnet you supply. It does not use the <code>ai-gateway-subnet</code> reserved for APIM.</li>
+</ul>
+<p>See <a href="../native-ai-gateway/">Native AI Gateway</a> for the network layout, roles, procedure and rollback.</p>
 <h3 id="search-region-and-quota">Search region and quota</h3>
 <p><code>AZURE_SEARCH_LOCATION</code> sets the region for both newly created Search services. Change it when Search must run outside the primary region.</p>
 <table>
@@ -8410,7 +8532,7 @@ Select <code>Standard</code> explicitly when you need DNS proxy, network-rule FQ
 | <code>deployDevopsBuildAgentsSubnet</code> | <code>DEPLOY_DEVOPS_BUILD_AGENTS_SUBNET</code> | Build agents |
 | <code>deployApplicationPeSubnet</code> | <code>DEPLOY_APPLICATION_PE_SUBNET</code> | Application private endpoints |
 | <code>deployPowerPlatformSubnet</code> | <code>DEPLOY_POWER_PLATFORM_SUBNET</code> | Power Platform |
-| <code>deployAiGatewaySubnet</code> | <code>DEPLOY_AI_GATEWAY_SUBNET</code> | AI Gateway |</li>
+| <code>deployAiGatewaySubnet</code> | <code>DEPLOY_AI_GATEWAY_SUBNET</code> | APIM AI gateway integration |</li>
 </ul>
 </details>
 <details>
@@ -8511,7 +8633,7 @@ Then continue with the selected deployment guide. These inputs do not configure 
 <td role="cell" data-label="Default CIDR"><code>192.168.4.0/24</code></td>
 </tr>
 <tr role="row">
-<th scope="row" role="rowheader">AI Gateway</th>
+<th scope="row" role="rowheader">APIM AI gateway integration</th>
 <td role="cell" data-label="Default name"><code>ai-gateway-subnet</code></td>
 <td role="cell" data-label="Default CIDR"><code>192.168.5.0/24</code></td>
 </tr>
@@ -8523,7 +8645,7 @@ Then continue with the selected deployment guide. These inputs do not configure 
 <ul>
 <li><strong>Foundry Agent Service and Container Apps environment:</strong> <code>Microsoft.App/environments</code>.</li>
 <li><strong>Power Platform:</strong> <code>Microsoft.PowerPlatform/enterprisePolicies</code>.</li>
-<li><strong>AI Gateway:</strong> <code>Microsoft.Web/serverFarms</code>.</li>
+<li><strong>APIM AI gateway integration:</strong> <code>Microsoft.Web/serverFarms</code>.</li>
 <li><strong>All other subnets in this plan:</strong> no delegation.</li>
 </ul>
 <p>Keep in mind:</p>
@@ -8538,8 +8660,8 @@ Then continue with the selected deployment guide. These inputs do not configure 
 <li>Firewall data subnet creation defaults to the local firewall requirement. The management subnet is used only by a standalone Basic firewall.</li>
 <li>GatewaySubnet is opt-in. Shared-hub services do not require these reservations in the spoke.</li>
 <li>See the <a href="#application-private-endpoint-subnet">application private endpoint subnet</a> for its consumers and required separation from Foundry and grounding endpoints.</li>
-<li><strong>AI Gateway</strong> uses APIM Standard v2 or Premium v2 outbound VNet integration. It needs a subnet of <code>/27</code> or larger, delegated to <code>Microsoft.Web/serverFarms</code> and associated with an NSG.</li>
-<li>Preserve an outbound HTTPS path from AI Gateway to Azure Key Vault. No reserved subnet name is required for APIM. Do not place APIM private endpoints in its delegated integration subnet.</li>
+<li><strong>APIM AI gateway integration</strong> is for APIM Standard v2 or Premium v2 outbound VNet integration. The <a href="../native-ai-gateway/#network-layout">native AI Gateway</a> does not use it. It needs a subnet of <code>/27</code> or larger, delegated to <code>Microsoft.Web/serverFarms</code> and associated with an NSG.</li>
+<li>Preserve an outbound HTTPS path from APIM to Azure Key Vault. No reserved subnet name is required for APIM. Do not place APIM private endpoints in its delegated integration subnet.</li>
 <li><strong>Power Platform:</strong> the <code>/24</code> is a capacity default, not a platform minimum. Size it for environment demand: about 25–30 IPs per production environment or 6–10 per nonproduction environment, plus five subnet-reserved IPs. See <a href="https://learn.microsoft.com/power-platform/admin/vnet-support-overview#estimating-subnet-size-for-power-platform-environments">Power Platform subnet sizing</a>.</li>
 </ul>
 </details>

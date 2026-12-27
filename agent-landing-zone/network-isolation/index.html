@@ -1229,6 +1229,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../native-ai-gateway/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Native AI Gateway
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../private-access/" class="md-nav__link">
         
   
@@ -6103,6 +6131,10 @@ spoke and operator resolver path:</p>
 <tr>
 <td>Internal AI Gateway and optional PostgreSQL</td>
 <td><code>privatelink.azure-api.net</code> when integrating an internal or private Azure API Management AI Gateway, plus <code>privatelink.postgres.database.azure.com</code> when optional PostgreSQL is enabled.</td>
+</tr>
+<tr>
+<td>Native Azure AI Gateway</td>
+<td>The cluster-specific <code>privatelink.&lt;cluster&gt;.ai.gateway.azure.com</code> zone (for example <code>privatelink.eastus2-01.ai.gateway.azure.com</code>) when <code>AI_GATEWAY_ENABLED=true</code> in <code>new</code> mode. Agent LZ creates and links it unless <code>POLICY_MANAGED_PRIVATE_DNS=true</code> or <code>EXISTING_PRIVATE_DNS_ZONE_AI_GATEWAY_RESOURCE_ID</code> supplies a hub zone. See <a href="../native-ai-gateway/">native Gateway</a>.</td>
 </tr>
 <tr>
 <td>Azure Monitor Private Link Scope (AMPLS)</td>

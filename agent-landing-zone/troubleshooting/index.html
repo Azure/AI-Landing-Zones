@@ -1019,6 +1019,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../native-ai-gateway/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Native AI Gateway
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../private-access/" class="md-nav__link">
         
   
@@ -7804,6 +7832,18 @@ confirm that each hosted agent's <strong>dedicated runtime identity</strong> (cr
 first <code>azd deploy</code> publication, including both publications when
 <code>APPLICATION_MODE=both</code>) is allowlisted at the AI Gateway rather than only the
 Foundry project identity.</p>
+<p>With the <a href="../native-ai-gateway/">native Azure AI Gateway</a>, a <code>401</code> usually
+means the caller token is not for the <code>https://ai.gateway.azure.com</code> audience,
+and a <code>403</code> means the Orchestrator or MCP identity lacks <strong>AI Gateway Models
+User</strong> on the Gateway. A <code>404</code> naming the model alias means the alias is not
+published; in <code>existing</code> mode the administrator must publish aliases named like
+the <code>modelDeploymentList</code> chat and embedding deployments. A <code>429</code> with
+<code>Retry-After</code> comes from <code>AI_GATEWAY_REQUEST_LIMIT_*</code> or
+<code>AI_GATEWAY_TOKEN_LIMIT_*</code>. With <code>NETWORK_ISOLATION=true</code>, provisioning stops
+before creating the Gateway until the <code>Microsoft.Network/AllowPrivateEndpoints</code>
+subscription feature is <code>Registered</code>. If provisioning reports that the
+telemetry component has no OTLP endpoints, run <code>azd provision</code> again after a
+few minutes.</p>
 <p><strong>Verify:</strong> The same intended identity can perform the required operation while
 unauthorized users/documents remain denied.</p>
 <p><span id="collect-evidence"></span></p>

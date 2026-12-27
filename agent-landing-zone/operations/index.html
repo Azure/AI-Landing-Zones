@@ -1019,6 +1019,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../native-ai-gateway/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Native AI Gateway
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../private-access/" class="md-nav__link">
         
   
@@ -6007,6 +6035,19 @@ required by the Foundry project managed identity:</p>
 <p>When model calls traverse an AI Gateway, allowlist each hosted agent's
 dedicated runtime identity (created on first <code>azd deploy</code> publication) at the
 gateway rather than only the Foundry project identity.</p>
+<p>A <a href="../native-ai-gateway/">native Azure AI Gateway</a> in <code>new</code> mode exports
+OpenTelemetry records to the workload Log Analytics workspace. Query
+<code>OTelLogs</code> and <code>OTelSpans</code> for status, model, token usage and the caller's
+Microsoft Entra <code>oid</code> and <code>appid</code>; prompts and completions are not captured.</p>
+<p>Disabling the Gateway (<code>AI_GATEWAY_ENABLED=false</code>) restores direct model calls
+first, then removes the Agent LZ-owned Gateway and its owned telemetry and
+private ingress resources. It leaves any shared private DNS zone intact and
+never changes or deletes an <code>existing</code> Gateway.</p>
+<p>Azure removes Gateway-scoped role assignments with the Gateway. Agent LZ does
+not explicitly delete role assignments. To remove the Gateway identity's stale
+<strong>Foundry User</strong> assignment, identify it with
+<code>az role assignment list --scope &lt;foundry-account-id&gt;</code> and remove that
+assignment with <code>az role assignment delete --ids &lt;assignment-id&gt;</code>.</p>
 <h2 id="conversations-workflows-and-feedback">Conversations, workflows and feedback</h2>
 <p>Use the selected host's official client and service operations to inspect
 native execution. Product-facing reads and actions must pass through the
