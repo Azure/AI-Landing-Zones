@@ -380,7 +380,7 @@ configurations. See [workload profiles](configuration.md#container-apps-workload
 Custom applications using [external AI Gateway mode](configuration.md#model-deployments-and-external-ai-gateway)
 can set `DEPLOY_MODEL_DEPLOYMENTS=false`.
 
-[Native Azure AI Gateway](configuration.md#native-azure-ai-gateway) routing
+[Native Azure AI Gateway](native-ai-gateway.md) routing
 (`AI_GATEWAY_ENABLED=true`) applies only to the bundled Orchestrator and MCP;
 custom application definitions fail validation when it is enabled.
 

@@ -74,7 +74,7 @@ When model calls traverse an AI Gateway, allowlist each hosted agent's
 dedicated runtime identity (created on first `azd deploy` publication) at the
 gateway rather than only the Foundry project identity.
 
-A [native Azure AI Gateway](configuration.md#native-azure-ai-gateway) in `new` mode exports
+A [native Azure AI Gateway](native-ai-gateway.md) in `new` mode exports
 OpenTelemetry records to the workload Log Analytics workspace. Query
 `OTelLogs` and `OTelSpans` for status, model, token usage and the caller's
 Microsoft Entra `oid` and `appid`; prompts and completions are not captured.

@@ -5,6 +5,12 @@ for all changes and fixes.
 New releases start as pre-releases and become Latest after live validation,
 see [Validated releases](validated-releases.md).
 
+## December 2026
+
+| Release | Highlights |
+| --- | --- |
+| [v7.7.0](https://github.com/Azure/agent-landing-zone/releases/tag/v7.7.0) | Optional [native AI Gateway](native-ai-gateway.md) for Orchestrator and MCP model calls, new or existing, with private ingress, per-caller limits and telemetry. Off by default. |
+
 ## November 2026
 
 | Release | Highlights |

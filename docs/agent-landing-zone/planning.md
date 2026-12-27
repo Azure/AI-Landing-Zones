@@ -120,7 +120,7 @@ See [Agent Application](application.md) and
 
 AI Gateway governs model access and can accompany either standalone or
 hub-integrated networking. It is not a third network topology. Agent LZ can
-create or reuse a [native Azure AI Gateway](configuration.md#native-azure-ai-gateway) for
+create or reuse a [native Azure AI Gateway](native-ai-gateway.md) for
 Orchestrator and MCP model calls when `AI_GATEWAY_ENABLED=true`; it is off by
 default. APIM-based gateways are not deployed or connected automatically; their
 endpoint, policies, authentication and network requirements need separate

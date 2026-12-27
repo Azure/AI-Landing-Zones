@@ -592,28 +592,10 @@ Keep in mind:
 
 - Every Gateway setting is an azd environment value (`azd env set`). Both Bicep and Terraform deployments read them.
 - `modelDeploymentList` must declare exactly one chat and one embedding deployment, even with `DEPLOY_MODEL_DEPLOYMENTS=false`. Their names are the model aliases the applications call.
-- Foundry IQ Search-to-model calls and MCP tool and Toolbox calls do not go through the Gateway.
-- Callers authenticate with their managed identity for the `https://ai.gateway.azure.com` audience. Chat Completions, Responses (including `previous_response_id`) and Embeddings are supported. Retrieving a stored response with `GET /responses/{id}` is not, so background polling and stream resumption are unavailable on the Gateway route.
-- With `AI_GATEWAY_ENABLED=true`, App Configuration publishes `AI_GATEWAY_ENABLED` and `AI_GATEWAY_ENDPOINT` with label `agent-lz`. There is no silent fallback to direct calls; an unreachable Gateway fails the model call.
+- Foundry IQ Search-to-model calls and MCP tool and Toolbox calls do not go through the Gateway. There is no silent fallback to direct calls.
+- The Gateway uses a private endpoint in `pe-subnet` and the backend subnet you supply. It does not use the `ai-gateway-subnet` reserved for APIM.
 
-<details markdown="1"><summary>More about `new` mode</summary>
-
-- Agent LZ creates the Gateway with a system-assigned identity in the application resource group. It publishes the Foundry provider and the chat and embedding aliases.
-- The Gateway identity gets **Foundry User** on the Foundry account. The Orchestrator and MCP identities get **AI Gateway Models User** on the Gateway.
-- Bicep deployments manage the Gateway through a Gateway-only deployment stack named `agentlz-aigw-<environment>`; Terraform manages it in state.
-- With `NETWORK_ISOLATION=true` the Gateway is private. Public network access is disabled, and Agent LZ adds a private endpoint `pe-<gateway>` in the landing-zone private-endpoint subnet. It also creates the cluster private DNS zone, its VNet link and the endpoint zone group. With `POLICY_MANAGED_PRIVATE_DNS=true` it creates no zone or zone group, because Azure Policy owns them. With `EXISTING_PRIVATE_DNS_ZONE_AI_GATEWAY_RESOURCE_ID`, the zone group points to that zone, which must already be linked to the VNet and match the Gateway cluster. Agent LZ never creates, links or deletes that zone.
-- Private ingress needs the `Microsoft.Network/AllowPrivateEndpoints` subscription feature in the `Registered` state. It is a preview feature that can require Microsoft approval. Agent LZ never registers it, and provisioning fails before creating the Gateway if it is not registered.
-- Telemetry uses a Gateway-owned `<gateway>-insights` Application Insights component with OTLP ingestion on the workload workspace. Agent LZ grants the Gateway **Monitoring Metrics Publisher** on the component's managed data collection rule and creates an OpenTelemetry exporter. Prompts and completions are never captured. Records land in the `OTelLogs` and `OTelSpans` tables with the caller's Microsoft Entra `tid`, `oid`, `appid` and `azp` claims, the model and token usage.
-
-</details>
-
-<details markdown="1"><summary>More about `existing` mode</summary>
-
-- Agent LZ only reads and validates the Gateway: it never changes its models, policies, network, telemetry or role assignments.
-- The administrator publishes model aliases named like the chat and embedding deployments in `modelDeploymentList`. The administrator also grants **AI Gateway Models User** to the Orchestrator and MCP identities.
-- Private access to an existing Gateway stays the administrator's responsibility.
-
-</details>
+See [Native AI Gateway](native-ai-gateway.md) for the network layout, roles, procedure and rollback.
 
 ### Search region and quota
 
@@ -854,7 +836,7 @@ Keep in mind:
 | `deployDevopsBuildAgentsSubnet` | `DEPLOY_DEVOPS_BUILD_AGENTS_SUBNET` | Build agents |
 | `deployApplicationPeSubnet` | `DEPLOY_APPLICATION_PE_SUBNET` | Application private endpoints |
 | `deployPowerPlatformSubnet` | `DEPLOY_POWER_PLATFORM_SUBNET` | Power Platform |
-| `deployAiGatewaySubnet` | `DEPLOY_AI_GATEWAY_SUBNET` | AI Gateway |
+| `deployAiGatewaySubnet` | `DEPLOY_AI_GATEWAY_SUBNET` | APIM AI gateway integration |
 
 </details>
 
@@ -967,7 +949,7 @@ The new VNet's default address space is `192.168.0.0/21`. You can override names
 <td role="cell" data-label="Default CIDR"><code>192.168.4.0/24</code></td>
 </tr>
 <tr role="row">
-<th scope="row" role="rowheader">AI Gateway</th>
+<th scope="row" role="rowheader">APIM AI gateway integration</th>
 <td role="cell" data-label="Default name"><code>ai-gateway-subnet</code></td>
 <td role="cell" data-label="Default CIDR"><code>192.168.5.0/24</code></td>
 </tr>
@@ -979,7 +961,7 @@ Subnet delegations:
 
 - **Foundry Agent Service and Container Apps environment:** `Microsoft.App/environments`.
 - **Power Platform:** `Microsoft.PowerPlatform/enterprisePolicies`.
-- **AI Gateway:** `Microsoft.Web/serverFarms`.
+- **APIM AI gateway integration:** `Microsoft.Web/serverFarms`.
 - **All other subnets in this plan:** no delegation.
 
 Keep in mind:
@@ -993,8 +975,8 @@ Keep in mind:
 - Firewall data subnet creation defaults to the local firewall requirement. The management subnet is used only by a standalone Basic firewall.
 - GatewaySubnet is opt-in. Shared-hub services do not require these reservations in the spoke.
 - See the [application private endpoint subnet](#application-private-endpoint-subnet) for its consumers and required separation from Foundry and grounding endpoints.
-- **AI Gateway** uses APIM Standard v2 or Premium v2 outbound VNet integration. It needs a subnet of `/27` or larger, delegated to `Microsoft.Web/serverFarms` and associated with an NSG.
-- Preserve an outbound HTTPS path from AI Gateway to Azure Key Vault. No reserved subnet name is required for APIM. Do not place APIM private endpoints in its delegated integration subnet.
+- **APIM AI gateway integration** is for APIM Standard v2 or Premium v2 outbound VNet integration. The [native AI Gateway](native-ai-gateway.md#network-layout) does not use it. It needs a subnet of `/27` or larger, delegated to `Microsoft.Web/serverFarms` and associated with an NSG.
+- Preserve an outbound HTTPS path from APIM to Azure Key Vault. No reserved subnet name is required for APIM. Do not place APIM private endpoints in its delegated integration subnet.
 - **Power Platform:** the `/24` is a capacity default, not a platform minimum. Size it for environment demand: about 25–30 IPs per production environment or 6–10 per nonproduction environment, plus five subnet-reserved IPs. See [Power Platform subnet sizing](https://learn.microsoft.com/power-platform/admin/vnet-support-overview#estimating-subnet-size-for-power-platform-environments).
 
 </details>
