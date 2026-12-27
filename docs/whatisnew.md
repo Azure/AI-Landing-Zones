@@ -4,6 +4,10 @@
 
 Site-wide announcements and major milestones, grouped by month. For release details, see [Agent Landing Zone What's new](agent-landing-zone/whats-new.md) and [AI Gateway Landing Zone What's new](ai-gateway-landing-zone/whats-new.md).
 
+## December 2026
+
+- Agent Landing Zone v7.7 adds an optional [native AI Gateway](agent-landing-zone/native-ai-gateway.md) for model calls. See [Agent Landing Zone What's new](agent-landing-zone/whats-new.md#december-2026).
+
 ## November 2026
 
 - Agent Landing Zone v6 and v7 add native conversations and human-reviewed workflows, the [Agent App MCP Server](agent-landing-zone/agent-app-mcp.md), optional [PostgreSQL](agent-landing-zone/postgresql.md), [inline visuals](agent-landing-zone/inline-visuals.md) in chat and an external AI Gateway mode. See [Agent Landing Zone What's new](agent-landing-zone/whats-new.md#november-2026).

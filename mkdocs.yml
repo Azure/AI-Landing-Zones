@@ -67,6 +67,7 @@ nav:
           - "Azure DevOps": agent-landing-zone/azure-devops.md
           - "Companion guides":
               - "Application Gateway": agent-landing-zone/application-gateway.md
+              - "Native AI Gateway": agent-landing-zone/native-ai-gateway.md
               - "Private access (VPN)": agent-landing-zone/private-access.md
               - "PostgreSQL": agent-landing-zone/postgresql.md
       - Operate:

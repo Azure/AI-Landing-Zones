@@ -121,7 +121,8 @@ def check_lifecycle_navigation(page, base, screenshots):
             companions = expand_navigation_group(page, branch, "Companion guides")
             actual = companions.locator(":scope > ul > li > a .md-ellipsis").all_text_contents()
             assert [label.strip() for label in actual] == [
-                "Application Gateway", "Private access (VPN)", "PostgreSQL",
+                "Application Gateway", "Native AI Gateway",
+                "Private access (VPN)", "PostgreSQL",
             ], actual
     if screenshots:
         page.screenshot(path=str(screenshots / "lifecycle-navigation-desktop.png"), animations="disabled")

@@ -105,6 +105,7 @@ App Configuration is not the source for deployment discovery.
 | Agent App MCP Server | `DEPLOY_AGENT_APP_MCP`, `MCP_TOOLSETS` | `false`, `[]` | [MCP Server](#agent-app-mcp-server-selection) |
 | Agent App Ingestion | `DEPLOY_INGESTION_CONTAINER_APP` | `false` for new environments | [Ingestion](#ingestion-application-selection) |
 | Models and AI Gateway | `DEPLOY_MODEL_DEPLOYMENTS` | `true` | [Models](#model-deployments-and-external-ai-gateway) |
+| Native AI Gateway | `AI_GATEWAY_ENABLED`, `AI_GATEWAY_MODE` | `false`, `new` | [Native Gateway](#native-azure-ai-gateway) |
 | Search | `DEPLOY_SEARCH_SERVICE`, `AZURE_SEARCH_LOCATION` | `true`, `AZURE_LOCATION` | [Search](#search-region-and-quota) |
 | Network isolation | `NETWORK_ISOLATION` | `false` | [Network](#network-and-security) |
 | Firewall | `DEPLOY_AZURE_FIREWALL`, `AZURE_FIREWALL_SKU` | `true`, `Basic` | [Firewall](#firewall-sku-and-management-networking) |
@@ -571,6 +572,31 @@ Keep in mind:
 
 </details>
 
+### Native Azure AI Gateway
+
+Set `AI_GATEWAY_ENABLED=true` to route Orchestrator model calls and MCP NL2SQL model calls through a native Azure AI Gateway (`Microsoft.ApiManagement/aigateways`). It is off by default; without it, model calls go directly to Foundry. Azure API Management is not a mode here: APIM-based gateways belong to the [AI Gateway Landing Zone](../ai-gateway-landing-zone/index.md). `AI_GATEWAY_TYPE` is no longer accepted.
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `AI_GATEWAY_ENABLED` | `false` | Turns on Gateway routing. Requires `APP_RUNTIME_CONFIGURATION_MODE=appConfig` and the bundled Orchestrator and MCP. |
+| `AI_GATEWAY_MODE` | `new` | `new` creates a workload-owned Gateway. `existing` uses an administrator-owned Gateway without changing it. |
+| `AI_GATEWAY_NAME` | Empty | Name of the new Gateway, 3 to 24 lowercase characters. Required in `new` mode. |
+| `AI_GATEWAY_RESOURCE_ID`, `AI_GATEWAY_ENDPOINT` | Empty | Resource ID and HTTPS hostname URL of the existing Gateway. Required in `existing` mode. |
+| `AI_GATEWAY_BACKEND_SUBNET_ID` | Empty | Existing subnet, delegated to `Microsoft.App/environments` in the Gateway region, for private Gateway-to-Foundry traffic. `new` mode only; required with `NETWORK_ISOLATION=true`. Never created or changed. |
+| `AI_GATEWAY_REQUEST_LIMIT_COUNT`, `AI_GATEWAY_REQUEST_LIMIT_PERIOD` | `0`, `minute` | Optional request limit per caller identity on the workload model aliases. Period is `minute`, `hour` or `day`. `new` mode only. |
+| `AI_GATEWAY_TOKEN_LIMIT_COUNT`, `AI_GATEWAY_TOKEN_LIMIT_PERIOD` | `0`, `minute` | Optional token limit per caller identity, with the same periods. `new` mode only. |
+| `AI_GATEWAY_TELEMETRY_ENABLED` | `true` | Exports Gateway metrics, logs and traces to the workload Log Analytics workspace when one is deployed. `false` turns it off. `new` mode only. |
+| `EXISTING_PRIVATE_DNS_ZONE_AI_GATEWAY_RESOURCE_ID` | Empty | Existing hub `privatelink.<cluster>.ai.gateway.azure.com` zone for the Gateway private endpoint. `new` mode with `NETWORK_ISOLATION=true` only. |
+
+Keep in mind:
+
+- Every Gateway setting is an azd environment value (`azd env set`). Both Bicep and Terraform deployments read them.
+- `modelDeploymentList` must declare exactly one chat and one embedding deployment, even with `DEPLOY_MODEL_DEPLOYMENTS=false`. Their names are the model aliases the applications call.
+- Foundry IQ Search-to-model calls and MCP tool and Toolbox calls do not go through the Gateway. There is no silent fallback to direct calls.
+- The Gateway uses a private endpoint in `pe-subnet` and the backend subnet you supply. It does not use the `ai-gateway-subnet` reserved for APIM.
+
+See [Native AI Gateway](native-ai-gateway.md) for the network layout, roles, procedure and rollback.
+
 ### Search region and quota
 
 `AZURE_SEARCH_LOCATION` sets the region for both newly created Search services. Change it when Search must run outside the primary region.
@@ -810,7 +836,7 @@ Keep in mind:
 | `deployDevopsBuildAgentsSubnet` | `DEPLOY_DEVOPS_BUILD_AGENTS_SUBNET` | Build agents |
 | `deployApplicationPeSubnet` | `DEPLOY_APPLICATION_PE_SUBNET` | Application private endpoints |
 | `deployPowerPlatformSubnet` | `DEPLOY_POWER_PLATFORM_SUBNET` | Power Platform |
-| `deployAiGatewaySubnet` | `DEPLOY_AI_GATEWAY_SUBNET` | AI Gateway |
+| `deployAiGatewaySubnet` | `DEPLOY_AI_GATEWAY_SUBNET` | APIM AI gateway integration |
 
 </details>
 
@@ -923,7 +949,7 @@ The new VNet's default address space is `192.168.0.0/21`. You can override names
 <td role="cell" data-label="Default CIDR"><code>192.168.4.0/24</code></td>
 </tr>
 <tr role="row">
-<th scope="row" role="rowheader">AI Gateway</th>
+<th scope="row" role="rowheader">APIM AI gateway integration</th>
 <td role="cell" data-label="Default name"><code>ai-gateway-subnet</code></td>
 <td role="cell" data-label="Default CIDR"><code>192.168.5.0/24</code></td>
 </tr>
@@ -935,7 +961,7 @@ Subnet delegations:
 
 - **Foundry Agent Service and Container Apps environment:** `Microsoft.App/environments`.
 - **Power Platform:** `Microsoft.PowerPlatform/enterprisePolicies`.
-- **AI Gateway:** `Microsoft.Web/serverFarms`.
+- **APIM AI gateway integration:** `Microsoft.Web/serverFarms`.
 - **All other subnets in this plan:** no delegation.
 
 Keep in mind:
@@ -949,8 +975,8 @@ Keep in mind:
 - Firewall data subnet creation defaults to the local firewall requirement. The management subnet is used only by a standalone Basic firewall.
 - GatewaySubnet is opt-in. Shared-hub services do not require these reservations in the spoke.
 - See the [application private endpoint subnet](#application-private-endpoint-subnet) for its consumers and required separation from Foundry and grounding endpoints.
-- **AI Gateway** uses APIM Standard v2 or Premium v2 outbound VNet integration. It needs a subnet of `/27` or larger, delegated to `Microsoft.Web/serverFarms` and associated with an NSG.
-- Preserve an outbound HTTPS path from AI Gateway to Azure Key Vault. No reserved subnet name is required for APIM. Do not place APIM private endpoints in its delegated integration subnet.
+- **APIM AI gateway integration** is for APIM Standard v2 or Premium v2 outbound VNet integration. The [native AI Gateway](native-ai-gateway.md#network-layout) does not use it. It needs a subnet of `/27` or larger, delegated to `Microsoft.Web/serverFarms` and associated with an NSG.
+- Preserve an outbound HTTPS path from APIM to Azure Key Vault. No reserved subnet name is required for APIM. Do not place APIM private endpoints in its delegated integration subnet.
 - **Power Platform:** the `/24` is a capacity default, not a platform minimum. Size it for environment demand: about 25–30 IPs per production environment or 6–10 per nonproduction environment, plus five subnet-reserved IPs. See [Power Platform subnet sizing](https://learn.microsoft.com/power-platform/admin/vnet-support-overview#estimating-subnet-size-for-power-platform-environments).
 
 </details>
