@@ -1605,6 +1605,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#custom-rai-blocklist-warning-or-failure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Custom RAI blocklist warning or failure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#foundry-rejects-evaluation-api-key-creation" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6660,6 +6671,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#custom-rai-blocklist-warning-or-failure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Custom RAI blocklist warning or failure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#foundry-rejects-evaluation-api-key-creation" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7502,6 +7524,25 @@ the Foundry resource in the target VNet and <code>agent-subnet</code> before cap
 provisioning.</p>
 <p><strong>Verify:</strong> Confirm the target VNet and <code>agentSubnetName</code> match the provisioned
 Foundry <code>networkInjections</code> binding and <code>azd provision</code> completes cleanly.</p>
+<h4 id="custom-rai-blocklist-warning-or-failure">Custom RAI blocklist warning or failure</h4>
+<p><strong>Symptom:</strong> Foundry post-provision reports <code>RAI_BLOCKLIST_DEGRADED</code> or
+stops with <code>Blocklist configuration failed</code>.</p>
+<p><strong>Diagnose:</strong> Check the error and the <a href="../configuration/#custom-rai-blocklist">blocklist failure mode</a>.
+After a transient service failure, the warning distinguishes two outcomes:</p>
+<ul>
+<li><code>state=preserved</code>: the policy references the existing list, but its items may be out of date or incomplete.</li>
+<li><code>state=not-applied</code>: Foundry confirmed the list was absent. The policy keeps its content filters, but the missing list does not block any custom terms.</li>
+</ul>
+<p><strong>Correct:</strong> Fix any permission or configuration error first. If the service
+was unavailable, wait for recovery. Restore the intended mode if you temporarily
+used <code>warn</code> (for example, <code>azd env set RAI_BLOCKLIST_ON_FAILURE auto</code>).
+Run <code>azd hooks run postprovision</code> in the same environment with the intended
+blocklist definition. For isolated deployments, follow the
+<a href="../deploy-infra-only/#complete-a-deferred-post-provision">connected host instructions</a>
+so the hook runs instead of deferring again.</p>
+<p><strong>Verify:</strong> Confirm that post-provision completes without <code>RAI_BLOCKLIST_DEGRADED</code>.
+Check the list items and both prompt and completion references in the Foundry
+policy, and its association with the local chat model if selected.</p>
 <h4 id="foundry-rejects-evaluation-api-key-creation">Foundry rejects evaluation API-key creation</h4>
 <p><strong>Symptom:</strong> <code>Failed to list key. disableLocalAuth is set to be true</code>.</p>
 <p><strong>Diagnose:</strong> The account requires Entra ID. Identify the caller still trying

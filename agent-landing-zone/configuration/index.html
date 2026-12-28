@@ -1900,6 +1900,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#custom-rai-blocklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Custom RAI blocklist
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#private-image-builds" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6880,6 +6891,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#custom-rai-blocklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Custom RAI blocklist
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#private-image-builds" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7985,8 +8007,8 @@ It is independent of the native host, application mode and product metadata.</p>
 <details>
 <summary>More about responsible AI settings</summary>
 <ul>
-<li>Features that need a local Foundry planning or embedding deployment keep their validation guards. Examples are Foundry IQ MCP planning models, or NL2SQL vector embeddings unless externally satisfied.
-<code>config.aifoundry.setup</code> still configures account-level Responsible AI (RAI) blocklists and policies. It skips the RAI attachment for local model deployments.</li>
+<li>Features that need a local Foundry planning or embedding deployment keep their validation guards. Examples are Foundry IQ MCP planning models, or NL2SQL vector embeddings unless externally satisfied.</li>
+<li>With <code>DEPLOY_MODEL_DEPLOYMENTS=false</code>, <code>config.aifoundry.setup</code> still configures the account-level Responsible AI (RAI) policy and <a href="#custom-rai-blocklist">custom blocklist</a>, but skips association with a local model.</li>
 </ul>
 </details>
 <h3 id="native-azure-ai-gateway">Native Azure AI Gateway</h3>
@@ -9287,6 +9309,11 @@ The <a href="../application/#default-deployment">default application layout</a> 
 <td><code>true</code> defers isolated post-provision configuration, unless <code>RUN_FROM_JUMPBOX</code> explicitly requests a connectivity check.</td>
 </tr>
 <tr>
+<td><code>RAI_BLOCKLIST_ON_FAILURE</code></td>
+<td><code>auto</code></td>
+<td>Controls whether post-provision can continue after a transient failure of the <a href="#custom-rai-blocklist">custom RAI blocklist</a>.</td>
+</tr>
+<tr>
 <td><code>PREFLIGHT_SKIP</code></td>
 <td>Unset</td>
 <td><code>true</code> skips regional and infrastructure preflight checks, not application-definition or topology validation.</td>
@@ -9318,6 +9345,31 @@ The <a href="../application/#default-deployment">default application layout</a> 
 4. Otherwise, usable Docker selects local, and unavailable Docker selects ACR Tasks.</li>
 </ul>
 </details>
+<h3 id="custom-rai-blocklist">Custom RAI blocklist</h3>
+<p>Bicep and Terraform use the same Foundry post-provision hook. It tries to apply the custom blocklist up to three times for transient errors such as throttling, timeouts or HTTP 500. Set <code>RAI_BLOCKLIST_ON_FAILURE</code> in the selected <code>azd</code> environment before provisioning or rerunning the hook.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>When retries are exhausted</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>auto</code> (default)</td>
+<td>Continue with a warning only if <code>config/aifoundry/raiblocklist.json</code> has no nonblank patterns, as shipped. Stop if you defined terms.</td>
+</tr>
+<tr>
+<td><code>warn</code></td>
+<td>Allow a warning even with custom terms. Use only if you accept that those terms might not be enforced on prompts and responses.</td>
+</tr>
+<tr>
+<td><code>fail</code></td>
+<td>Stop even if the list is empty. Use <code>azd env set RAI_BLOCKLIST_ON_FAILURE fail</code> if your controls require the list.</td>
+</tr>
+</tbody>
+</table>
+<p>When continuing, the hook keeps the existing list in the policy or omits its references only if Foundry confirms it is absent. The content filters still apply. Unknown list state, invalid settings, permission errors and failures applying the policy or associating it with a selected model still stop setup. See <a href="../troubleshooting/#custom-rai-blocklist-warning-or-failure">Recover from a blocklist warning</a>.</p>
 <h3 id="private-image-builds">Private image builds</h3>
 <p>The isolated remote build path requires a VNet ACR Task agent pool. <code>DEPLOY_ACR_TASK_AGENT_POOL</code> creates that pool only when isolation is enabled.</p>
 <p>Keep in mind:</p>
