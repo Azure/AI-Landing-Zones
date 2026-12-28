@@ -616,6 +616,29 @@ provisioning.
 **Verify:** Confirm the target VNet and `agentSubnetName` match the provisioned
 Foundry `networkInjections` binding and `azd provision` completes cleanly.
 
+#### Custom RAI blocklist warning or failure
+
+**Symptom:** Foundry post-provision reports `RAI_BLOCKLIST_DEGRADED` or
+stops with `Blocklist configuration failed`.
+
+**Diagnose:** Check the error and the [blocklist failure mode](configuration.md#custom-rai-blocklist).
+After a transient service failure, the warning distinguishes two outcomes:
+
+- `state=preserved`: the policy references the existing list, but its items may be out of date or incomplete.
+- `state=not-applied`: Foundry confirmed the list was absent. The policy keeps its content filters, but the missing list does not block any custom terms.
+
+**Correct:** Fix any permission or configuration error first. If the service
+was unavailable, wait for recovery. Restore the intended mode if you temporarily
+used `warn` (for example, `azd env set RAI_BLOCKLIST_ON_FAILURE auto`).
+Run `azd hooks run postprovision` in the same environment with the intended
+blocklist definition. For isolated deployments, follow the
+[connected host instructions](deploy-infra-only.md#complete-a-deferred-post-provision)
+so the hook runs instead of deferring again.
+
+**Verify:** Confirm that post-provision completes without `RAI_BLOCKLIST_DEGRADED`.
+Check the list items and both prompt and completion references in the Foundry
+policy, and its association with the local chat model if selected.
+
 #### Foundry rejects evaluation API-key creation
 
 **Symptom:** `Failed to list key. disableLocalAuth is set to be true`.
