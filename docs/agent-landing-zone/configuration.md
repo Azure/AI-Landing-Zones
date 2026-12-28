@@ -578,22 +578,24 @@ Set `AI_GATEWAY_ENABLED=true` to route Orchestrator model calls and MCP NL2SQL m
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| `AI_GATEWAY_ENABLED` | `false` | Turns on Gateway routing. Requires `APP_RUNTIME_CONFIGURATION_MODE=appConfig` and the bundled Orchestrator and MCP. |
+| `AI_GATEWAY_ENABLED` | `false` | Turns on Gateway routing. Requires `APP_RUNTIME_CONFIGURATION_MODE=appConfig` and the bundled Orchestrator, on Hosted or Container Apps. MCP is optional. A Hosted Orchestrator needs a public Gateway. |
 | `AI_GATEWAY_MODE` | `new` | `new` creates a workload-owned Gateway. `existing` uses an administrator-owned Gateway without changing it. |
 | `AI_GATEWAY_NAME` | Empty | Name of the new Gateway, 3 to 24 lowercase characters. Required in `new` mode. |
 | `AI_GATEWAY_RESOURCE_ID`, `AI_GATEWAY_ENDPOINT` | Empty | Resource ID and HTTPS hostname URL of the existing Gateway. Required in `existing` mode. |
-| `AI_GATEWAY_BACKEND_SUBNET_ID` | Empty | Existing subnet, delegated to `Microsoft.App/environments` in the Gateway region, for private Gateway-to-Foundry traffic. `new` mode only; required with `NETWORK_ISOLATION=true`. Never created or changed. |
+| `AI_GATEWAY_BACKEND_SUBNET_ID` | Empty | Optional existing subnet for private Gateway-to-Foundry traffic, dedicated and delegated only to `Microsoft.App/environments` in the Gateway region. When set, Agent LZ uses it instead of creating `ai-gateway-subnet`. Checked, never created or changed. `new` mode only. |
 | `AI_GATEWAY_REQUEST_LIMIT_COUNT`, `AI_GATEWAY_REQUEST_LIMIT_PERIOD` | `0`, `minute` | Optional request limit per caller identity on the workload model aliases. Period is `minute`, `hour` or `day`. `new` mode only. |
 | `AI_GATEWAY_TOKEN_LIMIT_COUNT`, `AI_GATEWAY_TOKEN_LIMIT_PERIOD` | `0`, `minute` | Optional token limit per caller identity, with the same periods. `new` mode only. |
 | `AI_GATEWAY_TELEMETRY_ENABLED` | `true` | Exports Gateway metrics, logs and traces to the workload Log Analytics workspace when one is deployed. `false` turns it off. `new` mode only. |
 | `EXISTING_PRIVATE_DNS_ZONE_AI_GATEWAY_RESOURCE_ID` | Empty | Existing hub `privatelink.<cluster>.ai.gateway.azure.com` zone for the Gateway private endpoint. `new` mode with `NETWORK_ISOLATION=true` only. |
+| `AI_GATEWAY_DIRECT_ROUTE_CONFIRMED` | Empty | Set to `true` only when turning the Gateway off cannot confirm that every earlier caller stopped, and you verified yourself that they all call Foundry directly. Accepted only on the retry of a turn-off Agent LZ already recorded. Remove it when the turn-off finishes. |
 
 Keep in mind:
 
 - Every Gateway setting is an azd environment value (`azd env set`). Both Bicep and Terraform deployments read them.
 - `modelDeploymentList` must declare exactly one chat and one embedding deployment, even with `DEPLOY_MODEL_DEPLOYMENTS=false`. Their names are the model aliases the applications call.
 - Foundry IQ Search-to-model calls and MCP tool and Toolbox calls do not go through the Gateway. There is no silent fallback to direct calls.
-- The Gateway uses a private endpoint in `pe-subnet` and the backend subnet you supply. It does not use the `ai-gateway-subnet` reserved for APIM.
+- With `NETWORK_ISOLATION=true`, the Gateway uses a private endpoint in `pe-subnet` and leaves through `ai-gateway-subnet`, which Agent LZ creates on first use, or through the subnet you supply.
+- Each Hosted publication is a caller. In `new` mode Agent LZ grants each one the role, and `APPLICATION_MODE=both` has two. Hosted cannot use a private Gateway yet.
 
 See [Native AI Gateway](native-ai-gateway.md) for the network layout, roles, procedure and rollback.
 
@@ -809,6 +811,7 @@ Choose [subnet ownership](network-isolation.md#allocate-subnets-and-agree-owners
 | `DEPLOY_AZURE_FIREWALL_SUBNET` | `null` (auto) | Follows the local isolated firewall requirement. |
 | `DEPLOY_AZURE_FIREWALL_MANAGEMENT_SUBNET` | `null` (auto) | Used only by a standalone Basic firewall. |
 | `DEPLOY_GATEWAY_SUBNET` | `false` | Reserves a subnet for a separately configured local gateway. |
+| `DEPLOY_AI_GATEWAY_SUBNET` | `true` | Allows Agent LZ to create `ai-gateway-subnet` when a private `new` AI Gateway is first turned on. It does not create the subnet by itself. |
 | Other `DEPLOY_*_SUBNET` switches | `true` | Create the matching subnet. |
 
 Keep in mind:
@@ -836,7 +839,7 @@ Keep in mind:
 | `deployDevopsBuildAgentsSubnet` | `DEPLOY_DEVOPS_BUILD_AGENTS_SUBNET` | Build agents |
 | `deployApplicationPeSubnet` | `DEPLOY_APPLICATION_PE_SUBNET` | Application private endpoints |
 | `deployPowerPlatformSubnet` | `DEPLOY_POWER_PLATFORM_SUBNET` | Power Platform |
-| `deployAiGatewaySubnet` | `DEPLOY_AI_GATEWAY_SUBNET` | APIM AI gateway integration |
+| `deployAiGatewaySubnet` | `DEPLOY_AI_GATEWAY_SUBNET` | Native AI Gateway outbound, created on first private use |
 
 </details>
 
@@ -949,7 +952,7 @@ The new VNet's default address space is `192.168.0.0/21`. You can override names
 <td role="cell" data-label="Default CIDR"><code>192.168.4.0/24</code></td>
 </tr>
 <tr role="row">
-<th scope="row" role="rowheader">APIM AI gateway integration</th>
+<th scope="row" role="rowheader">Native AI Gateway outbound (on first use)</th>
 <td role="cell" data-label="Default name"><code>ai-gateway-subnet</code></td>
 <td role="cell" data-label="Default CIDR"><code>192.168.5.0/24</code></td>
 </tr>
@@ -959,24 +962,23 @@ The new VNet's default address space is `192.168.0.0/21`. You can override names
 
 Subnet delegations:
 
-- **Foundry Agent Service and Container Apps environment:** `Microsoft.App/environments`.
+- **Foundry Agent Service, Container Apps environment and native AI Gateway outbound:** `Microsoft.App/environments`.
 - **Power Platform:** `Microsoft.PowerPlatform/enterprisePolicies`.
-- **APIM AI gateway integration:** `Microsoft.Web/serverFarms`.
 - **All other subnets in this plan:** no delegation.
 
 Keep in mind:
 
-- **Prepared subnets are not deployed services.** They do not deploy APIM or VPN and ExpressRoute gateways, create a Power Platform enterprise policy or associate a Power Platform environment. Those integrations need separate setup.
+- **Prepared subnets are not deployed services.** They do not deploy VPN and ExpressRoute gateways, create a Power Platform enterprise policy or associate a Power Platform environment. Those integrations need separate setup.
 - Keep the reserved name `GatewaySubnet`. Do not attach an NSG, default-route UDR or delegation to it.
 
 <details markdown="1"><summary>More about specific subnets</summary>
 
-- The table is an address plan, not an unconditional resource inventory. With isolation off, no VNet or subnets are provisioned.
+- The table is an address plan, not an unconditional resource inventory. With isolation off, no VNet or subnets are provisioned. `ai-gateway-subnet` is created only when a private `new` AI Gateway is first turned on, and kept afterwards.
 - Firewall data subnet creation defaults to the local firewall requirement. The management subnet is used only by a standalone Basic firewall.
 - GatewaySubnet is opt-in. Shared-hub services do not require these reservations in the spoke.
 - See the [application private endpoint subnet](#application-private-endpoint-subnet) for its consumers and required separation from Foundry and grounding endpoints.
-- **APIM AI gateway integration** is for APIM Standard v2 or Premium v2 outbound VNet integration. The [native AI Gateway](native-ai-gateway.md#network-layout) does not use it. It needs a subnet of `/27` or larger, delegated to `Microsoft.Web/serverFarms` and associated with an NSG.
-- Preserve an outbound HTTPS path from APIM to Azure Key Vault. No reserved subnet name is required for APIM. Do not place APIM private endpoints in its delegated integration subnet.
+- **Native AI Gateway outbound** is the Gateway's path to the private Foundry account. It is dedicated, has an NSG and holds no private endpoints. The Gateway private endpoint goes in `pe-subnet`. The `/24` default leaves room to grow. See [Native AI Gateway](native-ai-gateway.md#network-layout).
+- Deployments from v7.7.0 or earlier can have `ai-gateway-subnet` delegated to `Microsoft.Web/serverFarms`, the earlier API Management reservation. Agent LZ keeps it unchanged. See [upgrading an earlier deployment](native-ai-gateway.md#upgrade-an-earlier-deployment).
 - **Power Platform:** the `/24` is a capacity default, not a platform minimum. Size it for environment demand: about 25–30 IPs per production environment or 6–10 per nonproduction environment, plus five subnet-reserved IPs. See [Power Platform subnet sizing](https://learn.microsoft.com/power-platform/admin/vnet-support-overview#estimating-subnet-size-for-power-platform-environments).
 
 </details>

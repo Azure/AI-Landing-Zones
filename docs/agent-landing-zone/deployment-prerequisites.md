@@ -124,7 +124,7 @@ The template does not assign those roles.
 If the deployment identity cannot create resource groups, pre-create every group below, including the Foundry root group.
 For an environment named `dev`, the default names are:
 
-- **rg-dev** (`AZURE_RESOURCE_GROUP`): Foundry and grounding resources. This is the azd root group.
+- **rg-dev** (`AZURE_RESOURCE_GROUP`): Foundry and grounding resources, and the optional native AI Gateway. This is the azd root group.
 - **rg-dev-app** (`AZURE_APP_RESOURCE_GROUP`): Application hosting, registry, configuration, secrets, data and monitoring.
 - **rg-dev-network** (`AZURE_NETWORK_RESOURCE_GROUP`): Network resources the deployment creates.
 

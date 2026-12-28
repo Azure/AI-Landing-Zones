@@ -342,12 +342,12 @@ The BYO IDs that drive this section (`hubIntegrationHubVnetResourceId`, `hubInte
 | Parameter | Default | Env variable | Description |
 |---|---|---|---|
 | `useExistingVNet` | `false` | `USE_EXISTING_VNET` | Use an existing VNet instead of creating a new one. Pair with `existingVnetResourceId`. |
-| `deploySubnets` | `true` | `DEPLOY_SUBNETS` | Global creation switch for all twelve subnets, in both new and existing VNets. Effective creation also requires `networkIsolation` and the individual subnet flag. |
+| `deploySubnets` | `true` | `DEPLOY_SUBNETS` | Global creation switch for every subnet in the address plan, in both new and existing VNets. Effective creation also requires `networkIsolation` and the individual subnet flag. |
 | `vnetAddressPrefixes` | `["192.168.0.0/21"]` | — (explicit root array) | Address space for a new VNet. A reused VNet's actual address space is authoritative and is not resized. |
 | `sideBySideDeploy` | `false` | `SIDE_BY_SIDE` | Allow a second AI LZ to be deployed side-by-side in the same existing VNet without disturbing the first one's subnets / NSGs. |
 
 See [subnet creation and addressing](../agent-landing-zone/configuration.md#subnet-creation-and-addressing)
-for all twelve creation flags (each defaults to `true`), root name/prefix
+for the individual creation flags and their defaults, root name/prefix
 parameters and their exact environment bindings. A false creation flag does
 not disable a consumer: its valid subnet must already exist in the selected
 VNet, or the consumer must be explicitly disabled. Application private endpoints

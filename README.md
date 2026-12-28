@@ -24,11 +24,11 @@ for deployment options and configuration.
 
 #### Standalone
 
-![Standalone Agent Landing Zone reference architecture; Application Gateway is optional and not deployed by default](docs/architecture/media/AI-Landing-Zone-without-platform.png?v=9ab090b2dd0d)
+![Standalone Agent Landing Zone reference architecture; Application Gateway is optional and not deployed by default](docs/architecture/media/AI-Landing-Zone-without-platform.png?v=8698814edeb5)
 
 #### With Platform Hub
 
-![Agent Landing Zone with Platform Hub reference architecture; Application Gateway is optional and not deployed by default](docs/architecture/media/AI-Landing-Zone-with-platform.png?v=b1f8cf11f239)
+![Agent Landing Zone with Platform Hub reference architecture; Application Gateway is optional and not deployed by default](docs/architecture/media/AI-Landing-Zone-with-platform.png?v=6e990004ec95)
 
 ### AI Gateway Landing Zone
 

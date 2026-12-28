@@ -53,8 +53,8 @@ range. Replace it as a unit if it conflicts with your approved design.
 | `aiGatewaySubnetPrefix` | `10.200.5.0/24` |
 
 Set `vnetAddressPrefixes` as an explicit array in reviewed root
-`main.parameters.json`; there is no `VNET_ADDRESS_PREFIXES` mapping. All twelve
-subnet names and prefixes also have [environment bindings](../agent-landing-zone/configuration.md#subnet-creation-and-addressing)
+`main.parameters.json`; there is no `VNET_ADDRESS_PREFIXES` mapping. Every
+subnet name and prefix also has [environment bindings](../agent-landing-zone/configuration.md#subnet-creation-and-addressing)
 in that root file. A reused VNet's actual address space is authoritative and is
 not resized by these inputs.
 Keep the complete file with the deployment inputs and carry it to a connected
@@ -97,8 +97,10 @@ explicitly reviewed public entry point.
 ## Existing VNet and DNS ownership
 
 With `USE_EXISTING_VNET=true`, decide who manages each subnet, NSG, route table
-and delegation. All twelve subnets are selected by default for both new and
-existing VNets; use the [individual creation flags](../agent-landing-zone/configuration.md#subnet-creation-and-addressing)
+and delegation. The subnets in the address plan are selected by default for
+both new and existing VNets. `GatewaySubnet` is opt-in, the firewall subnets
+follow the firewall choice, and `ai-gateway-subnet` is created only for a
+private native AI Gateway. Use the [individual creation flags](../agent-landing-zone/configuration.md#subnet-creation-and-addressing)
 to select ownership per subnet. A false creation flag requires an existing
 valid subnet for each enabled consumer, or that consumer must be disabled.
 Do not update selected existing subnets under isolation with

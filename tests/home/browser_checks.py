@@ -636,7 +636,7 @@ def run(base, screenshots):
         expect(pill).to_have_accessible_name(f"Ignite 2026 {IGNITE_TITLE} Watch the session")
         architecture = page.locator(".architecture-workbench")
         expect(architecture.get_by_role("tab")).to_have_text(
-            ["Agent Landing Zone", "AI Gateway Landing Zone", "Standalone"]
+            ["Agent Landing Zone", "External AI Gateway", "Standalone"]
         )
         expect(page.locator("#tab-hub")).to_have_attribute("aria-selected", "true")
         expect(page.locator("#architecture-hub")).to_be_visible()

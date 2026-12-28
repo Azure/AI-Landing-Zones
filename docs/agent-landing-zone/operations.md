@@ -70,9 +70,11 @@ required by the Foundry project managed identity:
 - **`GRANT_PROJECT_TRACE_EVALUATION_READER=true`** (`grantProjectTraceEvaluationReader`): grants the Foundry project managed identity `Reader` on Application Insights and `Log Analytics Data Reader` on the linked Log Analytics workspace.
 - **`GRANT_PROJECT_PROTECTED_TRACE_CONTENT_READER=true`** (`grantProjectProtectedTraceContentReader`): strictly opt-in grant assigning `Privileged Monitoring Data Reader` conditioned with Azure ABAC v2.0 restricting workspace table reads to `AppGenAIContent` when `Protected`. It requires `GRANT_PROJECT_TRACE_EVALUATION_READER=true`.
 
-When model calls traverse an AI Gateway, allowlist each hosted agent's
-dedicated runtime identity (created on first `azd deploy` publication) at the
-gateway rather than only the Foundry project identity.
+When model calls traverse an external AI Gateway, or a native Gateway in
+`existing` mode, allowlist each hosted agent's dedicated runtime identity
+(created on first `azd deploy` publication) at the gateway rather than only
+the Foundry project identity. A native Gateway in `new` mode receives these
+grants from Agent LZ.
 
 A [native Azure AI Gateway](native-ai-gateway.md) in `new` mode exports
 OpenTelemetry records to the workload Log Analytics workspace. Query
@@ -80,9 +82,12 @@ OpenTelemetry records to the workload Log Analytics workspace. Query
 Microsoft Entra `oid` and `appid`; prompts and completions are not captured.
 
 Disabling the Gateway (`AI_GATEWAY_ENABLED=false`) restores direct model calls
-first, then removes the Agent LZ-owned Gateway and its owned telemetry and
-private ingress resources. It leaves any shared private DNS zone intact and
-never changes or deletes an `existing` Gateway.
+first, restarts Container Apps callers and stops running Hosted sessions, then
+removes the Agent LZ-owned Gateway and its owned telemetry and private ingress
+resources. It keeps `ai-gateway-subnet` and its NSG, leaves any shared private
+DNS zone intact and never changes or deletes an `existing` Gateway. If it
+cannot confirm that every earlier caller stopped, it removes nothing. See
+[rollback](native-ai-gateway.md#rollback).
 
 Azure removes Gateway-scoped role assignments with the Gateway. Agent LZ does
 not explicitly delete role assignments. To remove the Gateway identity's stale

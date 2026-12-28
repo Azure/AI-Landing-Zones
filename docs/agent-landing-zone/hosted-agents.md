@@ -206,16 +206,24 @@ deployment step before admitting traffic. Runtime startup does not create
 resources, grant roles or repair missing foundation configuration.
 See [hosted access recovery](deploy-full-stack.md#recover-hosted-runtime-access).
 
-### AI Gateway allowlisting and external models
+### AI Gateway access and external models
 
-Each hosted agent publication creates a dedicated runtime managed identity on
-its first `azd deploy`, including two distinct runtime identities when
-`APPLICATION_MODE=both`. Allowlist each hosted agent's dedicated runtime
-identity at the AI Gateway rather than only the Foundry project identity.
+**Native AI Gateway.** With `AI_GATEWAY_ENABLED=true`, Hosted publications
+send model calls through the [native AI Gateway](native-ai-gateway.md). Each
+publication creates a dedicated runtime identity on its first `azd deploy`,
+including two distinct identities when `APPLICATION_MODE=both`. In `new` mode
+Agent LZ grants each one **AI Gateway Models User** on the Gateway. In
+`existing` mode it reports the principal IDs for the administrator.
 
-Deployments routing all model inference through an external AI Gateway set
-`DEPLOY_MODEL_DEPLOYMENTS=false` so local chat and embedding deployments and
-model quota preflight checks are skipped. Container Apps `profile_name`
+Turning the Gateway off stops running Hosted sessions so new calls go directly
+to Foundry. Hosted cannot use a private Gateway yet. See
+[supported hosts](native-ai-gateway.md#supported-hosts-and-networks).
+
+**External AI Gateway.** Deployments routing all model inference through an
+external AI Gateway set `DEPLOY_MODEL_DEPLOYMENTS=false` so local chat and
+embedding deployments and model quota preflight checks are skipped. Allowlist
+each hosted agent's dedicated runtime identity at that gateway yourself,
+rather than only the Foundry project identity. Container Apps `profile_name`
 resolves dynamically against `WORKLOAD_PROFILES`. See
 [external AI Gateway mode](configuration.md#model-deployments-and-external-ai-gateway)
 and [workload profiles](configuration.md#container-apps-workload-profiles).
