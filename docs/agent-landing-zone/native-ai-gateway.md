@@ -268,25 +268,44 @@ For `401`, `403`, `404` and `429` responses, see
 ## Rollback
 
 Set `AI_GATEWAY_ENABLED=false` and run `azd provision`. Agent LZ restores direct
-model calls first. It restarts Container Apps callers and stops the running
-Hosted sessions of every user, without deleting conversations. Stopping can
-interrupt a reply in progress. Only then does it remove a Gateway it created,
-with its private endpoint, DNS zone and telemetry component. It keeps
-`ai-gateway-subnet` and its NSG, and turning the Gateway on again reuses them.
-It never changes or deletes an `existing` Gateway or a shared DNS zone. See
-[Administration](operations.md) for the remaining role assignment cleanup.
+model calls first and restarts Container Apps callers. With Hosted it also
+stops the running Hosted sessions of every user, without deleting
+conversations. Stopping can interrupt a reply in progress. Then it removes a
+Gateway it created, with its private endpoint, DNS zone and telemetry
+component. It keeps `ai-gateway-subnet` and its NSG, and turning the Gateway on
+again reuses them. It never changes or deletes an `existing` Gateway or a
+shared DNS zone. See [Administration](operations.md) for the remaining role
+assignment cleanup.
 
-To see and stop other users' Hosted sessions, the deployment identity needs
-the **Foundry User** role on the Foundry project. If Agent LZ cannot confirm
-that every earlier caller stopped, for example because it cannot see all
-sessions or the stop times out, it removes nothing. Fix the cause and run
-`azd provision` again. It resumes the same turn-off.
-
-If you verified yourself that every earlier caller already calls Foundry
-directly, set `AI_GATEWAY_DIRECT_ROUTE_CONFIRMED=true` and run
-`azd provision` again. Agent LZ accepts it only on the retry of a turn-off it
-already recorded. Remove it when the turn-off finishes:
+With Hosted, the first `azd provision` stops before removing the Gateway,
+because new sessions can start after the stop. Check that every Hosted
+publication calls Foundry directly, then confirm and run `azd provision`
+again. Remove the confirmation when the turn-off finishes:
 
 ```bash
+azd env set AI_GATEWAY_DIRECT_ROUTE_CONFIRMED true
+azd provision
 azd env unset AI_GATEWAY_DIRECT_ROUTE_CONFIRMED
 ```
+
+Agent LZ accepts the confirmation only on a retry of a turn-off it already
+recorded. It never reuses a `true` left from an earlier turn-off. If the value
+was already `true` when this turn-off started, provisioning asks you to reset
+it. Set it to `false` and retry, check the route again, then confirm in a new
+retry:
+
+```bash
+azd env set AI_GATEWAY_DIRECT_ROUTE_CONFIRMED false
+azd provision
+azd env set AI_GATEWAY_DIRECT_ROUTE_CONFIRMED true
+azd provision
+azd env unset AI_GATEWAY_DIRECT_ROUTE_CONFIRMED
+```
+
+To see and stop other users' Hosted sessions, the deployment identity needs
+the **Foundry User** role on the Foundry project. If Agent LZ cannot stop every
+session, for example because it cannot see them all or the stop times out, fix
+the cause and run `azd provision` again. It resumes the same turn-off. With
+the confirmation set on a retry, it continues even when the stop fails. If no
+Orchestrator or MCP Container App can be restarted, Agent LZ asks for the same
+confirmation.

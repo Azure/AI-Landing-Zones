@@ -85,8 +85,8 @@ Disabling the Gateway (`AI_GATEWAY_ENABLED=false`) restores direct model calls
 first, restarts Container Apps callers and stops running Hosted sessions, then
 removes the Agent LZ-owned Gateway and its owned telemetry and private ingress
 resources. It keeps `ai-gateway-subnet` and its NSG, leaves any shared private
-DNS zone intact and never changes or deletes an `existing` Gateway. If it
-cannot confirm that every earlier caller stopped, it removes nothing. See
+DNS zone intact and never changes or deletes an `existing` Gateway. With
+Hosted, removal waits for your confirmation on a retry. See
 [rollback](native-ai-gateway.md#rollback).
 
 Azure removes Gateway-scoped role assignments with the Gateway. Agent LZ does

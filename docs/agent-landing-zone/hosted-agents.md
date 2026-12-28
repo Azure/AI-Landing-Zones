@@ -216,7 +216,8 @@ Agent LZ grants each one **AI Gateway Models User** on the Gateway. In
 `existing` mode it reports the principal IDs for the administrator.
 
 Turning the Gateway off stops running Hosted sessions so new calls go directly
-to Foundry. Hosted cannot use a private Gateway yet. See
+to Foundry. It removes the Gateway only after you confirm the direct route on a
+retry. Hosted cannot use a private Gateway yet. See
 [supported hosts](native-ai-gateway.md#supported-hosts-and-networks).
 
 **External AI Gateway.** Deployments routing all model inference through an

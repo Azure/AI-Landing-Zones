@@ -9,7 +9,7 @@ see [Validated releases](validated-releases.md).
 
 | Release | Highlights |
 | --- | --- |
-| [v7.7.1](https://github.com/Azure/agent-landing-zone/releases/tag/v7.7.1) | The [native AI Gateway](native-ai-gateway.md) also serves the Hosted Orchestrator through a public Gateway, with a grant for each publication and session stop on turn-off. A private Gateway no longer needs a prepared subnet: Agent LZ creates `ai-gateway-subnet` on first use and keeps it. The Gateway now lives in the Foundry resource group. |
+| [v7.7.1](https://github.com/Azure/agent-landing-zone/releases/tag/v7.7.1) | The [native AI Gateway](native-ai-gateway.md) also serves the Hosted Orchestrator through a public Gateway, with a grant for each publication. Turning it off stops Hosted sessions and waits for your confirmation on a retry. A private Gateway no longer needs a prepared subnet: Agent LZ creates `ai-gateway-subnet` on first use and keeps it. The Gateway now lives in the Foundry resource group. |
 | [v7.7.0](https://github.com/Azure/agent-landing-zone/releases/tag/v7.7.0) | Optional [native AI Gateway](native-ai-gateway.md) for Orchestrator and MCP model calls, new or existing, with private ingress, per-caller limits and telemetry. Off by default. |
 
 ## November 2026

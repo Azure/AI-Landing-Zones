@@ -1012,11 +1012,19 @@ Native Gateway provisioning also stops before it changes routing when:
   Agent LZ does not convert it. See
   [upgrading an earlier deployment](native-ai-gateway.md#upgrade-an-earlier-deployment).
 
-If turning the Gateway off stops before removing it, Agent LZ could not
-confirm that every earlier caller stopped. Give the deployment identity the
-**Foundry User** role on the Foundry project so it can see and stop every
-user's Hosted sessions, then run `azd provision` again. See
-[rollback](native-ai-gateway.md#rollback).
+If turning the Gateway off stops before removing it, read the message:
+
+- **With Hosted, a first stop is expected.** Check that every publication
+  calls Foundry directly, set `AI_GATEWAY_DIRECT_ROUTE_CONFIRMED=true` and run
+  `azd provision` again.
+- **A previous `AI_GATEWAY_DIRECT_ROUTE_CONFIRMED=true` cannot authorize the
+  turn-off.** Set it to `false` and run `azd provision`. Then check the route,
+  set it to `true` and run `azd provision` again.
+- **Hosted sessions could not be stopped.** Give the deployment identity the
+  **Foundry User** role on the Foundry project so it can see and stop every
+  user's Hosted sessions, then run `azd provision` again.
+
+See [rollback](native-ai-gateway.md#rollback).
 
 **Verify:** The same intended identity can perform the required operation while
 unauthorized users/documents remain denied.

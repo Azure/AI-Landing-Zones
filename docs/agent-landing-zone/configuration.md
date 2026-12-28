@@ -587,7 +587,7 @@ Set `AI_GATEWAY_ENABLED=true` to route Orchestrator model calls and MCP NL2SQL m
 | `AI_GATEWAY_TOKEN_LIMIT_COUNT`, `AI_GATEWAY_TOKEN_LIMIT_PERIOD` | `0`, `minute` | Optional token limit per caller identity, with the same periods. `new` mode only. |
 | `AI_GATEWAY_TELEMETRY_ENABLED` | `true` | Exports Gateway metrics, logs and traces to the workload Log Analytics workspace when one is deployed. `false` turns it off. `new` mode only. |
 | `EXISTING_PRIVATE_DNS_ZONE_AI_GATEWAY_RESOURCE_ID` | Empty | Existing hub `privatelink.<cluster>.ai.gateway.azure.com` zone for the Gateway private endpoint. `new` mode with `NETWORK_ISOLATION=true` only. |
-| `AI_GATEWAY_DIRECT_ROUTE_CONFIRMED` | Empty | Set to `true` only when turning the Gateway off cannot confirm that every earlier caller stopped, and you verified yourself that they all call Foundry directly. Accepted only on the retry of a turn-off Agent LZ already recorded. Remove it when the turn-off finishes. |
+| `AI_GATEWAY_DIRECT_ROUTE_CONFIRMED` | Empty | Set to `true` only on a retry of a turn-off Agent LZ already recorded, after you checked that every earlier caller calls Foundry directly. A Hosted turn-off needs it. A `true` already set when the turn-off starts is never reused. Set `false`, retry, then confirm in a new retry. Remove it when the turn-off finishes. |
 
 Keep in mind:
 
