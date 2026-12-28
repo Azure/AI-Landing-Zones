@@ -155,9 +155,14 @@ Gateway in the Foundry resource group.
 With Bicep, provisioning removes the old Gateway stack only after it confirms
 the route is off and, for Hosted, that the turn-off finished. If it finds both
 stacks, or a stack holds resources outside the Gateway, it stops and deletes
-nothing. Terraform moves the resources it owns in its state. Resource groups,
-networks and subnets are never moved or deleted. A Gateway you manage
-yourself (`existing` mode) stays where it is.
+nothing.
+
+With Terraform, the plan changes the resource group of the Gateway resources
+it manages. This can delete and recreate them, so review the plan before you
+apply it.
+
+Neither path deletes the configured resource groups, the network or its
+subnets. A Gateway you manage yourself (`existing` mode) stays as it is.
 
 ## Identities and roles
 
