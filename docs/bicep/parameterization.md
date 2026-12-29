@@ -299,6 +299,17 @@ network; **peering alone does not propagate DNS zone links**.
 With `policyManagedPrivateDns=true`, use the Policy-owned DNS model instead of
 BYO overrides and agree who creates zone groups, records and links.
 
+In this mode, the template does not create Private DNS zones, VNet links or
+private-endpoint DNS zone groups. The platform policy or central networking
+team must provide the required zone groups, records and links or resolver
+forwarding before clients can resolve the private endpoints.
+
+The setting changes DNS ownership only. With network isolation selected,
+services including Microsoft Foundry retain their private endpoints and
+disabled public network access. See the supported v7.7.0
+[Bicep DNS controls](https://github.com/Azure/agent-landing-zone/blob/v7.7.0/infra/bicep/main.bicep)
+and [Foundry account implementation](https://github.com/Azure/agent-landing-zone/blob/v7.7.0/infra/bicep/modules/ai-foundry/foundry/modules/account.bicep).
+
 | Parameter | Zone |
 |---|---|
 | `existingPrivateDnsZoneCogSvcsResourceId` | `privatelink.cognitiveservices.azure.com` (Cognitive Services / Foundry) |
