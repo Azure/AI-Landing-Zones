@@ -449,7 +449,12 @@ Keep in mind:
 | --- | --- | --- |
 | `DEPLOY_POSTGRESQL` | `false` | Strict boolean that adds the optional PostgreSQL server. |
 
-Server defaults: version 16, Burstable `Standard_B1ms`, 32 GiB storage, 7-day backup, HA `Disabled`, geo-backup `false` and auto-grow `false`.
+For enterprise deployments, explicitly select `NETWORK_ISOLATION=true` before
+first provision. PostgreSQL uses Private Link/private DNS with public access
+disabled, regardless of common allowlists. This recommendation does not change
+the shipped `NETWORK_ISOLATION=false` default.
+
+Server defaults: version 16, Burstable `Standard_B1ms`, 32 GiB storage, 7-day backup, HA `Disabled`, geo-backup `false` and auto-grow `false`. These are a development profile, not a production SLA.
 
 Keep in mind:
 
@@ -458,7 +463,7 @@ Keep in mind:
 
 <details markdown="1"><summary>More about PostgreSQL inputs</summary>
 
-- Basic network mode uses a dedicated ACA NAT and restricted public PostgreSQL access. Isolated mode uses Private Link with public access disabled, regardless of common allowlists.
+- Restricted public access through a dedicated ACA NAT remains a [secondary Basic configuration option](postgresql.md#configure-either-provider), only where organizational policy permits it. It is not the recommended enterprise path.
 - PostgreSQL does not select MCP or NL2SQL, and it does not replace Cosmos DB.
 - Typed operator ranges and existing PostgreSQL DNS zone IDs have no string environment aliases.
 - [Optional PostgreSQL](postgresql.md) lists all inputs, validations, flat `agent-lz` keys and manual SQL grants.

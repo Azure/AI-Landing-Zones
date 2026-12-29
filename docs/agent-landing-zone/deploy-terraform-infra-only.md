@@ -373,8 +373,10 @@ If a different identity runs `azd deploy`, give it the access in
 
 ## Optional PostgreSQL before first provision
 
-For a fresh custom consumer, choose Basic dedicated ACA NAT/restricted public PG
-or isolated PE/DNS, then supply the explicit Entra admin. Follow
+For a fresh custom consumer, explicitly select `NETWORK_ISOLATION=true` for the
+enterprise private design: an application Private Endpoint/private DNS with
+public PostgreSQL access disabled. PostgreSQL remains default-off; supply the
+explicit Entra administrator when enabling it. Follow
 [Optional PostgreSQL](postgresql.md) for inputs/defaults, operator access and
 manual OID-bound schema CRUD. No bundled runtime/NL2SQL/Cosmos migration occurs.
 
