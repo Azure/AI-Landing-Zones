@@ -7856,7 +7856,11 @@ The deployment selects application Cosmos DB automatically when a selected featu
 </tr>
 </tbody>
 </table>
-<p>Server defaults: version 16, Burstable <code>Standard_B1ms</code>, 32 GiB storage, 7-day backup, HA <code>Disabled</code>, geo-backup <code>false</code> and auto-grow <code>false</code>.</p>
+<p>For enterprise deployments, explicitly select <code>NETWORK_ISOLATION=true</code> before
+first provision. PostgreSQL uses Private Link/private DNS with public access
+disabled, regardless of common allowlists. This recommendation does not change
+the shipped <code>NETWORK_ISOLATION=false</code> default.</p>
+<p>Server defaults: version 16, Burstable <code>Standard_B1ms</code>, 32 GiB storage, 7-day backup, HA <code>Disabled</code>, geo-backup <code>false</code> and auto-grow <code>false</code>. These are a development profile, not a production SLA.</p>
 <p>Keep in mind:</p>
 <ul>
 <li>Fresh custom ACA deployments supply the administrator object ID, name and type explicitly.</li>
@@ -7865,7 +7869,7 @@ The deployment selects application Cosmos DB automatically when a selected featu
 <details>
 <summary>More about PostgreSQL inputs</summary>
 <ul>
-<li>Basic network mode uses a dedicated ACA NAT and restricted public PostgreSQL access. Isolated mode uses Private Link with public access disabled, regardless of common allowlists.</li>
+<li>Restricted public access through a dedicated ACA NAT remains a <a href="../postgresql/#configure-either-provider">secondary Basic configuration option</a>, only where organizational policy permits it. It is not the recommended enterprise path.</li>
 <li>PostgreSQL does not select MCP or NL2SQL, and it does not replace Cosmos DB.</li>
 <li>Typed operator ranges and existing PostgreSQL DNS zone IDs have no string environment aliases.</li>
 <li><a href="../postgresql/">Optional PostgreSQL</a> lists all inputs, validations, flat <code>agent-lz</code> keys and manual SQL grants.</li>

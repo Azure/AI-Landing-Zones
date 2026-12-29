@@ -5920,10 +5920,11 @@
 Its development defaults are PostgreSQL 16, Burstable <code>Standard_B1ms</code>, 32 GiB
 storage and 7-day backup retention, with high availability, geo-redundant
 backup and storage auto-grow off. These defaults are not a production SLA.
-Budget compute, storage and backup. Without network isolation, also budget the
-dedicated NAT gateway hours, data processing and static public IPv4 address
-of the Container Apps environment. With network isolation, budget the private
-endpoint and private DNS instead. Add transfer, application usage and logs.
+For the recommended enterprise design, budget compute, storage, backup, the
+private endpoint and private DNS. The secondary Basic configuration instead
+adds dedicated Standard NAT gateway hours, data processing and a static public
+IPv4 address for the Container Apps environment. Add transfer, application usage
+and logs.
 High availability, larger SKUs, geo-redundant backup and longer retention add
 cost. Regional capacity or policy can block a profile, which is never silently
 downgraded. Disabled deployments have no PostgreSQL resource cost.</p>
