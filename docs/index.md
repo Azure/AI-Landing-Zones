@@ -79,12 +79,12 @@ Reference architectures and deployable Azure foundations for your AI application
 
 ## Reference architectures. { #reference-architectures }
 
-Explore Agent Landing Zone, integrated with AI Gateway Landing Zone, or on its own.
+Explore Agent Landing Zone, integrated with an external AI Gateway Landing Zone, or on its own.
 
 <div class="architecture-workbench" data-home-tabs markdown="1">
 <div class="home-tabs" role="tablist" aria-label="Reference architecture" hidden>
 <button type="button" role="tab" id="tab-hub" aria-selected="true" aria-controls="architecture-hub">Agent Landing Zone</button>
-<button type="button" role="tab" id="tab-gateway" aria-selected="false" aria-controls="architecture-gateway" tabindex="-1">AI Gateway Landing Zone</button>
+<button type="button" role="tab" id="tab-gateway" aria-selected="false" aria-controls="architecture-gateway" tabindex="-1">External AI Gateway</button>
 <button type="button" role="tab" id="tab-standalone" aria-selected="false" aria-controls="architecture-standalone" tabindex="-1">Standalone</button>
 </div>
 
@@ -95,9 +95,9 @@ Explore Agent Landing Zone, integrated with AI Gateway Landing Zone, or on its o
 Agent Landing Zone connects to a platform that provides shared connectivity, DNS and egress services.
 
 <figure class="architecture-figure" markdown="1">
-![Agent Landing Zone reference architecture; Application Gateway is optional and not deployed by default](architecture/media/AI-Landing-Zone-with-platform.png?v=b1f8cf11f239){ width=6400 height=3829 loading=lazy }
+![Agent Landing Zone reference architecture; Application Gateway is optional and not deployed by default](architecture/media/AI-Landing-Zone-with-platform.png?v=6e990004ec95){ width=6400 height=3880 loading=lazy }
 <figcaption markdown="block">
-[Enlarge the Agent Landing Zone diagram](architecture/media/AI-Landing-Zone-with-platform.png?v=b1f8cf11f239)
+[Enlarge the Agent Landing Zone diagram](architecture/media/AI-Landing-Zone-with-platform.png?v=6e990004ec95)
 
 Resource selection and reuse depend on your implementation and settings. Application Gateway is optional and not deployed by default. This reference shows the default hosted application without application Cosmos DB or its private endpoint; Foundry Agent Service's separate backing resources are retained.
 </figcaption>
@@ -105,16 +105,16 @@ Resource selection and reuse depend on your implementation and settings. Applica
 </div>
 
 <div id="architecture-gateway" class="architecture-panel" role="tabpanel" aria-labelledby="tab-gateway" tabindex="0" markdown="1">
-<h3 class="home-panel-title">Agent Landing Zone with AI Gateway</h3>
+<h3 class="home-panel-title">Agent Landing Zone with an external AI Gateway</h3>
 
-Combine many Agent Landing Zones as spokes for agents to an AI Gateway Landing Zone as hub for models. The gateway has its own deployment and connectivity requirements; Agent Landing Zone does not provision it automatically.
+Combine many Agent Landing Zones as spokes for agents with an external AI Gateway Landing Zone as hub for models. It uses API Management, based on the Citadel Governance Hub, and has its own deployment and connectivity requirements. Agent Landing Zone does not provision it. For the optional Gateway that Agent Landing Zone deploys, see [Native AI Gateway](agent-landing-zone/native-ai-gateway.md).
 
 <figure class="architecture-figure" markdown="1">
-![AI Gateway Landing Zone reference architecture; Application Gateway is optional and not deployed by default](architecture/media/AI-Landing-Zones-APIM.png?v=e54d21a5cdd6){ width=6400 height=5867 loading=lazy }
+![Agent Landing Zone with an external AI Gateway Landing Zone on API Management; Application Gateway is optional and not deployed by default](architecture/media/AI-Landing-Zones-APIM.png?v=e54d21a5cdd6){ width=6400 height=5867 loading=lazy }
 <figcaption markdown="block">
-[Enlarge the integrated gateway diagram](architecture/media/AI-Landing-Zones-APIM.png?v=e54d21a5cdd6)
+[Enlarge the external AI Gateway diagram](architecture/media/AI-Landing-Zones-APIM.png?v=e54d21a5cdd6)
 
-Resource selection and reuse depend on your implementation and settings. Application Gateway is optional and not deployed by default. The Agent Landing Zone portion shows the default hosted application without application Cosmos DB or its private endpoint; Foundry Agent Service's separate backing resources are retained.
+Resource selection and reuse depend on your implementation and settings. Application Gateway is optional and not deployed by default. The Agent Landing Zone portion shows the default hosted application without application Cosmos DB or its private endpoint; Foundry Agent Service's separate backing resources are retained. The API Management gateway shown is external and deployed separately. It is not the native AI Gateway.
 </figcaption>
 </figure>
 </div>
@@ -126,9 +126,9 @@ Resource selection and reuse depend on your implementation and settings. Applica
 Deploy an independent environment where your team manages the network, without a shared platform hub.
 
 <figure class="architecture-figure" markdown="1">
-![Standalone Agent Landing Zone reference architecture; Application Gateway is optional and not deployed by default](architecture/media/AI-Landing-Zone-without-platform.png?v=9ab090b2dd0d){ width=6400 height=3953 loading=lazy }
+![Standalone Agent Landing Zone reference architecture; Application Gateway is optional and not deployed by default](architecture/media/AI-Landing-Zone-without-platform.png?v=8698814edeb5){ width=6400 height=4004 loading=lazy }
 <figcaption markdown="block">
-[Enlarge the standalone diagram](architecture/media/AI-Landing-Zone-without-platform.png?v=9ab090b2dd0d)
+[Enlarge the standalone diagram](architecture/media/AI-Landing-Zone-without-platform.png?v=8698814edeb5)
 
 Resource selection and reuse depend on your implementation and settings. Application Gateway is optional and not deployed by default. This reference shows the default hosted application without application Cosmos DB or its private endpoint; Foundry Agent Service's separate backing resources are retained.
 </figcaption>

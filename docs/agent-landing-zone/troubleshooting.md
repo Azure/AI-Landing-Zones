@@ -973,16 +973,19 @@ Hosted bootstrap, native invocation, product metadata and panel permissions are
 reconciled separately.
 Use the relevant workflow to grant only the roles required by the actual caller.
 
-When model or tool calls traverse an AI Gateway and return HTTP `401` or `403`,
-confirm that each hosted agent's **dedicated runtime identity** (created on
-first `azd deploy` publication, including both publications when
+When model or tool calls traverse an external AI Gateway and return HTTP `401`
+or `403`, confirm that each hosted agent's **dedicated runtime identity**
+(created on first `azd deploy` publication, including both publications when
 `APPLICATION_MODE=both`) is allowlisted at the AI Gateway rather than only the
 Foundry project identity.
 
 With the [native Azure AI Gateway](native-ai-gateway.md), a `401` usually
 means the caller token is not for the `https://ai.gateway.azure.com` audience,
-and a `403` means the Orchestrator or MCP identity lacks **AI Gateway Models
-User** on the Gateway. A `404` naming the model alias means the alias is not
+and a `403` means the calling identity (a Hosted publication, or the Container
+Apps Orchestrator or MCP) lacks **AI Gateway Models User** on the Gateway. In
+`new` mode, run `azd deploy` again to restore a missing Hosted grant. In
+`existing` mode, ask the administrator to grant the principal IDs that
+`azd deploy` reports. A `404` naming the model alias means the alias is not
 published; in `existing` mode the administrator must publish aliases named like
 the `modelDeploymentList` chat and embedding deployments. A `429` with
 `Retry-After` comes from `AI_GATEWAY_REQUEST_LIMIT_*` or
@@ -991,6 +994,37 @@ before creating the Gateway until the `Microsoft.Network/AllowPrivateEndpoints`
 subscription feature is `Registered`. If provisioning reports that the
 telemetry component has no OTLP endpoints, run `azd provision` again after a
 few minutes.
+
+Native Gateway provisioning also stops before it changes routing when:
+
+- **The Orchestrator is Hosted and the Gateway is private**, or Agent LZ cannot
+  tell whether an `existing` Gateway is private. This pairing is blocked until
+  it is verified. Use a public Gateway, run the Orchestrator on Container Apps
+  or keep the Gateway off. See
+  [supported hosts](native-ai-gateway.md#supported-hosts-and-networks).
+- **No outbound subnet is available** for a private `new` Gateway. Keep
+  `DEPLOY_SUBNETS` and `DEPLOY_AI_GATEWAY_SUBNET` set to `true`, or set
+  `AI_GATEWAY_BACKEND_SUBNET_ID`.
+- **`AI_GATEWAY_BACKEND_SUBNET_ID` is rejected.** Check that the subnet exists,
+  is dedicated, is in the Gateway region and is delegated only to
+  `Microsoft.App/environments`.
+- **An earlier `ai-gateway-subnet` is delegated to `Microsoft.Web/serverFarms`.**
+  Agent LZ does not convert it. See
+  [upgrading an earlier deployment](native-ai-gateway.md#upgrade-an-earlier-deployment).
+
+If turning the Gateway off stops before removing it, read the message:
+
+- **With Hosted, a first stop is expected.** Check that every publication
+  calls Foundry directly, set `AI_GATEWAY_DIRECT_ROUTE_CONFIRMED=true` and run
+  `azd provision` again.
+- **A previous `AI_GATEWAY_DIRECT_ROUTE_CONFIRMED=true` cannot authorize the
+  turn-off.** Set it to `false` and run `azd provision`. Then check the route,
+  set it to `true` and run `azd provision` again.
+- **Hosted sessions could not be stopped.** Give the deployment identity the
+  **Foundry User** role on the Foundry project so it can see and stop every
+  user's Hosted sessions, then run `azd provision` again.
+
+See [rollback](native-ai-gateway.md#rollback).
 
 **Verify:** The same intended identity can perform the required operation while
 unauthorized users/documents remain denied.

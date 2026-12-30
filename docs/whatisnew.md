@@ -6,7 +6,7 @@ Site-wide announcements and major milestones, grouped by month. For release deta
 
 ## December 2026
 
-- Agent Landing Zone v7.7 adds an optional [native AI Gateway](agent-landing-zone/native-ai-gateway.md) for model calls. See [Agent Landing Zone What's new](agent-landing-zone/whats-new.md#december-2026).
+- Agent Landing Zone v7.7 adds an optional [native AI Gateway](agent-landing-zone/native-ai-gateway.md) for model calls, from Container Apps or, since v7.7.1, a Hosted Orchestrator. See [Agent Landing Zone What's new](agent-landing-zone/whats-new.md#december-2026).
 
 ## November 2026
 

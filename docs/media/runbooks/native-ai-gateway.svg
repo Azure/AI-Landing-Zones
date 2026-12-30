@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1140" viewBox="0 0 1000 1140" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1160" viewBox="0 0 1200 1160" role="img" aria-labelledby="title desc">
   <title id="title">Native AI Gateway routes model calls</title>
-  <desc id="desc">Shown for new mode with NETWORK_ISOLATION=true. In the spoke VNet, the Orchestrator and MCP Server Container Apps in the Container Apps environment subnet call the Gateway over HTTPS with a Microsoft Entra token. They reach it through the Gateway-owned private endpoint in pe-subnet. A private DNS zone named privatelink.&lt;cluster&gt;.ai.gateway.azure.com, linked to the spoke VNet, resolves the Gateway hostname to the endpoint IP. The Gateway has public network access disabled and publishes the chat and embedding aliases. It reaches the private Foundry account through a backend subnet you supply, delegated to Microsoft.App/environments, using its managed identity with the Foundry User role. Callers need the AI Gateway Models User role. Telemetry goes to a Gateway-owned Application Insights component on the workload Log Analytics workspace without prompts or completions. The ai-gateway-subnet reserved for APIM-based gateways is not used. Foundry IQ Search-to-model calls and MCP tool and Toolbox calls stay direct.</desc>
+  <desc id="desc">Shown for new mode with NETWORK_ISOLATION=true. The Orchestrator and the optional MCP Server run as Container Apps in the Container Apps environment subnet. They call the Gateway over HTTPS with a Microsoft Entra token, through the Gateway private endpoint pe-&lt;gateway&gt; with group Gateway in pe-subnet. A private DNS zone named privatelink.&lt;cluster&gt;.ai.gateway.azure.com, linked to the spoke VNet, resolves the Gateway hostname. The Azure AI Gateway, in the Foundry resource group, has public network access disabled and publishes the chat and embedding aliases. It leaves through ai-gateway-subnet, which Agent LZ creates on first use and delegates to Microsoft.App/environments, or through a subnet supplied with AI_GATEWAY_BACKEND_SUBNET_ID. It reaches the Foundry private endpoint, with group account, in the same pe-subnet, using its managed identity with the Foundry User role. No private endpoint is placed in ai-gateway-subnet. A Hosted Orchestrator in agent-subnet is shown without a connection to the private Gateway. Hosted uses a public Gateway for now. Callers need the AI Gateway Models User role. Telemetry goes to a Gateway-owned Application Insights component on the workload Log Analytics workspace without prompts or completions. Foundry IQ Search-to-model calls and MCP tool and Toolbox calls stay direct.</desc>
   <!-- Azure public service icons, V25 pack. https://learn.microsoft.com/azure/architecture/icons/ -->
   <defs>
-    <style>text{font-family:"Segoe UI",sans-serif;fill:#1e3646;font-size:22px}.title{font-size:28px;font-weight:700}.heading{font-size:23px;font-weight:700}.label{font-size:20px}.small{font-size:18px}.node{fill:#fff;stroke:#9bb2c4;stroke-width:1.5}.group{fill:#f3f8fc;stroke:#9bb2c4;stroke-width:1.5}.header{fill:#e1edf4;stroke:#9bb2c4;stroke-width:1.5}.subnet{fill:#fbfdfe;stroke:#9bb2c4;stroke-width:1.5}.unused{fill:#f4f4f4;stroke:#9bb2c4;stroke-width:1.5;stroke-dasharray:6 5}.flow{fill:none;stroke:#32698e;stroke-width:2;marker-end:url(#arrow)}.line{fill:none;stroke:#32698e;stroke-width:2}.link{fill:none;stroke:#6f8aa0;stroke-width:2;stroke-dasharray:7 6}.dashflow{fill:none;stroke:#6f8aa0;stroke-width:2;stroke-dasharray:7 6;marker-end:url(#arrow2)}</style>
+    <style>text{font-family:"Segoe UI",sans-serif;fill:#1e3646;font-size:22px}.title{font-size:28px;font-weight:700}.heading{font-size:23px;font-weight:700}.label{font-size:20px}.small{font-size:18px}.node{fill:#fff;stroke:#9bb2c4;stroke-width:1.5}.group{fill:#f3f8fc;stroke:#9bb2c4;stroke-width:1.5}.header{fill:#e1edf4;stroke:#9bb2c4;stroke-width:1.5}.subnet{fill:#fbfdfe;stroke:#9bb2c4;stroke-width:1.5}.egress{fill:#fff8e6;stroke:#c98a1b;stroke-width:1.5}.gwpe{fill:#eef5ff;stroke:#3f74c4;stroke-width:1.5}.fpe{fill:#eefaf1;stroke:#3f9a5c;stroke-width:1.5}.flow{fill:none;stroke:#32698e;stroke-width:2;marker-end:url(#arrow)}.link{fill:none;stroke:#6f8aa0;stroke-width:2;stroke-dasharray:7 6}.dashflow{fill:none;stroke:#6f8aa0;stroke-width:2;stroke-dasharray:7 6;marker-end:url(#arrow2)}</style>
     <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 10 5 0 10Z" fill="#32698e"/></marker>
     <marker id="arrow2" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 10 5 0 10Z" fill="#6f8aa0"/></marker>
     <symbol id="vnet" viewBox="0 0 18 18">
@@ -31,76 +31,85 @@
       <defs><linearGradient id="a3a44093-b157-426e-a8fe-cec9f9c23978" x1="11.729" y1="4.88" x2="11.729" y2="13.099" gradientUnits="userSpaceOnUse"><stop offset="0.001" stop-color="#773adc"/><stop offset="0.528" stop-color="#6635bb"/><stop offset="1" stop-color="#552f99"/></linearGradient><linearGradient id="ad838859-03f4-472f-81bc-ebc921d71335" x1="6.35" y1="13.914" x2="6.35" y2="4.198" gradientUnits="userSpaceOnUse"><stop offset="0.001" stop-color="#773adc"/><stop offset="0.307" stop-color="#793ddd"/><stop offset="0.532" stop-color="#8046e1"/><stop offset="0.731" stop-color="#8c56e7"/><stop offset="0.915" stop-color="#9c6def"/><stop offset="1" stop-color="#a67af4"/></linearGradient></defs><g id="ae82470d-7a6c-4dfe-8533-59d8ff948629"><g><path d="M8.617,8.644H.639V1.784A1.16,1.16,0,0,1,1.788.624H8.617ZM1.63,7.653h6V1.594H1.788a.158.158,0,0,0-.158.158h0Z" fill="#949494"/><path d="M17.5,8.644H9.523V.624h6.828A1.16,1.16,0,0,1,17.5,1.784Zm-6.987-.991h6V1.784a.157.157,0,0,0-.123-.187.2.2,0,0,0-.035,0H10.513Z" fill="#949494"/><path d="M8.617,17.485H1.788A1.149,1.149,0,0,1,.639,16.347V9.476H8.617ZM1.63,10.467v5.88a.158.158,0,0,0,.158.158H7.626V10.467Z" fill="#949494"/><path d="M16.351,17.485H9.523V9.476H17.5v6.871A1.149,1.149,0,0,1,16.351,17.485Zm-5.838-.991h5.838a.157.157,0,0,0,.158-.158V10.467h-6Z" fill="#949494"/><path d="M14.6,6.294a.294.294,0,0,0-.2-.278L9.044,4.205A.128.128,0,0,0,9,4.2H9a.132.132,0,0,0-.133.133v9.445A.133.133,0,0,0,9,13.911H9a.138.138,0,0,0,.049-.01l5.365-2.145a.292.292,0,0,0,.184-.272Z" fill="url(#a3a44093-b157-426e-a8fe-cec9f9c23978)"/><path d="M8.966,4.2l-5.293.966a.161.161,0,0,0-.13.158V12.63a.16.16,0,0,0,.126.157L8.962,13.91a.161.161,0,0,0,.191-.121.22.22,0,0,0,0-.036V4.358A.16.16,0,0,0,9,4.2.163.163,0,0,0,8.966,4.2Z" fill="url(#ad838859-03f4-472f-81bc-ebc921d71335)"/><path d="M6.52,5.656v6.8l1.842.3V5.335Zm-2.262.367v5.955l1.6.326V5.754Z" fill="#b796f9" opacity="0.5"/></g></g>
     </symbol>
   </defs>
-  <rect width="1000" height="1140" fill="#fff"/>
+  <rect width="1200" height="1160" fill="#fff"/>
   <text class="title" x="40" y="52">Native AI Gateway routes model calls</text>
-  <text x="40" y="88">Optional and off by default. Shown: new mode with NETWORK_ISOLATION=true.</text>
-  <rect class="group" x="40" y="130" width="560" height="760"/>
-  <rect class="header" x="40" y="130" width="560" height="62"/>
-  <use href="#vnet" x="56" y="139" width="44" height="44" aria-hidden="true"/>
-  <text class="heading" x="114" y="170">Spoke VNet</text>
-  <rect class="subnet" x="60" y="210" width="520" height="185"/>
-  <use href="#subnet" x="76" y="222" width="30" height="30" aria-hidden="true"/>
-  <text class="label" x="116" y="245">aca-environment-subnet</text>
-  <rect class="node" x="80" y="270" width="230" height="105"/>
-  <use href="#aca" x="95" y="288" width="40" height="40" aria-hidden="true"/>
-  <text class="heading" x="145" y="315">Orchestrator</text>
-  <text class="label" x="145" y="350">Managed identity</text>
-  <rect class="node" x="330" y="270" width="230" height="105"/>
-  <use href="#aca" x="345" y="288" width="40" height="40" aria-hidden="true"/>
-  <text class="heading" x="395" y="315">MCP Server</text>
-  <text class="label" x="395" y="350">Managed identity</text>
-  <path class="line" d="M195 375V412H445V375"/>
-  <path class="flow" d="M320 412V495"/>
-  <text class="small" x="334" y="432">HTTPS · Entra token</text>
-  <rect class="subnet" x="60" y="440" width="520" height="150"/>
-  <use href="#subnet" x="76" y="452" width="30" height="30" aria-hidden="true"/>
-  <text class="label" x="116" y="475">pe-subnet</text>
-  <rect class="node" x="80" y="495" width="480" height="78"/>
-  <use href="#pe" x="95" y="512" width="42" height="42" aria-hidden="true"/>
-  <text class="heading" x="150" y="527">Private endpoint pe-&lt;gateway&gt;</text>
-  <text class="label" x="150" y="558">Gateway-owned · group Gateway</text>
-  <path class="flow" d="M560 534H660"/>
-  <rect class="subnet" x="60" y="635" width="520" height="170"/>
-  <use href="#subnet" x="76" y="647" width="30" height="30" aria-hidden="true"/>
-  <text class="label" x="116" y="670">Backend subnet you supply</text>
-  <text class="label" x="80" y="712">Delegated to Microsoft.App/environments</text>
-  <text class="label" x="80" y="742">AI_GATEWAY_BACKEND_SUBNET_ID</text>
-  <text class="label" x="80" y="772">Never created or changed by Agent LZ</text>
-  <rect class="unused" x="360" y="820" width="220" height="60"/>
-  <text class="small" x="375" y="845">ai-gateway-subnet</text>
-  <text class="small" x="375" y="870">APIM only · not used</text>
-  <path class="flow" d="M200 805V930"/>
-  <text class="small" x="214" y="850">Gateway identity</text>
-  <text class="small" x="214" y="874">Foundry User</text>
-  <rect class="node" x="660" y="210" width="300" height="185"/>
-  <use href="#dns" x="676" y="226" width="40" height="40" aria-hidden="true"/>
-  <text class="heading" x="728" y="254">Private DNS zone</text>
-  <text class="label" x="680" y="296">privatelink.&lt;cluster&gt;.</text>
-  <text class="label" x="680" y="324">ai.gateway.azure.com</text>
-  <text class="label" x="680" y="366">Linked to the spoke VNet</text>
-  <path class="link" d="M660 302H580"/>
-  <rect class="node" x="660" y="440" width="300" height="150"/>
-  <rect class="header" x="660" y="440" width="300" height="62"/>
-  <use href="#aigw" x="674" y="449" width="44" height="44" aria-hidden="true"/>
-  <text class="heading" x="730" y="480">AI Gateway</text>
-  <text class="label" x="680" y="535">Public access disabled</text>
-  <text class="label" x="680" y="568">Chat and embedding aliases</text>
-  <path class="flow" d="M700 590V612H470V635"/>
-  <path class="dashflow" d="M860 590V635"/>
-  <rect class="node" x="660" y="635" width="300" height="170"/>
-  <use href="#insights" x="676" y="651" width="40" height="40" aria-hidden="true"/>
-  <text class="heading" x="728" y="679">Telemetry</text>
-  <text class="label" x="680" y="720">&lt;gateway&gt;-insights</text>
-  <text class="label" x="680" y="748">to Log Analytics</text>
-  <text class="label" x="680" y="784">No prompts or completions</text>
-  <rect class="node" x="40" y="930" width="560" height="110"/>
-  <use href="#foundry" x="58" y="960" width="46" height="46" aria-hidden="true"/>
-  <text class="heading" x="120" y="975">Private Foundry account</text>
-  <text class="label" x="120" y="1010">Chat and embedding deployments</text>
-  <rect class="node" x="660" y="930" width="300" height="110"/>
-  <text class="heading" x="680" y="966">Stay direct</text>
-  <text class="label" x="680" y="999">Foundry IQ Search-to-model</text>
-  <text class="label" x="680" y="1026">MCP tools and Toolbox</text>
-  <text class="label" x="40" y="1090">Callers need AI Gateway Models User on the Gateway.</text>
-  <text class="label" x="40" y="1120">Dashed lines: DNS link, telemetry and the unused APIM subnet.</text>
+  <text x="40" y="88">Optional and off by default. Shown: new mode with NETWORK_ISOLATION=true. Numbers follow one call.</text>
+  <rect class="node" x="40" y="130" width="380" height="160"/>
+  <use href="#dns" x="56" y="144" width="40" height="40" aria-hidden="true"/>
+  <text class="heading" x="108" y="172">Private DNS zone</text>
+  <text class="label" x="60" y="210">privatelink.&lt;cluster&gt;.</text>
+  <text class="label" x="60" y="237">ai.gateway.azure.com</text>
+  <text class="label" x="60" y="272">Linked to the spoke VNet</text>
+  <path class="link" d="M230 290V340"/>
+  <rect class="node" x="460" y="130" width="340" height="160"/>
+  <rect class="header" x="460" y="130" width="340" height="62"/>
+  <use href="#aigw" x="474" y="139" width="44" height="44" aria-hidden="true"/>
+  <text class="heading" x="530" y="170">2 · Azure AI Gateway</text>
+  <text class="label" x="480" y="222">Foundry resource group</text>
+  <text class="label" x="480" y="249">Public access disabled</text>
+  <text class="label" x="480" y="276">Chat and embedding aliases</text>
+  <path class="dashflow" d="M800 210H840"/>
+  <rect class="node" x="840" y="130" width="320" height="160"/>
+  <use href="#insights" x="856" y="144" width="40" height="40" aria-hidden="true"/>
+  <text class="heading" x="908" y="172">Telemetry</text>
+  <text class="label" x="860" y="210">&lt;gateway&gt;-insights</text>
+  <text class="label" x="860" y="240">to Log Analytics</text>
+  <text class="label" x="860" y="272">No prompts or completions</text>
+  <rect class="group" x="40" y="340" width="1120" height="550"/>
+  <rect class="header" x="40" y="340" width="1120" height="62"/>
+  <use href="#vnet" x="56" y="349" width="44" height="44" aria-hidden="true"/>
+  <text class="heading" x="114" y="380">Spoke VNet</text>
+  <rect class="subnet" x="60" y="420" width="340" height="220"/>
+  <use href="#subnet" x="76" y="432" width="30" height="30" aria-hidden="true"/>
+  <text class="label" x="116" y="455">aca-environment-subnet</text>
+  <rect class="node" x="80" y="470" width="300" height="76"/>
+  <use href="#aca" x="94" y="488" width="40" height="40" aria-hidden="true"/>
+  <text class="heading" x="146" y="501">Orchestrator</text>
+  <text class="label" x="146" y="530">Container Apps</text>
+  <rect class="node" x="80" y="554" width="300" height="76"/>
+  <use href="#aca" x="94" y="572" width="40" height="40" aria-hidden="true"/>
+  <text class="heading" x="146" y="585">MCP Server</text>
+  <text class="label" x="146" y="614">Optional</text>
+  <rect class="egress" x="460" y="420" width="340" height="220"/>
+  <use href="#subnet" x="476" y="432" width="30" height="30" aria-hidden="true"/>
+  <text class="heading" x="516" y="456">3 · ai-gateway-subnet</text>
+  <text class="label" x="480" y="496">Gateway outbound</text>
+  <text class="label" x="480" y="528">Microsoft.App/environments</text>
+  <rect class="subnet" x="840" y="420" width="300" height="220"/>
+  <use href="#subnet" x="856" y="432" width="30" height="30" aria-hidden="true"/>
+  <text class="label" x="896" y="455">agent-subnet</text>
+  <rect class="node" x="860" y="470" width="260" height="76"/>
+  <use href="#foundry" x="874" y="488" width="40" height="40" aria-hidden="true"/>
+  <text class="heading" x="926" y="501">Orchestrator</text>
+  <text class="label" x="926" y="530">Foundry Hosted</text>
+  <text class="small" x="244" y="668">HTTPS · Entra token</text>
+  <path class="flow" d="M630 290V420"/>
+  <text class="small" x="714" y="668">Gateway identity · Foundry User</text>
+  <rect class="subnet" x="60" y="680" width="1080" height="190"/>
+  <use href="#subnet" x="760" y="692" width="30" height="30" aria-hidden="true"/>
+  <text class="label" x="800" y="715">pe-subnet · two private endpoints</text>
+  <rect class="gwpe" x="80" y="735" width="480" height="115"/>
+  <use href="#pe" x="96" y="752" width="42" height="42" aria-hidden="true"/>
+  <text class="heading" x="152" y="772">1 · Gateway private endpoint</text>
+  <text class="label" x="152" y="804">pe-&lt;gateway&gt; · group Gateway</text>
+  <text class="label" x="152" y="834">Created with the Gateway</text>
+  <rect class="fpe" x="600" y="735" width="520" height="115"/>
+  <use href="#pe" x="616" y="752" width="42" height="42" aria-hidden="true"/>
+  <text class="heading" x="672" y="772">4 · Foundry private endpoint</text>
+  <text class="label" x="672" y="804">Foundry account · group account</text>
+  <text class="label" x="672" y="834">Unchanged by the Gateway</text>
+  <path class="flow" d="M230 640V735"/>
+  <path class="flow" d="M430 735V210H460"/>
+  <path class="flow" d="M700 640V735"/>
+  <path class="flow" d="M900 850V940"/>
+  <rect class="node" x="40" y="940" width="500" height="110"/>
+  <text class="heading" x="60" y="976">Stay direct</text>
+  <text class="label" x="60" y="1009">Foundry IQ Search-to-model</text>
+  <text class="label" x="60" y="1036">MCP tools and Toolbox</text>
+  <rect class="node" x="700" y="940" width="460" height="110"/>
+  <use href="#foundry" x="718" y="970" width="46" height="46" aria-hidden="true"/>
+  <text class="heading" x="780" y="985">5 · Private Foundry account</text>
+  <text class="label" x="780" y="1020">Chat and embedding deployments</text>
+  <text class="label" x="40" y="1100">Callers need AI Gateway Models User: each Hosted publication, the Container Apps Orchestrator and MCP.</text>
+  <text class="label" x="40" y="1132">Dashed grey lines: DNS link and telemetry. Hosted uses a public Gateway for now.</text>
 </svg>

@@ -125,9 +125,12 @@ must already exist with compatible sizes, names, delegations and security
 associations. Application private endpoints have a separate subnet from
 Foundry/grounding endpoints, independently of resource group count.
 
-VPN gateways, AI Gateway and Power Platform integrations need their own
-setup. Reserving a subnet does not deploy or connect them.
-See [subnet inputs](configuration.md#subnet-creation-and-addressing).
+VPN gateways and Power Platform integrations need their own setup. Reserving a
+subnet does not deploy or connect them. A private native AI Gateway in `new`
+mode is different: Agent LZ creates `ai-gateway-subnet` and connects the
+Gateway the first time you turn it on. See
+[Native AI Gateway](native-ai-gateway.md#network-layout) and
+[subnet inputs](configuration.md#subnet-creation-and-addressing).
 
 !!! warning "Foundry Agent Service subnet binding is immutable"
     Microsoft Foundry Agent Service `networkInjections` subnet binding (`agentSubnetName`, default `agent-subnet`) is **immutable after initial capability-host and account provisioning**. Changing VNets or agent subnets later cannot be applied in place and requires recreating the Foundry resource. Confirm `EXISTING_VNET_RESOURCE_ID` and `agentSubnetName` (`AZURE_AGENT_SUBNET_NAME`) before the first `azd provision`.
@@ -144,7 +147,7 @@ Confirm target groups, RBAC and Azure Policy coverage across all four [resource 
 
 | Parameter and environment input | Scope and pre-provision verification |
 | --- | --- |
-| `AZURE_RESOURCE_GROUP` | Foundry and grounding root resource group. Verify subscription region, Foundry model or gateway plan and root deployment permissions. |
+| `AZURE_RESOURCE_GROUP` | Foundry and grounding root resource group, and the native AI Gateway when Agent LZ creates it. Verify subscription region, Foundry model or gateway plan and root deployment permissions. |
 | `applicationResourceGroupName` (`AZURE_APP_RESOURCE_GROUP`) | Application Container Apps, Container Registry, App Configuration, Key Vault, application Cosmos DB and observability resources. Pre-create when `CREATE_RESOURCE_GROUPS=false`. |
 | `networkResourceGroupName` (`AZURE_NETWORK_RESOURCE_GROUP`) | Workload-owned VNet, subnets, NSGs, NAT gateway and standalone firewall. Align with existing-VNet ownership when reusing networking. |
 | `privateEndpointResourceGroupName` (`AZURE_PE_RESOURCE_GROUP_NAME`) | Explicit private endpoint resource group override (takes precedence over `SIDE_BY_SIDE=false` existing-VNet placement and `AZURE_NETWORK_RESOURCE_GROUP`). Confirm scoped RBAC and Private DNS zone links or policy coverage in the resolved group. |
